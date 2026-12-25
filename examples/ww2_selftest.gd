@@ -179,8 +179,8 @@ func _fitted(weapon: StringName, attachment: StringName) -> Array:
 
 ## As a game takes the pack: through fc-weapons' source, on a stand-in base.
 func _registers() -> void:
-	var defs := _Provider.weapon_defs()
-	_Source.register("fc_weapons_ww2", load("res://addons/fc_weapons_ww2/spawn_provider.gd"), func() -> Array[GSWeaponDef]: return defs)
+	# A static method, never a lambda: the source table outlives the scripts, and a lambda freed that late aborts the process at exit.
+	_Source.register("fc_weapons_ww2", load("res://addons/fc_weapons_ww2/spawn_provider.gd"), Callable(_Provider, &"weapon_defs"))
 	_check(true, "registers")
 	_sections += 1
 

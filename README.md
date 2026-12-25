@@ -41,7 +41,7 @@ Full list of models and sounds, with licences and the changes made to each: [CRE
 | Entrenching Spade | melee | - | - | [caboose3d](https://sketchfab.com/3d-models/dd42667505104df8b3de54ecbbac08ec) (CC-BY-4.0) |
 | Mark I Trench Knife | melee | - | - | [dakotakimble](https://sketchfab.com/3d-models/aafbf9c185a346989cdfffd8fc58701d) (CC-BY-4.0) |
 | Luger P08 | sidearm | 8 | Snail drum | [ARIA](https://sketchfab.com/3d-models/p08-luger-stsndard-a6911ae4e07947f492e177396aae7979) (CC-BY-4.0) |
-| M1911A1 | sidearm | 7 | - | [8sianDude](https://sketchfab.com/3d-models/colt-government-model-1911-pre-series-70-d678acd79a3e48c7a390922192a3cc2f) (CC-BY-4.0) |
+| M1911A1 | sidearm | 7 | - | [Edouard Hamon](https://sketchfab.com/3d-models/colt-m1911a1-cca5663136694ff9ac24e6f8f01911e7) (CC-BY-4.0) |
 | TT-33 | sidearm | 8 | - | [e.belous](https://sketchfab.com/3d-models/tulsky-tokarevtt-525134dace5646f282b7ce727e787fe2) (CC-BY-4.0) |
 | Walther P38 | sidearm | 8 | - | [David Falke](https://sketchfab.com/3d-models/walther-p38-gameasset-025da25199704b5ebd8b0abf378deee9) (CC-BY-4.0) |
 | Bren Mk 2 | primary | 28 | - | [Shorty_Digitan](https://sketchfab.com/3d-models/49cdc2f6f7054083a448fe54b9c07123) (CC-BY-4.0) |

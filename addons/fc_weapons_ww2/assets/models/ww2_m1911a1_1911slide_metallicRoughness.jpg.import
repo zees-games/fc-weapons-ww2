@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1k1ah62ytnfx"
-path.s3tc="res://.godot/imported/ww2_m1911a1_1911_govt_model_baseColor.jpg-bc3dee17766fda723849e1e56ec1c5a2.s3tc.ctex"
-path.etc2="res://.godot/imported/ww2_m1911a1_1911_govt_model_baseColor.jpg-bc3dee17766fda723849e1e56ec1c5a2.etc2.ctex"
+uid="uid://dbmoq8qjegkcy"
+path.s3tc="res://.godot/imported/ww2_m1911a1_1911slide_metallicRoughness.jpg-66ce03c71564e5f70c3ce0f6d034b1ec.s3tc.ctex"
+path.etc2="res://.godot/imported/ww2_m1911a1_1911slide_metallicRoughness.jpg-66ce03c71564e5f70c3ce0f6d034b1ec.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "56d1c4e1014634a30b8f8a03e20b79e3"
+"md5": "8c6224120b4843c9c4a8009402b0e543"
 }
 
 [deps]
 
-source_file="res://addons/fc_weapons_ww2/assets/models/ww2_m1911a1_1911_govt_model_baseColor.jpg"
-dest_files=["res://.godot/imported/ww2_m1911a1_1911_govt_model_baseColor.jpg-bc3dee17766fda723849e1e56ec1c5a2.s3tc.ctex", "res://.godot/imported/ww2_m1911a1_1911_govt_model_baseColor.jpg-bc3dee17766fda723849e1e56ec1c5a2.etc2.ctex"]
+source_file="res://addons/fc_weapons_ww2/assets/models/ww2_m1911a1_1911slide_metallicRoughness.jpg"
+dest_files=["res://.godot/imported/ww2_m1911a1_1911slide_metallicRoughness.jpg-66ce03c71564e5f70c3ce0f6d034b1ec.s3tc.ctex", "res://.godot/imported/ww2_m1911a1_1911slide_metallicRoughness.jpg-66ce03c71564e5f70c3ce0f6d034b1ec.etc2.ctex"]
 
 [params]
 

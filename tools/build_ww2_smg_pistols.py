@@ -24,11 +24,13 @@ W = "Bullet_Shell_low_MA_1_WaltherP38_0#%d"
 # from the bottom). mag: (rear offset, bottom height, lean) as the same
 # fractions, for magazines the source does not have in place.
 CFG = {
-    "m1911a1": {"rot": 180, "length": 0.216, "origin": (0.17, 0.36), "base": "frame",
-                "drop": ["Object_2", "Object_5"],
-                "groups": {"slide": ["Object_3#1", "Object_3#3", "Object_3#9", "Object_3#10"],
-                           "magazine": ["Object_3#2", "Object_6"], "hammer": ["Object_3#4"]},
-                "top": ("slide", 0.82)},
+    "m1911a1": {"rot": -90, "length": 0.216, "origin": (0.17, 0.36), "base": "frame",
+                "groups": {"slide": ["%s_1911slide_0" % n for n in (
+                               "Slide", "Iron Sights", "Barrel Bushing", "Plug", "Exctractor",
+                               "Firing Pin", "Firing Pin Stop")],
+                           "magazine": ["%s_1911magazine_0" % n for n in (
+                               "Magazine", "Magazine Follower", "Bullet", "Bullet Casing", "Bullet Primer")],
+                           "hammer": ["Hammer_1911frame_0"], "trigger": ["Trigger_1911frame_0"]}},
     "luger_p08": {"rot": 90, "length": 0.222, "origin": (0.17, 0.35), "base": "frame",
                   "groups": {"slide": ["defaultMaterial.001", "defaultMaterial.002", "defaultMaterial.003"],
                              "magazine": ["defaultMaterial.004"], "trigger": ["defaultMaterial"]}},
@@ -152,7 +154,7 @@ def main():
 # Iron sights as (forward, height) of the rear notch and the front post, and the
 # origin of each accessory, in final Blender metres (y forward, z up).
 SIGHTS = {
-    "m1911a1": ((0.005, 0.086), (0.165, 0.086)),
+    "m1911a1": ((0.005, 0.086), (0.168, 0.086)),
     "luger_p08": ((-0.030, 0.087), (0.170, 0.087)),
     "walther_p38": ((-0.025, 0.071), (0.170, 0.066)),
     "tt33": ((-0.025, 0.074), (0.149, 0.073)),

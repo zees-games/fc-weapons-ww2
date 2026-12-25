@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpn3mg1itxhs0"
-path.s3tc="res://.godot/imported/ww2_m1911a1_45acp_normal.jpg-13b9c3ca1ab2ddb863aae83424eb6c28.s3tc.ctex"
-path.etc2="res://.godot/imported/ww2_m1911a1_45acp_normal.jpg-13b9c3ca1ab2ddb863aae83424eb6c28.etc2.ctex"
+uid="uid://oub6t7vbl8hb"
+path.s3tc="res://.godot/imported/ww2_m1911a1_1911frame_normal.jpg-b1f3eb89b0ae6ddaa422610921542581.s3tc.ctex"
+path.etc2="res://.godot/imported/ww2_m1911a1_1911frame_normal.jpg-b1f3eb89b0ae6ddaa422610921542581.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "7978e9561d8ece8d8930b7add2e1e8f4"
+"md5": "f4a8b109cbcf2bac7260c46145b1155c"
 }
 
 [deps]
 
-source_file="res://addons/fc_weapons_ww2/assets/models/ww2_m1911a1_45acp_normal.jpg"
-dest_files=["res://.godot/imported/ww2_m1911a1_45acp_normal.jpg-13b9c3ca1ab2ddb863aae83424eb6c28.s3tc.ctex", "res://.godot/imported/ww2_m1911a1_45acp_normal.jpg-13b9c3ca1ab2ddb863aae83424eb6c28.etc2.ctex"]
+source_file="res://addons/fc_weapons_ww2/assets/models/ww2_m1911a1_1911frame_normal.jpg"
+dest_files=["res://.godot/imported/ww2_m1911a1_1911frame_normal.jpg-b1f3eb89b0ae6ddaa422610921542581.s3tc.ctex", "res://.godot/imported/ww2_m1911a1_1911frame_normal.jpg-b1f3eb89b0ae6ddaa422610921542581.etc2.ctex"]
 
 [params]
 

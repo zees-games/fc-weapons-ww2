@@ -6,5 +6,6 @@
 		"licence": "CC-BY-4.0",
 		"url": "https://sketchfab.com/3d-models/dd42667505104df8b3de54ecbbac08ec",
 		"changes": "new scale, origin and axis, parts split; textures resized"
-	}
+	},
+	{"part": "sound", "title": "Generated sounds (tools/make_sounds.py)", "author": "gamemann", "licence": "CC0-1.0", "url": "https://github.com/zees-games/fc-weapons-ww2", "changes": "synthesised, from no recording"}
 ]

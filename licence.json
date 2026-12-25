@@ -20,6 +20,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bar_m1918a2/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_*"
 		],
@@ -40,6 +49,24 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "qubodup",
+		"url": "https://opengameart.org/content/rocket-launch",
+		"title": "Rocket launch"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_*"
 		],
@@ -47,6 +74,15 @@
 		"author": "Shorty_Digitan",
 		"url": "https://sketchfab.com/3d-models/49cdc2f6f7054083a448fe54b9c07123",
 		"title": "Bren Mk 2"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bren_mk2/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
 	},
 	{
 		"paths": [
@@ -60,6 +96,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_dp27/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade_*"
 		],
@@ -70,6 +115,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_entrenching_spade/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Generated sounds (tools/make_sounds.py)"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_*"
 		],
@@ -77,6 +131,15 @@
 		"author": "ARIA",
 		"url": "https://sketchfab.com/3d-models/p08-luger-stsndard-a6911ae4e07947f492e177396aae7979",
 		"title": "P08 Luger Stsndard"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_luger_p08/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
 	},
 	{
 		"paths": [
@@ -97,6 +160,15 @@
 		"author": "8sianDude",
 		"url": "https://sketchfab.com/3d-models/colt-government-model-1911-pre-series-70-d678acd79a3e48c7a390922192a3cc2f",
 		"title": "Colt Government Model 1911 \"Pre-Series 70\""
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_m1911a1/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
 	},
 	{
 		"paths": [
@@ -149,6 +221,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_m3_greasegun/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor_*"
 		],
@@ -179,6 +260,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_mg42/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade_*"
 		],
@@ -186,6 +276,15 @@
 		"author": "stefan.lengyel1",
 		"url": "https://sketchfab.com/3d-models/9e0d986eeea849c78bcfae3474d85fa0",
 		"title": "MK2 Grenade"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_mk2_grenade/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Generated sounds (tools/make_sounds.py)"
 	},
 	{
 		"paths": [
@@ -199,6 +298,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_molotov/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Generated sounds (tools/make_sounds.py)"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_mp40.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_mp40_*"
 		],
@@ -206,6 +314,15 @@
 		"author": "Moony_State",
 		"url": "https://sketchfab.com/3d-models/mp-40-ww2-submachine-gun-7ec7e1f9656e4319b8edae0d785699ad",
 		"title": "MP 40 - WW2 Submachine Gun"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_mp40/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
 	},
 	{
 		"paths": [
@@ -219,6 +336,24 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "qubodup",
+		"url": "https://opengameart.org/content/rocket-launch",
+		"title": "Rocket launch"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_*"
 		],
@@ -226,6 +361,15 @@
 		"author": "Artem Goyko",
 		"url": "https://sketchfab.com/3d-models/ppsh-41-089bdfb09ada407da3e75cfcbe2180fe",
 		"title": "PPSh-41"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_ppsh41/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
 	},
 	{
 		"paths": [
@@ -249,6 +393,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_sten_mk2/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor_*"
 		],
@@ -269,6 +422,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_stielhandgranate/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Generated sounds (tools/make_sounds.py)"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_*"
 		],
@@ -276,6 +438,15 @@
 		"author": "MaX3Dd",
 		"url": "https://sketchfab.com/3d-models/m1a1-thompson-bbeb0c969a084525940c27bbaccb666c",
 		"title": "M1A1 Thompson"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_thompson_m1a1/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
 	},
 	{
 		"paths": [
@@ -299,6 +470,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_trench_knife/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Generated sounds (tools/make_sounds.py)"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_tt33.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_tt33_*"
 		],
@@ -309,6 +489,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_tt33/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38_*"
 		],
@@ -316,5 +505,14 @@
 		"author": "David Falke",
 		"url": "https://sketchfab.com/3d-models/walther-p38-gameasset-025da25199704b5ebd8b0abf378deee9",
 		"title": "Walther P38 - GameAsset"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_walther_p38/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
 	}
 ]

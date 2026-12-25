@@ -6,5 +6,7 @@
 		"licence": "CC-BY-4.0",
 		"url": "https://sketchfab.com/3d-models/33546ba8dab24ae695966602092b9b44",
 		"changes": "new scale, origin and axis, parts split; sight points added"
-	}
+	},
+	{"part": "sound", "title": "The Free Firearm Sound Library", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library", "changes": "pump gun takes, pitched down, as the back-blast; handling sounds are generated"},
+	{"part": "sound", "title": "Rocket launch", "author": "qubodup", "licence": "CC0-1.0", "url": "https://opengameart.org/content/rocket-launch", "changes": "motor roar mixed under the back-blast"}
 ]

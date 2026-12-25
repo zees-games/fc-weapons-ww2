@@ -6,5 +6,6 @@
 		"licence": "CC-BY-4.0",
 		"url": "https://sketchfab.com/3d-models/sten-submachine-mk-ii-dc8d51dac7dc4581a004593e4db730ed",
 		"changes": "scaled, re-oriented, moving parts split, textures resized, sight marks added"
-	}
+	},
+	{"part": "sound", "title": "The Free Firearm Sound Library", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library", "changes": "one take, repitched, split into layers, levelled; handling sounds are generated"}
 ]

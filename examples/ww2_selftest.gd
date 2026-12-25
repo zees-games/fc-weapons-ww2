@@ -8,6 +8,8 @@ const _Attachments := preload("res://addons/fc_weapons_ww2/ww2_attachments.gd")
 const _Art := preload("res://addons/fc_weapons_ww2/ww2_art.gd")
 const _Source := preload("res://addons/fc_weapons/content/aw_pack_source.gd")
 const _AttachmentArt := preload("res://addons/fc_weapons/art/aw_attachment_art.gd")
+const _Sounds := preload("res://addons/fc_weapons_ww2/ww2_sounds.gd")
+const _Sound := preload("res://addons/fc_weapons/view/aw_weapon_sound.gd")
 
 ## Muzzle to butt, metres, of anything a player can carry here.
 const LENGTH := Vector2(0.05, 2.0)
@@ -26,8 +28,9 @@ func _ready() -> void:
 	_attachment_fits()
 	_attachment_models()
 	_registers()
-	var done := _failures == 0 and _sections == 6
-	print("%d checks, %d failed, %d/6 sections" % [_checks, _failures, _sections])
+	_sounds()
+	var done := _failures == 0 and _sections == 7
+	print("%d checks, %d failed, %d/7 sections" % [_checks, _failures, _sections])
 	print("PASS" if done else "FAIL")
 	get_tree().quit(0 if done else 1)
 
@@ -132,6 +135,33 @@ func _registers() -> void:
 	var defs := _Provider.weapon_defs()
 	_Source.register("fc_weapons_ww2", load("res://addons/fc_weapons_ww2/spawn_provider.gd"), func() -> Array[GSWeaponDef]: return defs)
 	_check(true, "registers")
+	_sections += 1
+
+
+## Every weapon's sound ids resolve to a stream that plays; a weapon whose credits name recordings ships them.
+func _sounds() -> void:
+	var classes := _Provider.sound_classes()
+	var credited := {}
+	for row in _Provider.credits():
+		if str(row.get("part", "")) == "sound":
+			credited[StringName(row["id"])] = true
+	for id: StringName in classes:
+		for stream: AudioStream in [_Sound.stream(classes[id]), _Sound.dry_stream(id), _Sound.equip_stream(id), _Sound.reload_stream(id, _Sound.RELOAD_OUT), _Sound.reload_stream(id, _Sound.RELOAD_IN)]:
+			_check(stream != null and stream.get_length() > 0.0, "%s: its class and handling ids resolve" % id)
+		var dir: String = _Sounds.SOUNDS + String(id) + "/"
+		var files := Array(DirAccess.get_files_at(dir)).filter(func(file: String) -> bool: return file.ends_with(".ogg"))
+		for file: String in files:
+			var stream := load(dir + file) as AudioStream
+			_check(stream != null and stream.get_length() > 0.0, "%s: %s loads" % [id, file])
+		if not credited.has(id):
+			continue
+		var motion := str(_Art.row(id)["motion"])
+		var needed := ["attack_0.ogg", "body_0.ogg", "tail_outdoor_0.ogg", "far_0.ogg"] if motion == "gun" else ["throw.ogg" if motion == "throw" else "swing.ogg"]
+		for file: String in needed:
+			_check(files.has(file), "%s: ships %s" % [id, file])
+		if motion != "gun":
+			var use := dir + str(needed[0])
+			_check(ResourceLoader.exists(use) and _Sound.stream_for(id, &"") == load(use), "%s: its %s is the one played" % [id, needed[0]])
 	_sections += 1
 
 

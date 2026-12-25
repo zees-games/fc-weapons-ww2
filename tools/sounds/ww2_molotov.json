@@ -1,1 +1,1 @@
-{"use": {"throw": {"seconds": 0.9, "band": [200.0, 1100.0], "flame": 0.9, "pin": [2500, 3700, 5200]}}}
+{"use": {"throw": {"seconds": 0.9, "band": [200.0, 1100.0], "flame": 0.9, "pin": [2500, 3700, 5200]}}, "handling": {"pin_pull": {"click": 0.25, "clicks": [[0.11, 0.6]], "ring": [5200, 7400], "decay": 0.1}}, "blast": {"glass": true, "whoomp": 0.8, "seconds": 1.8, "db": -5.0}, "fire": {"seconds": 4.0}}

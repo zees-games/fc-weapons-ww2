@@ -1,1 +1,1 @@
-{"use": {"swing": {"seconds": 0.42, "band": [180.0, 900.0], "thud": 0.35}}, "handling": {"equip": {"click": 0.35, "ring": [950, 1750], "decay": 0.25}}}
+{"use": {"swing": {"seconds": 0.42, "band": [180.0, 900.0], "thud": 0.35}}, "handling": {"equip": {"click": 0.35, "ring": [950, 1750], "decay": 0.25}}, "hit": {"thump": 90.0, "ring": [780, 1930]}}

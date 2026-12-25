@@ -6,8 +6,9 @@ sit at the same loudness as the others. Handling clicks and rings are generated 
 
 Recipe: take [library folder, near take, mid take], or made "rocket" (that tool's launcher builder); tune (pitches the takes,
 so guns sharing a calibre still differ), thump_hz, pitch (second variant), levels [body dB, far dB], punch (see PUNCH there),
-handling {reload_out|reload_in|dry|equip|last_shot: {click, second, clicks [[s, gain]...], ring [Hz...], decay}}, use {swing|throw: {...}}.
-All but take/made are optional. handling and use are generated, from no recording. The rocket fetches its CC0 motor roar
+handling {reload_out|reload_in|dry|equip|last_shot|pin_pull: {click, second, clicks [[s, gain]...], ring [Hz...], decay}}, use {swing|throw: {...}},
+blast {seconds, boom Hz, decay, glass, whoomp} (three takes), fire {seconds} (a loop), hit {thump, bright, ring},
+suppressed true (from the gun's own attack_0). All are optional. handling, use, blast, fire and hit are generated, from no recording. The rocket fetches its CC0 motor roar
 into WW2_SRC (default /home/gamedev/scratch/ww2-src).
 
 Needs numpy, scipy, ffmpeg and the library in a gs-audio checkout. Run: python3 tools/make_sounds.py <id> [<id> ...]
@@ -87,6 +88,79 @@ def whoosh(space, part, seed):
     return space["norm"](y)
 
 
+def blast(space, part, seed):
+    """An explosion, or a bottle of petrol breaking: a crack and a falling boom [boom Hz] with rubble after it; [glass]
+    partials for a bottle shattering, [whoomp] the fuel catching."""
+    rate = space["RATE"]
+    rng = np.random.default_rng(seed)
+    n = int(rate * part.get("seconds", 2.0))
+    t = np.arange(n) / rate
+    y = np.zeros(n)
+    if "boom" in part:
+        hz = part["boom"] * rng.uniform(0.92, 1.08)
+        crack = space["band"](rng.standard_normal(n), 500.0, 7000.0) * np.exp(-t / 0.03)
+        body = space["norm"](space["band"](rng.standard_normal(n), 30.0, 420.0)) * np.exp(-t / part.get("decay", 0.45))
+        sweep = np.sin(2 * np.pi * hz * 0.4 * (1.0 - np.exp(-t / 0.4))) * np.exp(-t / 0.35)
+        rubble = space["band"](rng.standard_normal(n) * (rng.random(n) < 0.002), 700.0, 5000.0)
+        rubble = space["norm"](rubble) * np.exp(-np.maximum(t - 0.3, 0.0) / 0.5) * (t > 0.15)
+        y += 1.2 * space["norm"](crack) + 1.6 * body + 1.1 * sweep + 0.25 * rubble
+    if "glass" in part:
+        for at in [0.0] + sorted(rng.uniform(0.01, 0.22, 14)):
+            k = int(at * rate)
+            s = t[: n - k]
+            hz = rng.uniform(2200.0, 9000.0)
+            y[k:] += (1.0 if at == 0.0 else rng.uniform(0.15, 0.5)) * np.sin(2 * np.pi * hz * s) * np.exp(-s / rng.uniform(0.008, 0.05))
+        y += space["norm"](space["band"](rng.standard_normal(n), 3000.0, 10000.0)) * np.exp(-t / 0.05)
+    if "whoomp" in part:
+        swell = np.minimum(t / 0.25, 1.0) * np.exp(-np.maximum(t - 0.25, 0.0) / 0.5)
+        y += part["whoomp"] * space["norm"](space["band"](rng.standard_normal(n), 60.0, 1100.0)) * swell
+    y *= np.minimum((n / rate - t) / 0.1, 1.0)
+    return space["norm"](y)
+
+
+def fire(space, part, seed):
+    """Petrol burning on the ground, as a seamless loop: a low roar and crackle, the end folded back over the start."""
+    rate = space["RATE"]
+    rng = np.random.default_rng(seed)
+    n = int(rate * part.get("seconds", 4.0))
+    fold = int(rate * 0.5)
+    roar = space["norm"](space["band"](rng.standard_normal(n + fold), 80.0, 700.0))
+    crackle = space["band"](rng.standard_normal(n + fold) * (rng.random(n + fold) < 0.0012), 1200.0, 7000.0)
+    y = 0.6 * roar + 0.9 * space["norm"](crackle)
+    mix = np.linspace(0.0, 1.0, fold)
+    y[:fold] = y[:fold] * np.sqrt(mix) + y[n : n + fold] * np.sqrt(1.0 - mix)
+    return space["norm"](y[:n])
+
+
+def impact(space, part, seed):
+    """A blade or spade landing on a body: a dull slap over a low thump; [ring] partials where steel sounds with it."""
+    rate = space["RATE"]
+    rng = np.random.default_rng(seed)
+    n = int(rate * 0.35)
+    t = np.arange(n) / rate
+    slap = space["norm"](space["band"](rng.standard_normal(n), 200.0, part.get("bright", 2200.0))) * np.exp(-t / 0.025)
+    y = slap + 0.9 * np.sin(2 * np.pi * part.get("thump", 110.0) * t) * np.exp(-t / 0.05)
+    for i, hz in enumerate(part.get("ring", [])):
+        y += 0.35 / (i + 1) * np.sin(2 * np.pi * hz * t) * np.exp(-t / 0.09)
+    return space["norm"](y)
+
+
+def suppressed(space, gun, seed):
+    """The gun's own near shot (attack_0) with the top taken off and a gas hiss after it: what a fitted suppressor leaves."""
+    import subprocess
+
+    rate = space["RATE"]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(OUT, gun, "attack_0.ogg"), "-f", "f32le", "-ac", "1", "-ar", str(rate), "-"], check=True, capture_output=True).stdout
+    shot = np.frombuffer(raw, dtype=np.float32).astype(float)
+    n = max(len(shot), int(rate * 0.25))
+    y = np.zeros(n)
+    y[: len(shot)] = space["band"](shot, 90.0, 1500.0)
+    t = np.arange(n) / rate
+    y = space["norm"](y) * np.exp(-t / 0.09)
+    y += 0.25 * space["norm"](space["band"](np.random.default_rng(seed).standard_normal(n), 1500.0, 6000.0)) * np.exp(-t / 0.05)
+    return space["norm"](y)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -115,6 +189,18 @@ def main():
         for i, (use, part) in enumerate(recipe.get("use", {}).items()):
             space["L"]["write"](os.path.join(folder, use + ".ogg"), whoosh(space, part, 31 + i), part.get("db", -7.0))
             print(gun, use)
+        for i in range(3 if "blast" in recipe else 0):
+            space["L"]["write"](os.path.join(folder, "blast_%d.ogg" % i), blast(space, recipe["blast"], 51 + i), recipe["blast"].get("db", -3.0))
+            print(gun, "blast", i)
+        if "fire" in recipe:
+            space["L"]["write"](os.path.join(folder, "fire.ogg"), fire(space, recipe["fire"], 61), -12.0)
+            print(gun, "fire")
+        if "hit" in recipe:
+            space["L"]["write"](os.path.join(folder, "hit.ogg"), impact(space, recipe["hit"], 71), -6.0)
+            print(gun, "hit")
+        if recipe.get("suppressed"):
+            space["L"]["write"](os.path.join(folder, "suppressed.ogg"), suppressed(space, gun, 81), -9.0)
+            print(gun, "suppressed")
 
 
 if __name__ == "__main__":

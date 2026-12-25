@@ -14,6 +14,28 @@
 		"licence": "MIT",
 		"url": "https://github.com/zees-games/fc-weapons-ww2"
 	},
-	{"part": "sound", "title": "The Free Firearm Sound Library", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library", "changes": "pump gun takes, pitched down, as the back-blast; handling sounds are generated"},
-	{"part": "sound", "title": "Rocket launch", "author": "qubodup", "licence": "CC0-1.0", "url": "https://opengameart.org/content/rocket-launch", "changes": "motor roar mixed under the back-blast"}
+	{
+		"part": "sound",
+		"title": "The Free Firearm Sound Library",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"licence": "CC0-1.0",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"changes": "pump gun takes, pitched down, as the back-blast; handling sounds are generated"
+	},
+	{
+		"part": "sound",
+		"title": "Rocket launch",
+		"author": "qubodup",
+		"licence": "CC0-1.0",
+		"url": "https://opengameart.org/content/rocket-launch",
+		"changes": "motor roar mixed under the back-blast"
+	},
+	{
+		"part": "sound",
+		"title": "Generated sounds (tools/make_sounds.py)",
+		"author": "gamemann",
+		"licence": "CC0-1.0",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"changes": "synthesised, from no recording"
+	}
 ]

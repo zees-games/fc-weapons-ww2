@@ -1,1 +1,1 @@
-{"use": {"throw": {"seconds": 0.4, "band": [220.0, 1200.0], "pin": [3600, 5900]}}}
+{"use": {"throw": {"seconds": 0.4, "band": [220.0, 1200.0], "pin": [3600, 5900]}}, "handling": {"pin_pull": {"click": 0.5, "ring": [3900, 6200], "decay": 0.12}}, "blast": {"boom": 62.0, "seconds": 2.0}}

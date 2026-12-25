@@ -77,6 +77,15 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Generated sounds (tools/make_sounds.py)"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_*"
 		],
@@ -371,6 +380,15 @@
 		"author": "qubodup",
 		"url": "https://opengameart.org/content/rocket-launch",
 		"title": "Rocket launch"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Generated sounds (tools/make_sounds.py)"
 	},
 	{
 		"paths": [

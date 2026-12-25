@@ -41,8 +41,9 @@ func _ready() -> void:
 	_effects()
 	_budget()
 	_projectiles()
-	var done := _failures == 0 and _sections == 10
-	print("%d checks, %d failed, %d/10 sections" % [_checks, _failures, _sections])
+	_overrides()
+	var done := _failures == 0 and _sections == 11
+	print("%d checks, %d failed, %d/11 sections" % [_checks, _failures, _sections])
 	print("PASS" if done else "FAIL")
 	get_tree().quit(0 if done else 1)
 
@@ -279,6 +280,27 @@ func _projectiles() -> void:
 			var flame := bottle.find_child("Flame", true, false) as CPUParticles3D
 			_check(flame != null and flame.emitting and (flame.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture != null, "%s: a flame at the rag" % id)
 			bottle.free()
+	_sections += 1
+
+
+## The cues fc-weapons lets a pack override (level 96): each weapon that has one ships it and it is the one registered.
+func _overrides() -> void:
+	var sound: Script = load("res://addons/fc_weapons/view/aw_weapon_sound.gd")
+	var grenade: Script = load(_Sounds.GRENADE)
+	var cues := {
+		&"ww2_mk2_grenade": &"pin_pull", &"ww2_stielhandgranate": &"pin_pull", &"ww2_molotov": &"pin_pull",
+		&"ww2_trench_knife": &"hit", &"ww2_entrenching_spade": &"hit",
+		&"ww2_sten_mk2": &"suppressed", &"ww2_m3_greasegun": &"suppressed",
+		&"ww2_m1_garand": &"reload_out",
+	}
+	for id: StringName in cues:
+		var path := "%s%s/%s.ogg" % [_Sounds.SOUNDS, id, cues[id]]
+		_check(ResourceLoader.exists(path) and sound.call(&"override_for", id, cues[id]) == load(path), "%s: its %s is the one heard" % [id, cues[id]])
+	for id: StringName in [&"ww2_mk2_grenade", &"ww2_stielhandgranate", &"ww2_molotov", &"ww2_bazooka_m1", &"ww2_panzerschreck"]:
+		var first: AudioStream = grenade.call(&"stream", id, 0)
+		_check(grenade.call(&"count", id) == 3 and first == load("%s%s/blast_0.ogg" % [_Sounds.SOUNDS, id]), "%s: detonates with its own takes" % id)
+	var fire := grenade.call(&"fire_loop", &"ww2_molotov") as AudioStreamOggVorbis
+	_check(fire != null and fire.loop, "the molotov's fire loops")
 	_sections += 1
 
 

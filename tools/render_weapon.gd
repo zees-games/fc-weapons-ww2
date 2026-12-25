@@ -3,6 +3,10 @@ extends SceneTree
 ## Draws the sheets tools/render_weapon.sh describes, through the same rigs a game uses.
 
 const CELL := Vector2i(480, 270)
+## The last shot is judged at the action: this part of the frame (shares), drawn large enough to see the bolt.
+const LAST_CELL := Vector2i(640, 360)
+const LAST_FRAME := Vector2i(3840, 2160)
+const LAST_PART := Rect2(0.66, 0.34, 0.32, 0.32)
 const HELD := Vector2i(480, 360)
 const STEP := 1.0 / 60.0
 const RELOAD_SECONDS := 3.0
@@ -10,6 +14,10 @@ const RELOAD_SECONDS := 3.0
 const MELEE_MODES: Array = [["fp", 0.0], ["swing", 0.06], ["swing", 0.14], ["swing", 0.22], ["swing", 0.34], ["inspect", 0.8], ["inspect", 1.6]]
 const THROW_MODES: Array = [["fp", 0.0], ["windup", 0.3], ["windup", 1.0], ["throw", 0.06], ["throw", 0.14], ["throw", 0.24], ["throw", 0.5]]
 const MODES: Array = [["fp", 0.0], ["ads", 0.0], ["sight", 0.0], ["reload", 0.15], ["reload", 0.35], ["reload", 0.55], ["reload", 0.8]]
+
+## A gun with a bolt: a shot with rounds left, the shot that empties it, then a reload from empty (share of it).
+const LAST_MODES: Array = [["shot", 0.5], ["shot", 0.017], ["shot", 0.034], ["shot", 0.2], ["empty", 0.05], ["empty", 0.12], ["empty", 0.25],
+	["empty", 1.0], ["refill", 0.4], ["refill", 0.6], ["refill", 0.75], ["refill", 0.95]]
 
 
 func _initialize() -> void:
@@ -38,6 +46,8 @@ func _initialize() -> void:
 				names.append(String(id))
 		await _view_sheet(def, rows[def.id], fits, out)
 		await _held_sheet(def, rows[def.id], fits, out)
+		if rows[def.id].has("bolt_node"):
+			await _last_sheet(def, rows[def.id], fits[0], out)
 		print("RESULT %s: %s" % [def.id, ", ".join(names)])
 	quit()
 
@@ -75,8 +85,32 @@ func _view_sheet(def: GSWeaponDef, row: Dictionary, fits: Array[GSWeaponFitting]
 	sheet.save_png("%s/%s-fp.png" % [out, def.id])
 
 
+func _last_sheet(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, out: String) -> void:
+	var across := 4
+	var sheet := Image.create(LAST_CELL.x * across, LAST_CELL.y * ceili(LAST_MODES.size() / float(across)), false, Image.FORMAT_RGB8)
+	for k in LAST_MODES.size():
+		var img: Image = await _view_shot(def, row, fit, LAST_MODES[k][0], LAST_MODES[k][1])
+		sheet.blit_rect(img, Rect2i(Vector2i.ZERO, LAST_CELL), Vector2i(k % across, k / across) * LAST_CELL)
+	sheet.save_png("%s/%s-last.png" % [out, def.id])
+
+
+## Fires with [param left] rounds after the shot, then runs [param seconds]; the thrown part flies in [param fx].
+func _fire(view: AwViewModel, fx: AwShotFx, left: int, seconds: float) -> void:
+	view.on_reload(0.0, 0.0, left + 1)
+	view.part_thrown.connect(func(part: Node3D, velocity: Vector3, spin: Vector3) -> void:
+		fx.play_part(part, view.eject_transform(), velocity, spin, view.eject_scale()))
+	var shot := GSWeaponOutcome.of(GSWeaponOutcome.KIND_SHOT)
+	shot.used = true
+	view.on_used(shot)
+	view.on_reload(0.0, 0.0, left)
+	for i in ceili(seconds / STEP):
+		view.advance(STEP)
+		fx._process(STEP)
+
+
 func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: String, at: float) -> Image:
-	root.size = Vector2i(1920, 1080) if mode == "sight" else CELL * 2
+	var close := mode in ["shot", "empty", "refill"]
+	root.size = Vector2i(1920, 1080) if mode == "sight" else LAST_FRAME if close else CELL * 2
 	var cam := Camera3D.new()
 	cam.position = Vector3(0, 1.6, 0)
 	cam.fov = 80.0
@@ -99,6 +133,19 @@ func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: S
 		for i in ceili(at * RELOAD_SECONDS / STEP):
 			view.on_reload(i * STEP / RELOAD_SECONDS)
 			view.advance(STEP)
+	var fx := AwShotFx.new()
+	fx.process_mode = Node.PROCESS_MODE_DISABLED
+	root.add_child(fx)
+	if mode == "shot":
+		_fire(view, fx, 3, at)
+	elif mode == "empty":
+		_fire(view, fx, 0, at)
+	elif mode == "refill":
+		_fire(view, fx, 0, 2.0)
+		view.on_reload_begin(0, def.magazine, 0.0, RELOAD_SECONDS)
+		for i in ceili(at * RELOAD_SECONDS / STEP):
+			view.on_reload(i * STEP / RELOAD_SECONDS, 0.0, 0)
+			view.advance(STEP)
 	if mode == "swing":
 		view.on_swing()
 	elif mode == "throw":
@@ -117,9 +164,13 @@ func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: S
 	var img := await _grab()
 	if mode == "sight":
 		img = img.get_region(Rect2i((img.get_size() - CELL) / 2, CELL))
+	elif close:
+		img = img.get_region(Rect2i(Rect2(LAST_PART.position * Vector2(LAST_FRAME), LAST_PART.size * Vector2(LAST_FRAME))))
+		img.resize(LAST_CELL.x, LAST_CELL.y, Image.INTERPOLATE_LANCZOS)
 	else:
 		img.resize(CELL.x, CELL.y, Image.INTERPOLATE_LANCZOS)
 	cam.queue_free()
+	fx.queue_free()
 	await process_frame
 	return img
 

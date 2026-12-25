@@ -120,6 +120,16 @@ func _model(id: String, row: Dictionary, root: Node3D) -> void:
 			_check(root.find_child(str(row[key]), true, false) != null, "%s: %s '%s'" % [id, key, row[key]])
 	if row["motion"] != "gun":
 		return
+	var last: Dictionary = row.get("last_shot", {})
+	if last.has("cue"):
+		_check(ResourceLoader.exists("res://addons/fc_weapons_ww2/assets/sounds/%s/%s.ogg" % [id, last["cue"]]), "%s: the last shot's sound ships" % id)
+	if last.get("eject", false):
+		_check(row.has("mag_node"), "%s: the last shot has a magazine to throw" % id)
+	if last.has("rounds"):
+		var mag := root.find_child(str(row.get("mag_node", "")), true, false)
+		_check(mag != null and mag.find_child(str(last["rounds"]), true, false) != null, "%s: the magazine's rounds are a node of their own" % id)
+	if last.get("hold_open", false):
+		_check(row.has("bolt_node") and float(row.get("bolt_travel", 0.0)) > 0.0, "%s: the last shot has a bolt to hold" % id)
 	# A shoulder tube reaches further behind the grip than ahead of it: its sights say which way it points.
 	if row.get("shoulder_tube", false):
 		var rear := root.find_child("sight_rear", true, false) as Node3D

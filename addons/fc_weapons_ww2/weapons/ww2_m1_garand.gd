@@ -9,7 +9,8 @@ const ROW := {
 	"mounts": ["optic", "bayonet"], "sound": "battle",
 	"art": {
 		"world_matte": 0.2, "measured_grip": true,
-		"mag_node": "magazine", "bolt_node": "bolt", "bolt_travel": 0.085,
+		"mag_node": "magazine", "bolt_node": "bolt", "bolt_travel": 0.085, "cycle_style": "slide", "cycle_time": 0.09,
+		"last_shot": {"eject": true, "rounds": "rounds", "hold_open": true, "cue": "last_shot", "velocity": Vector3(0.7, 2.6, 0.4), "spin": Vector3(10.0, 2.0, 5.0)},
 		"grip_socket": Vector3(0.0, -0.02, 0.02), "world_support_grip": Vector3(0.0, 0.02, -0.33), "fore_along": 0.6,
 		"muzzle": 0.812, "muzzle_offset": Vector3(0.0, 0.0655, 0.0), "eject_port": [0.9, 0.85, 0.5],
 		"reload": {"style": "magazine", "anchors": {"well": [0.0, 0.031, -0.15], "below": [-0.02, 0.24, -0.12], "show": [-0.09, 0.17, -0.13], "pouch": [-0.08, -0.2, -0.15]}},

@@ -6,7 +6,7 @@ sit at the same loudness as the others. Handling clicks and rings are generated 
 
 Recipe: take [library folder, near take, mid take], or made "rocket" (that tool's launcher builder); tune (pitches the takes,
 so guns sharing a calibre still differ), thump_hz, pitch (second variant), levels [body dB, far dB], punch (see PUNCH there),
-handling {reload_out|reload_in|dry|equip: {click, second, clicks [[s, gain]...], ring [Hz...], decay}}, use {swing|throw: {...}}.
+handling {reload_out|reload_in|dry|equip|last_shot: {click, second, clicks [[s, gain]...], ring [Hz...], decay}}, use {swing|throw: {...}}.
 All but take/made are optional. handling and use are generated, from no recording. The rocket fetches its CC0 motor roar
 into WW2_SRC (default /home/gamedev/scratch/ww2-src).
 

@@ -10,7 +10,7 @@ const _Sound := preload("res://addons/fc_weapons/view/aw_weapon_sound.gd")
 const GUNS := "res://addons/fc_weapons/content/aw_pack_guns.gd"
 const SOUNDS := "res://addons/fc_weapons_ww2/assets/sounds/"
 ## One-shot stages a gun may ship as <stage>.ogg.
-const STAGES: Array[StringName] = [&"reload_out", &"reload_in", &"dry", &"equip"]
+const STAGES: Array[StringName] = [&"reload_out", &"reload_in", &"dry", &"equip", &"last_shot"]
 ## The one sound of a weapon with no shot, <use>.ogg.
 const USES: Array[StringName] = [&"swing", &"throw"]
 

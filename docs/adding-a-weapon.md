@@ -58,6 +58,7 @@ ROW holds literals only (no constants, no calls but `Vector2/3/4` and `Color`), 
 | `sound` | fc-weapons sound class for whatever you do not record (`rifle`, `pistol`, `smg`, `shotgun`, `marksman`...) |
 | `tuning`, `def`, `params` | any other property of `GSWeaponBallistics`, `GSWeaponDef` or its `params` |
 | `art` | the row `AwArtDress` reads; `view` is merged over the category's defaults; `ads` holds aiming values (`AwAdsRules.SPECS`): `"iron_cut": 0.0` keeps an aperture sight whole, where the default clears 2 degrees round the aim line |
+| `art.last_shot` | what the shot that empties the gun does, all optional: `eject` throws the `mag_node` clear (`velocity` right, up, back in metres a second; `spin` in radians a second) without its child node `rounds`, `hold_open` keeps the `bolt_node` back until a reload has seated, `cue` plays a sound the gun ships |
 
 Research the real figures first, then balance against the `base` gun: a weapon should be a choice, not an upgrade.
 
@@ -120,6 +121,7 @@ OGG Vorbis, mono, 44.1 kHz, in `assets/sounds/<id>/`:
 | --- | --- |
 | `attack_0.ogg`, `attack_1.ogg`... | the crack; with `body_N`, `tail_outdoor_N` and `far_N` it makes the layered shot |
 | `reload_out.ogg`, `reload_in.ogg`, `dry.ogg`, `equip.ogg` | handling, one each |
+| `last_shot.ogg` | played with the shot that empties the gun, when the row's `last_shot` has `"cue": "last_shot"` |
 
 `tools/make_sounds.py` cuts them from the source recordings by the recipe in `tools/sounds/<id>.json`; copy the Garand's. The layered
 shot needs an fc-weapons that has `content/aw_pack_guns.gd`; an older one plays `attack_N` alone.

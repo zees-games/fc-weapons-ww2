@@ -20,6 +20,8 @@ GRIP = Vector((-0.0145, -0.47, -0.09))
 CLIP_DROP = Vector((0.0, 0.0, -0.236))
 ## Loose parts that ride with the bolt, by a point inside their bounds and their face count (source units).
 MOVING = {582: "bolt", 56: "extractor", 192: "operating rod"}
+## A cartridge of the clip, by its face count: the rounds are a node of their own, so the clip can leave the gun empty.
+ROUND_FACES = 336
 ## Source units.
 REAR_SIGHT, FRONT_SIGHT = Vector((-0.0145, -0.346, 0.0815)), Vector((-0.0145, 0.926, 0.0809))
 BORE_X, BORE_Z = -0.0145, 0.0285
@@ -87,6 +89,7 @@ def rifle(source, out):
         for v in ob.data.vertices:
             v.co = place(v.co)
     centre(clip)
+    split_rounds(clip)
     centre(bolt)
     kit.empty("sight_rear", place(REAR_SIGHT))
     kit.empty("sight_front", place(FRONT_SIGHT))
@@ -94,6 +97,25 @@ def rifle(source, out):
         kit.empty(name, place(at))
     kit.shrink_images(2048)
     kit.export("ww2_m1_garand", out)
+
+
+def split_rounds(clip):
+    """The cartridges out of the clip's mesh into its child `rounds`, both about the clip's origin."""
+    import bmesh
+    picked = {i for island in islands(clip.data) if len(island) == ROUND_FACES for i in island}
+    assert len(picked) == 8 * ROUND_FACES, len(picked)
+    rounds = clip.copy()
+    rounds.data = clip.data.copy()
+    rounds.name = rounds.data.name = "rounds"
+    bpy.context.collection.objects.link(rounds)
+    for ob, keep in ((clip, False), (rounds, True)):
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if (f.index in picked) != keep], context="FACES")
+        bm.to_mesh(ob.data)
+        bm.free()
+    rounds.parent = clip
+    rounds.location = (0.0, 0.0, 0.0)
 
 
 def in_action(mesh, island):

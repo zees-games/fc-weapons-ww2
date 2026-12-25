@@ -82,6 +82,9 @@ func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: S
 	view.hands_fov = 55.0
 	view.process_mode = Node.PROCESS_MODE_DISABLED
 	cam.add_child(view)
+	var rules := AwAdsRules.new()
+	rules.set_def_row(def.id, def.params.get("ads"))
+	view.ads_rules = rules
 	view.equip(_art(def, row))
 	view.set_fitting(fit)
 	view.aim(mode == "ads" or mode == "sight")

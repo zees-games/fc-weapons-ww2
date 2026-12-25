@@ -68,8 +68,10 @@ static func build(id: StringName, from: Dictionary, types: Dictionary = {}) -> G
 	_numbers(def, from)
 	_ballistics(def.tuning as GSWeaponBallistics, from)
 	def.params = def.params.duplicate(true)
-	if WALL.has(category):
-		def.params[&"ads"] = (WALL[category] as Dictionary).duplicate()
+	var ads: Dictionary = (WALL.get(category, {}) as Dictionary).duplicate()
+	ads.merge((from.get("art", {}) as Dictionary).get("ads", {}) as Dictionary, true)
+	if not ads.is_empty():
+		def.params[&"ads"] = ads
 	def.params.merge((from.get("params", {}) as Dictionary).duplicate(true), true)
 	def.mounts.assign(from.get("mounts", []))
 	return def

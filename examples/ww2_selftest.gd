@@ -47,6 +47,11 @@ func _definitions() -> void:
 		_check(def.tags.has(_Pack.TAG_OWN_PARTS), "%s: carries own_parts" % id)
 		_check(def.tuning != null and def.behaviour_path != "", "%s: behaviour and tuning" % id)
 		_check(def.use_interval_ticks > 0, "%s: fires at some rate" % id)
+		var ads: Dictionary = (_Pack.row(id).get("art", {}) as Dictionary).get("ads", {})
+		var given: Dictionary = def.params.get("ads", {})
+		var rules := AwAdsRules.new()
+		rules.set_def_row(id, given)
+		_check(ads.keys().all(func(key: String) -> bool: return rules.value_for(id, key) == ads[key]), "%s: the row's aiming values reach the rules" % id)
 	_check(_Pack.errors.is_empty(), "profiles load: %s" % ", ".join(_Pack.errors))
 	_sections += 1
 

@@ -13,6 +13,6 @@ const ROW := {
 		"grip_socket": Vector3(0.0, -0.02, 0.02), "world_support_grip": Vector3(0.0, 0.02, -0.33), "fore_along": 0.6,
 		"muzzle": 0.812, "muzzle_offset": Vector3(0.0, 0.0655, 0.0), "eject_port": [0.9, 0.85, 0.5],
 		"reload": {"style": "magazine", "anchors": {"well": [0.0, 0.031, -0.15], "below": [-0.02, 0.24, -0.12], "show": [-0.09, 0.17, -0.13], "pouch": [-0.08, -0.2, -0.15]}},
-		"view": {"aim": Vector3(0.0, -0.0948, -0.47), "ads_cut": {"node": "body", "z": 0.07, "clip": true, "past": true}}, "ads": {"iron_cut": 0.45, "iron_cut_past": 0.01},
+		"view": {"aim": Vector3(0.0, -0.0948, -0.47), "ads_cut": {"node": "body", "z": 0.07, "clip": true, "past": true}}, "ads": {"iron_cut": 0.0},
 	},
 }

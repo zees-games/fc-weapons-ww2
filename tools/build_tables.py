@@ -5,7 +5,8 @@
     python3 tools/build_tables.py --check   exit 1 if one is stale or a row is wrong (the pre-push gate and CI)
 
 Reads    addons/fc_weapons_ww2/{weapons,attachments}/<id>.gd (const ROW) and credits/<id>.json
-Writes   addons/fc_weapons_ww2/ww2_index.gd, provides.json, groups.json, licence.json, CREDITS.md
+Writes   addons/fc_weapons_ww2/ww2_index.gd, provides.json, groups.json, licence.json, CREDITS.md and the
+         weapon list in README.md (between the `weapons` comment markers)
 After a rebase with a conflict in one of the written files: take either side, then run this again.
 """
 import json
@@ -209,6 +210,23 @@ def credits_md(credits, names):
     return "\n".join(lines) + "\n"
 
 
+def readme_md(text, weapons, attachments, credits):
+    """README.md with the weapon list between its markers rewritten from the rows."""
+    lines = ["| Weapon | Kind | Rounds | Attachments | Model by |", "| --- | --- | --- | --- | --- |"]
+    for wid, row in sorted(weapons.items(), key=lambda w: (CATEGORIES.index(w[1]["category"]), w[1]["name"])):
+        fitted = ", ".join(sorted(a["name"] for a in attachments.values() if wid in a.get("weapons", [])))
+        by = ", ".join(f"[{e['author']}]({e['url']}) ({e['licence']})" for e in credits.get(wid, []) if e["part"] == "model")
+        rounds = str(row.get("magazine") or "-") if row["category"] not in ("melee", "thrown") else "-"
+        cells = [row["name"], row["category"], rounds, fitted or "-", by or "-"]
+        lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
+    start, end = "<!-- weapons -->", "<!-- /weapons -->"
+    if start not in text or end not in text:
+        raise Problem(f"README.md: needs the {start} and {end} markers")
+    head, rest = text.split(start, 1)
+    body = [f"{len(weapons)} weapons, {len(attachments)} attachments.", "", *lines]
+    return head + start + "\n" + "\n".join(body) + "\n" + end + rest.split(end, 1)[1]
+
+
 def main():
     weapons, attachments = rows("weapons"), rows("attachments")
     ids = [*weapons, *attachments]
@@ -224,6 +242,7 @@ def main():
         ROOT / "groups.json": dump(groups(weapons, attachments)),
         ROOT / "licence.json": dump(licences(credits)),
         ROOT / "CREDITS.md": credits_md(credits, names),
+        ROOT / "README.md": readme_md((ROOT / "README.md").read_text(), weapons, attachments, credits),
     }
     stale = [p for p, text in files.items() if not p.is_file() or p.read_text() != text]
     if "--check" in sys.argv:

@@ -34,12 +34,33 @@
 		"_imported/ww2_entrenching_spade_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_entrenching_spade/*"
 	],
+	"weapon-ww2_luger_p08": [
+		"addons/fc_weapons_ww2/assets/models/ww2_luger_p08.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_*",
+		"_imported/ww2_luger_p08.*",
+		"_imported/ww2_luger_p08_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_luger_p08/*"
+	],
+	"weapon-ww2_m1911a1": [
+		"addons/fc_weapons_ww2/assets/models/ww2_m1911a1.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_m1911a1_*",
+		"_imported/ww2_m1911a1.*",
+		"_imported/ww2_m1911a1_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_m1911a1/*"
+	],
 	"weapon-ww2_m1_garand": [
 		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand.*",
 		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_*",
 		"_imported/ww2_m1_garand.*",
 		"_imported/ww2_m1_garand_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_m1_garand/*"
+	],
+	"weapon-ww2_m3_greasegun": [
+		"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_*",
+		"_imported/ww2_m3_greasegun.*",
+		"_imported/ww2_m3_greasegun_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_m3_greasegun/*"
 	],
 	"weapon-ww2_mg42": [
 		"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
@@ -62,12 +83,33 @@
 		"_imported/ww2_molotov_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_molotov/*"
 	],
+	"weapon-ww2_mp40": [
+		"addons/fc_weapons_ww2/assets/models/ww2_mp40.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_mp40_*",
+		"_imported/ww2_mp40.*",
+		"_imported/ww2_mp40_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_mp40/*"
+	],
 	"weapon-ww2_panzerschreck": [
 		"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck.*",
 		"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck_*",
 		"_imported/ww2_panzerschreck.*",
 		"_imported/ww2_panzerschreck_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
+	],
+	"weapon-ww2_ppsh41": [
+		"addons/fc_weapons_ww2/assets/models/ww2_ppsh41.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_*",
+		"_imported/ww2_ppsh41.*",
+		"_imported/ww2_ppsh41_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_ppsh41/*"
+	],
+	"weapon-ww2_sten_mk2": [
+		"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_*",
+		"_imported/ww2_sten_mk2.*",
+		"_imported/ww2_sten_mk2_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_sten_mk2/*"
 	],
 	"weapon-ww2_stielhandgranate": [
 		"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate.*",
@@ -76,12 +118,39 @@
 		"_imported/ww2_stielhandgranate_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_stielhandgranate/*"
 	],
+	"weapon-ww2_thompson_m1a1": [
+		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_*",
+		"_imported/ww2_thompson_m1a1.*",
+		"_imported/ww2_thompson_m1a1_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_thompson_m1a1/*"
+	],
 	"weapon-ww2_trench_knife": [
 		"addons/fc_weapons_ww2/assets/models/ww2_trench_knife.*",
 		"addons/fc_weapons_ww2/assets/models/ww2_trench_knife_*",
 		"_imported/ww2_trench_knife.*",
 		"_imported/ww2_trench_knife_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_trench_knife/*"
+	],
+	"weapon-ww2_tt33": [
+		"addons/fc_weapons_ww2/assets/models/ww2_tt33.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_tt33_*",
+		"_imported/ww2_tt33.*",
+		"_imported/ww2_tt33_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_tt33/*"
+	],
+	"weapon-ww2_walther_p38": [
+		"addons/fc_weapons_ww2/assets/models/ww2_walther_p38.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_walther_p38_*",
+		"_imported/ww2_walther_p38.*",
+		"_imported/ww2_walther_p38_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_walther_p38/*"
+	],
+	"attachment-ww2_luger_p08_snail": [
+		"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail_*",
+		"_imported/ww2_luger_p08_snail.*",
+		"_imported/ww2_luger_p08_snail_*"
 	],
 	"attachment-ww2_m1_garand_bayonet": [
 		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet.*",
@@ -94,5 +163,29 @@
 		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84_*",
 		"_imported/ww2_m1_garand_m84.*",
 		"_imported/ww2_m1_garand_m84_*"
+	],
+	"attachment-ww2_m3_greasegun_suppressor": [
+		"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor_*",
+		"_imported/ww2_m3_greasegun_suppressor.*",
+		"_imported/ww2_m3_greasegun_suppressor_*"
+	],
+	"attachment-ww2_ppsh41_stick": [
+		"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick_*",
+		"_imported/ww2_ppsh41_stick.*",
+		"_imported/ww2_ppsh41_stick_*"
+	],
+	"attachment-ww2_sten_mk2_suppressor": [
+		"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor_*",
+		"_imported/ww2_sten_mk2_suppressor.*",
+		"_imported/ww2_sten_mk2_suppressor_*"
+	],
+	"attachment-ww2_thompson_m1a1_drum": [
+		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum_*",
+		"_imported/ww2_thompson_m1a1_drum.*",
+		"_imported/ww2_thompson_m1a1_drum_*"
 	]
 }

@@ -70,6 +70,36 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "ARIA",
+		"url": "https://sketchfab.com/3d-models/p08-luger-stsndard-a6911ae4e07947f492e177396aae7979",
+		"title": "P08 Luger Stsndard"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Snail drum"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_m1911a1.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1911a1_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "8sianDude",
+		"url": "https://sketchfab.com/3d-models/colt-government-model-1911-pre-series-70-d678acd79a3e48c7a390922192a3cc2f",
+		"title": "Colt Government Model 1911 \"Pre-Series 70\""
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_*"
 		],
@@ -106,6 +136,26 @@
 		"author": "gamemann",
 		"url": "https://github.com/zees-games/fc-weapons-ww2",
 		"title": "Own work (tools/models/ww2_m1_garand.py)"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "XxRxX",
+		"url": "https://sketchfab.com/3d-models/3-grease-gun-3d30b825985647ef80662b84a498449c",
+		"title": "М3 («Grease gun»)"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "M3 suppressor"
 	},
 	{
 		"paths": [
@@ -149,6 +199,16 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_mp40.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_mp40_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "Moony_State",
+		"url": "https://sketchfab.com/3d-models/mp-40-ww2-submachine-gun-7ec7e1f9656e4319b8edae0d785699ad",
+		"title": "MP 40 - WW2 Submachine Gun"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck_*"
 		],
@@ -156,6 +216,46 @@
 		"author": "Tactical_Beard",
 		"url": "https://sketchfab.com/3d-models/33546ba8dab24ae695966602092b9b44",
 		"title": "Panzerschreck"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "Artem Goyko",
+		"url": "https://sketchfab.com/3d-models/ppsh-41-089bdfb09ada407da3e75cfcbe2180fe",
+		"title": "PPSh-41"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "35-round stick"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "Arturooo3D",
+		"url": "https://sketchfab.com/3d-models/sten-submachine-mk-ii-dc8d51dac7dc4581a004593e4db730ed",
+		"title": "Sten Submachine MK II"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Mk IIS suppressor"
 	},
 	{
 		"paths": [
@@ -169,6 +269,26 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "MaX3Dd",
+		"url": "https://sketchfab.com/3d-models/m1a1-thompson-bbeb0c969a084525940c27bbaccb666c",
+		"title": "M1A1 Thompson"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "50-round drum"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife_*"
 		],
@@ -176,5 +296,25 @@
 		"author": "dakotakimble",
 		"url": "https://sketchfab.com/3d-models/aafbf9c185a346989cdfffd8fc58701d",
 		"title": "Trench Knife"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_tt33.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_tt33_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "e.belous",
+		"url": "https://sketchfab.com/3d-models/tulsky-tokarevtt-525134dace5646f282b7ce727e787fe2",
+		"title": "Tulsky Tokarev(TT)"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "David Falke",
+		"url": "https://sketchfab.com/3d-models/walther-p38-gameasset-025da25199704b5ebd8b0abf378deee9",
+		"title": "Walther P38 - GameAsset"
 	}
 ]

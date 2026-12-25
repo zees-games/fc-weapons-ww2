@@ -13,7 +13,13 @@ const _Sound := preload("res://addons/fc_weapons/view/aw_weapon_sound.gd")
 
 ## Muzzle to butt, metres, of anything a player can carry here.
 const LENGTH := Vector2(0.05, 2.0)
-const TRIANGLES_MAX := 60000
+const TRIANGLES_MAX := 40000
+## The budget of one model file, set from fc-weapons: most of its guns hold under 40 million texels (its LMG is the
+## one far over), no side passes 2048, and a projectile seen for a moment gets 1024. See tools/shrink_textures.py.
+const TEXELS_MAX := 40_000_000
+const SIDE_MAX := 2048
+const ROUND_SIDE_MAX := 1024
+const MODEL_DIR := "res://addons/fc_weapons_ww2/assets/models"
 const EXPLOSIVE_BASES := ["launcher", "frag", "sticky", "flash", "smoke", "incendiary"]
 ## Guns that were never made with a semi-automatic setting.
 const FULL_AUTO_ONLY: Array[StringName] = [&"ww2_mp40", &"ww2_m3_greasegun", &"ww2_bar_m1918a2", &"ww2_dp27", &"ww2_mg42"]
@@ -33,8 +39,9 @@ func _ready() -> void:
 	_registers()
 	_sounds()
 	_effects()
-	var done := _failures == 0 and _sections == 8
-	print("%d checks, %d failed, %d/8 sections" % [_checks, _failures, _sections])
+	_budget()
+	var done := _failures == 0 and _sections == 9
+	print("%d checks, %d failed, %d/9 sections" % [_checks, _failures, _sections])
 	print("PASS" if done else "FAIL")
 	get_tree().quit(0 if done else 1)
 
@@ -121,6 +128,39 @@ func _model(id: String, row: Dictionary, root: Node3D) -> void:
 		_check(box.position.z < -absf(box.end.z), "%s: the muzzle points down -Z" % id)
 	for mark in ["sight_rear", "sight_front"]:
 		_check(root.find_child(mark, true, false) != null, "%s: node %s" % [id, mark])
+
+
+## Every model file the pack ships, attachments and projectiles included.
+func _budget() -> void:
+	for file in DirAccess.get_files_at(MODEL_DIR):
+		if not file.ends_with(".glb"):
+			continue
+		var scene := load(MODEL_DIR.path_join(file)) as PackedScene
+		_check(scene != null, "%s: loads" % file)
+		if scene == null:
+			continue
+		var root := scene.instantiate()
+		var textures := {}
+		for node: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+			for s in node.mesh.get_surface_count():
+				var material := node.get_active_material(s)
+				if material == null:
+					continue
+				for property in material.get_property_list():
+					var value: Variant = material.get(property["name"])
+					if value is Texture2D:
+						textures[value] = (value as Texture2D).get_size()
+		var texels := 0
+		var side := 0
+		for size: Vector2 in textures.values():
+			texels += int(size.x * size.y)
+			side = maxi(side, int(maxf(size.x, size.y)))
+		var limit := ROUND_SIDE_MAX if file.ends_with("_round.glb") else SIDE_MAX
+		_check(side <= limit, "%s: a %d px texture, over %d" % [file, side, limit])
+		_check(texels <= TEXELS_MAX, "%s: %.1f million texels" % [file, texels / 1e6])
+		_check(_triangles(root) <= TRIANGLES_MAX, "%s: %d triangles" % [file, _triangles(root)])
+		root.free()
+	_sections += 1
 
 
 func _attachment_fits() -> void:

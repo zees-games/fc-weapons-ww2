@@ -157,7 +157,7 @@ func _effects() -> void:
 		_check(bren[1].magazine == 100 and bren[1].reload_ticks > bren[0].reload_ticks, "Bren drum: 100 rounds, slower to change")
 	var sten := _fitted(&"ww2_sten_mk2", &"ww2_sten_mk2_bayonet")
 	if sten:
-		_check(sten[1].params["bash_reach"] == 1.9 and sten[1].params["bash_damage"] == 55.0, "Sten bayonet: a longer, harder bash")
+		_check(sten[1].params["bash_reach"] > sten[0].params["bash_reach"] and sten[1].params["bash_damage"] > sten[0].params["bash_damage"], "Sten bayonet: a longer, harder bash")
 		_check(_Provider.attachments().get_attachment(&"ww2_sten_mk2_suppressor").blocks.has(&"bayonet"), "Sten suppressor: no bayonet with it")
 	_sections += 1
 

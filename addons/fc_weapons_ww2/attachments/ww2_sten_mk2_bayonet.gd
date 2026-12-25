@@ -9,5 +9,5 @@ const ROW := {
 	"mount": "bayonet",
 	"weapons": ["ww2_sten_mk2"],
 	"scale": {"deploy_ticks": 1.05, "spread_moving": 1.05},
-	"params": {"bash_damage": 55.0, "bash_reach": 1.9},
+	"params": {"bash_damage": 55.0, "bash_reach": 2.1},
 }

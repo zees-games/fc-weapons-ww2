@@ -5,7 +5,7 @@ extends RefCounted
 const ROW := {
 	"id": &"ww2_bar_m1918a2_stripped",
 	"name": "Bipod removed",
-	"description": "The bipod left behind: quicker to bring up and steadier on the move, kicks more.",
+	"description": "The bipod left behind: quicker to bring up and steadier on the move, but its fire spreads wider.",
 	"mount": "bipod",
 	"weapons": ["ww2_bar_m1918a2"],
 	"hides": ["bipod"],

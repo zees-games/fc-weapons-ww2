@@ -40,8 +40,9 @@ func _ready() -> void:
 	_sounds()
 	_effects()
 	_budget()
-	var done := _failures == 0 and _sections == 9
-	print("%d checks, %d failed, %d/9 sections" % [_checks, _failures, _sections])
+	_projectiles()
+	var done := _failures == 0 and _sections == 10
+	print("%d checks, %d failed, %d/10 sections" % [_checks, _failures, _sections])
 	print("PASS" if done else "FAIL")
 	get_tree().quit(0 if done else 1)
 
@@ -249,6 +250,25 @@ func _sounds() -> void:
 		if motion != "gun":
 			var use := dir + str(needed[0])
 			_check(ResourceLoader.exists(use) and _Sound.stream_for(id, &"") == load(use), "%s: its %s is the one played" % [id, needed[0]])
+	_sections += 1
+
+
+## What leaves the hand or the tube: each launcher flies a rocket of its own, and a fire bottle flies lit.
+func _projectiles() -> void:
+	for id in _Pack.ids():
+		var from := _Pack.row(id)
+		var row := _Art.row(id)
+		if from["base"] == "launcher":
+			AwMissileArt.register_row(id, row.get("reload", {}))
+			var rocket := AwMissileArt.build(id)
+			_check(rocket != null, "%s: its own rocket" % id)
+			if rocket != null:
+				rocket.free()
+		if from["base"] == "incendiary" and from["category"] == "thrown":
+			var bottle := (load(str(row["model"])) as PackedScene).instantiate()
+			var flame := bottle.find_child("Flame", true, false) as CPUParticles3D
+			_check(flame != null and flame.emitting and (flame.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture != null, "%s: a flame at the rag" % id)
+			bottle.free()
 	_sections += 1
 
 

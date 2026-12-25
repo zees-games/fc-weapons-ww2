@@ -12,6 +12,8 @@ const ROW := {
 	"tuning": {"speed": 16.0, "min_speed": 16.0},
 	"sound": "incendiary",
 	"art": {
+		# The bottle with its rag alight.
+		"model": "res://addons/fc_weapons_ww2/assets/models/ww2_molotov_lit.tscn",
 		"world_scale": 1.0,
 		"world_offset": Vector3(-0.016, -0.03, -0.05),
 		"world_rotation": Vector3(57.2, 30.2, 42.5),

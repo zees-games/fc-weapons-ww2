@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://addons/fc_weapons_ww2/assets/models/ww2_molotov.glb" id="1_bottle"]
+[ext_resource type="Texture2D" path="res://addons/fc_weapons/fx/fire_tongues.png" id="2_tongues"]
+
+[sub_resource type="StandardMaterial3D" id="flame_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_tongues")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="flame_quad"]
+material = SubResource("flame_mat")
+size = Vector2(0.11, 0.15)
+center_offset = Vector3(0, 0.055, 0)
+
+[sub_resource type="Gradient" id="flame_ramp"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.95, 1, 0.8, 0.7, 0.8, 0.7, 0.3, 0.2, 0)
+
+[node name="LitMolotov" type="Node3D"]
+
+[node name="Bottle" parent="." instance=ExtResource("1_bottle")]
+
+[node name="Flame" type="CPUParticles3D" parent="."]
+position = Vector3(0.008, 0.19, -0.003)
+amount = 10
+lifetime = 0.4
+preprocess = 0.4
+local_coords = true
+mesh = SubResource("flame_quad")
+emission_shape = 1
+emission_sphere_radius = 0.012
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+angle_min = -8.0
+angle_max = 8.0
+scale_amount_min = 0.6
+scale_amount_max = 1.1
+color_ramp = SubResource("flame_ramp")
+anim_offset_max = 1.0

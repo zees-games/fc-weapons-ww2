@@ -59,7 +59,8 @@ RECIPES = {
     'dp27': dict(fwd=Y, up=Z, origin=(0, -23.5, 8.6), length=1.27, islands={'dp_27': dp27_part}, level=(14, 5)),
     'bazooka_m1': dict(fwd=X, up=Z, origin=(0.19, 0, -0.065), length=1.37, round=('Rocket_', 'Tail_'),
         parts={'trigger': ('Trigger_L',)}, repaint='bazooka'),
-    'panzerschreck': dict(fwd=-X, up=Z, origin=(-0.14, 0.153, -0.075), length=1.64, round=('defaultMaterial@Cylinder.000',)),
+    'panzerschreck': dict(fwd=-X, up=Z, origin=(-0.14, 0.153, -0.075), length=1.64, round=('defaultMaterial@Cylinder.000',),
+        matte=('Main', 'Rocket')),
     'mk2_grenade': dict(fwd=Z, up=-Y, tfwd=Z, tup=X, origin=(0, 0, -0.07), length=0.111, tex=1024,
         parts={'spoon': ('a_low',), 'pin': ('b_low', 'c_low')},
         blank=('MK2_Grant', (1530, 1182, 1885, 1318), 1176)),
@@ -122,31 +123,148 @@ def split_islands(ob, rule):
     return out
 
 
-def make_drum(centre, radius, depth):
-    """The MG42's belt drum (Gurttrommel), axis along the source's bore (Y): own work, the source has a loose belt only."""
+def drum_images(size=1024):
+    """The drum's own maps: worn field-grey paint. v runs along the lathe profile (face centre to face centre)."""
+    rng = np.random.default_rng(42)
+
+    def noise(cell):
+        n = rng.random((size // cell + 2, size // cell + 2)).astype(np.float32)
+        x = np.arange(size) / cell
+        i, f = x.astype(int), (x % 1).astype(np.float32)
+        a = n[i] * (1 - f[:, None]) + n[i + 1] * f[:, None]
+        return a[:, i] * (1 - f) + a[:, i + 1] * f
+
+    grime, speck = noise(96) * 0.6 + noise(24) * 0.4, noise(3)
+    base = np.array((0.36, 0.38, 0.32), np.float32)[None, None, :] * (0.78 + 0.34 * grime + 0.1 * speck)[:, :, None]
+    rough = 0.5 + 0.22 * grime
+    wear = np.clip((noise(6) * 0.6 + noise(40) * 0.4 - 0.63) * 9, 0, 1)
+    for _ in range(260):  # scratches
+        x, y, n = rng.integers(size), rng.integers(size), int(rng.integers(8, 60))
+        slope = rng.uniform(-0.4, 0.4)
+        for k in range(n):
+            wear[int(y + k * slope) % size, (x + k) % size] = max(wear[int(y + k * slope) % size, (x + k) % size], 0.7)
+    base = base * (1 - wear[:, :, None]) + np.array((0.56, 0.55, 0.51), np.float32) * wear[:, :, None]
+    rough = rough * (1 - wear) + 0.36 * wear
+    rgb = np.dstack((np.clip(base, 0, 1), np.ones((size, size), np.float32)))
+    mr = np.dstack((np.ones((size, size)), rough, 0.3 + 0.55 * wear, np.ones((size, size)))).astype(np.float32)
+    out = []
+    for name, data, space in (('drum_baseColor', rgb, 'sRGB'), ('drum_metallicRoughness', mr, 'Non-Color')):
+        img = bpy.data.images.new(name, size, size, alpha=False)
+        img.colorspace_settings.name = space
+        img.pixels.foreach_set(data.astype(np.float32).ravel())
+        img.file_format = 'PNG'
+        img.filepath_raw = os.path.join(bpy.app.tempdir, name + '.png')
+        img.save()
+        img.pack()
+        out.append(img)
+    return out
+
+
+def drum_material():
     m = bpy.data.materials.new('drum_steel')
     m.use_nodes = True
-    b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.045, 0.05, 0.042, 1)
-    b.inputs['Metallic'].default_value = 0.6
-    b.inputs['Roughness'].default_value = 0.5
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    base, mr = drum_images()
+    t = nt.nodes.new('ShaderNodeTexImage')
+    t.image = base
+    nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+    t2 = nt.nodes.new('ShaderNodeTexImage')
+    t2.image = mr
+    sep = nt.nodes.new('ShaderNodeSeparateColor')
+    nt.links.new(t2.outputs['Color'], sep.inputs['Color'])
+    nt.links.new(sep.outputs['Green'], b.inputs['Roughness'])
+    nt.links.new(sep.outputs['Blue'], b.inputs['Metallic'])
+    return m
+
+
+def make_drum(centre, radius, depth):
+    """The MG42's belt drum (Gurttrommel), axis along the source's bore (Y): own work, the source has a loose belt only.
+    A pressed steel can (rolled rims, stepped faces, hub), a strap with a latch and rivets on each face, a feed throat."""
+    half, r = depth * 0.5, radius
+    face = [(0.0, 1.16), (0.14, 1.16), (0.17, 1.02), (0.30, 1.02), (0.33, 0.90), (0.50, 0.90), (0.54, 1.04), (0.60, 1.04),
+            (0.64, 0.90), (0.82, 0.90), (0.86, 1.02), (0.93, 1.06), (0.99, 1.06), (1.0, 0.98), (0.965, 0.92)]
+    wall = [(0.965, 0.40), (0.99, 0.36), (0.99, 0.28), (0.965, 0.24)]
+    profile = [(x * r, y * half) for x, y in face + wall]
+    profile += [(x, -y) for x, y in reversed(profile)]
+    cx, cy, cz = centre
+    seg = 48
+    length = [0.0]
+    for (r0, y0), (r1, y1) in zip(profile, profile[1:]):
+        length.append(length[-1] + math.hypot(r1 - r0, y1 - y0))
     bm = bmesh.new()
+    uv = bm.loops.layers.uv.new('UVMap')
+    rings = []
+    for pr, py in profile:
+        rings.append([bm.verts.new((cx + pr * math.cos(2 * math.pi * k / seg), cy + py, cz + pr * math.sin(2 * math.pi * k / seg)))
+                      for k in range(seg if pr > 0 else 1)])
+    for i in range(len(profile) - 1):
+        a, b = rings[i], rings[i + 1]
+        for k in range(seg):
+            quad = [(a, k, i), (b, k, i + 1), (b, k + 1, i + 1), (a, k + 1, i)]
+            verts, uvs = [], []
+            for ring, j, row in quad:
+                v = ring[j % len(ring)]
+                if v not in verts:
+                    verts.append(v)
+                    uvs.append((j / seg * 2.0, length[row] / length[-1]))
+            f = bm.faces.new(verts)
+            for loop, at in zip(f.loops, uvs):
+                loop[uv].uv = at
 
-    def disc(r, d, y):
-        mat = Matrix.Translation((centre[0], centre[1] + y, centre[2])) @ Matrix.Rotation(math.pi / 2, 4, 'X')
-        bmesh.ops.create_cone(bm, cap_ends=True, segments=40, radius1=r, radius2=r, depth=d, matrix=mat)
+    def part(made, at):
+        faces = {f for v in made['verts'] for f in v.link_faces}
+        for f in faces:
+            for loop in f.loops:
+                loop[uv].uv = (at[0] + (loop.vert.co.x - cx) * 2.0 + (loop.vert.co.y - cy), at[1] + (loop.vert.co.z - cz) * 2.0)
 
-    disc(radius * 0.96, depth, 0.0)
-    for y in (-depth * 0.5, -depth * 0.18, depth * 0.18, depth * 0.5):
-        disc(radius, depth * 0.07, y)
-    disc(radius * 0.28, depth * 1.16, 0.0)
+    def box(c, size, turn=0.0):
+        mat = Matrix.Translation((cx + c[0], cy + c[1], cz + c[2])) @ Matrix.Rotation(turn, 4, 'Y') @ Matrix.Diagonal((*size, 1.0))
+        part(bmesh.ops.create_cube(bm, size=1.0, matrix=mat), (0.3, 0.7))
+
+    def stud(c, sr, d):
+        mat = Matrix.Translation((cx + c[0], cy + c[1], cz + c[2])) @ Matrix.Rotation(math.pi / 2, 4, 'X')
+        part(bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=sr, radius2=sr * 0.7, depth=d, matrix=mat), (0.6, 0.45))
+
+    turn = math.radians(38)
+    for side in (-1.0, 1.0):
+        y = side * half * 1.08
+        box((0, y, 0), (r * 1.72, depth * 0.07, r * 0.17), turn)
+        for t in (-0.74, -0.48, 0.48, 0.74):
+            stud((math.cos(turn) * r * t, y + side * depth * 0.06, -math.sin(turn) * r * t), r * 0.045, depth * 0.06)
+        box((math.cos(turn) * r * 0.86, y + side * depth * 0.05, -math.sin(turn) * r * 0.86), (r * 0.16, depth * 0.11, r * 0.24), turn)
+        stud((0, y + side * depth * 0.09, 0), r * 0.1, depth * 0.14)
+        for k in range(10):
+            a = 2 * math.pi * (k + 0.5) / 10
+            stud((math.cos(a) * r * 0.74, side * half * 0.93, math.sin(a) * r * 0.74), r * 0.035, depth * 0.07)
+    box((0, 0, r * 0.99), (r * 0.62, depth * 0.72, r * 0.2))
+    box((0, 0, r * 1.11), (r * 0.40, depth * 0.56, r * 0.08))
+    for y in (-0.33, 0.33):
+        box((r * 0.32, depth * y, r * 1.02), (r * 0.08, depth * 0.09, r * 0.2))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new('drum')
     bm.to_mesh(me)
     bm.free()
-    me.materials.append(m)
+    me.materials.append(drum_material())
+    me.set_sharp_from_angle(angle=math.radians(35))
+    for f in me.polygons:
+        f.use_smooth = True
     o = bpy.data.objects.new('drum', me)
     bpy.context.scene.collection.objects.link(o)
     return o
+
+
+def matte_paint(prefixes):
+    """A source that shines like lacquered metal: issued weapons are painted flat, so the roughness map is lifted and the
+    paint's metalness all but removed (G roughness, B metallic)."""
+    for img in bpy.data.images:
+        if not (img.name.startswith(prefixes) and 'metallicRoughness' in img.name):
+            continue
+        a = pixels(img)
+        a[:, :, 1] = 0.64 + 0.3 * a[:, :, 1]
+        a[:, :, 2] *= 0.18
+        img.pixels.foreach_set(a.ravel())
+        img.update()
 
 
 def pixels(img):
@@ -333,10 +451,14 @@ def build(wid, raw, out):
         o.data.update()
     if R.get('repaint') == 'bazooka':
         repaint_bazooka()
+    if 'matte' in R:
+        matte_paint(R['matte'])
     if 'blank' in R:
         blank(*R['blank'])
     tex = R.get('tex', 2048)
     for img in bpy.data.images:
+        if img.name.startswith('drum_'):
+            continue
         if img.size[0] > tex or img.size[1] > tex:
             f = tex / max(img.size)
             img.scale(max(1, int(img.size[0] * f)), max(1, int(img.size[1] * f)))

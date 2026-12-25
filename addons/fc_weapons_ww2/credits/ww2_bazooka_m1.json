@@ -1,0 +1,17 @@
+[
+	{
+		"part": "model",
+		"title": "M1 Bazooka",
+		"author": "felixpoirier",
+		"licence": "CC-BY-4.0",
+		"url": "https://sketchfab.com/3d-models/c998e8a04fe44449aefc9de2ec54e51b",
+		"changes": "new scale, origin and axis, parts split; repainted olive drab, sights added"
+	},
+	{
+		"part": "model",
+		"title": "M1 Bazooka side sights",
+		"author": "gamemann",
+		"licence": "MIT",
+		"url": "https://github.com/zees-games/fc-weapons-ww2"
+	}
+]

@@ -1,0 +1,17 @@
+[
+	{
+		"part": "model",
+		"title": "MASCHINENGEWEHR (MG 42)",
+		"author": "drcrazzie",
+		"licence": "CC-BY-4.0",
+		"url": "https://sketchfab.com/3d-models/a7c6b122b8654160a72e19a783fb6b9d",
+		"changes": "new scale, origin and axis, parts split; loose casings dropped, belt trimmed, levelled"
+	},
+	{
+		"part": "model",
+		"title": "MG 42 belt drum",
+		"author": "gamemann",
+		"licence": "MIT",
+		"url": "https://github.com/zees-games/fc-weapons-ww2"
+	}
+]

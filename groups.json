@@ -1,1 +1,79 @@
-{}
+{
+	"weapon-ww2_bar_m1918a2": [
+		"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_*",
+		"_imported/ww2_bar_m1918a2.*",
+		"_imported/ww2_bar_m1918a2_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_bar_m1918a2/*"
+	],
+	"weapon-ww2_bazooka_m1": [
+		"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_*",
+		"_imported/ww2_bazooka_m1.*",
+		"_imported/ww2_bazooka_m1_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/*"
+	],
+	"weapon-ww2_bren_mk2": [
+		"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_*",
+		"_imported/ww2_bren_mk2.*",
+		"_imported/ww2_bren_mk2_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_bren_mk2/*"
+	],
+	"weapon-ww2_dp27": [
+		"addons/fc_weapons_ww2/assets/models/ww2_dp27.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_dp27_*",
+		"_imported/ww2_dp27.*",
+		"_imported/ww2_dp27_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_dp27/*"
+	],
+	"weapon-ww2_entrenching_spade": [
+		"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade_*",
+		"_imported/ww2_entrenching_spade.*",
+		"_imported/ww2_entrenching_spade_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_entrenching_spade/*"
+	],
+	"weapon-ww2_mg42": [
+		"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_mg42_*",
+		"_imported/ww2_mg42.*",
+		"_imported/ww2_mg42_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_mg42/*"
+	],
+	"weapon-ww2_mk2_grenade": [
+		"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade_*",
+		"_imported/ww2_mk2_grenade.*",
+		"_imported/ww2_mk2_grenade_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_mk2_grenade/*"
+	],
+	"weapon-ww2_molotov": [
+		"addons/fc_weapons_ww2/assets/models/ww2_molotov.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_molotov_*",
+		"_imported/ww2_molotov.*",
+		"_imported/ww2_molotov_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_molotov/*"
+	],
+	"weapon-ww2_panzerschreck": [
+		"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck_*",
+		"_imported/ww2_panzerschreck.*",
+		"_imported/ww2_panzerschreck_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
+	],
+	"weapon-ww2_stielhandgranate": [
+		"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate_*",
+		"_imported/ww2_stielhandgranate.*",
+		"_imported/ww2_stielhandgranate_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_stielhandgranate/*"
+	],
+	"weapon-ww2_trench_knife": [
+		"addons/fc_weapons_ww2/assets/models/ww2_trench_knife.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_trench_knife_*",
+		"_imported/ww2_trench_knife.*",
+		"_imported/ww2_trench_knife_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_trench_knife/*"
+	]
+}

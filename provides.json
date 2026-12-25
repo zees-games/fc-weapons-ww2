@@ -12,5 +12,160 @@
 		"heavy",
 		"thrown"
 	],
-	"entries": []
+	"entries": [
+		{
+			"kind": "weapon",
+			"id": "ww2_bar_m1918a2",
+			"name": "M1918A2 BAR",
+			"slot": 3,
+			"category": "primary",
+			"tags": [
+				"primary",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_bazooka_m1",
+			"name": "M1 Bazooka",
+			"slot": 4,
+			"category": "heavy",
+			"tags": [
+				"heavy",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_bren_mk2",
+			"name": "Bren Mk 2",
+			"slot": 3,
+			"category": "primary",
+			"tags": [
+				"primary",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_dp27",
+			"name": "DP-27",
+			"slot": 3,
+			"category": "primary",
+			"tags": [
+				"primary",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_entrenching_spade",
+			"name": "Entrenching Spade",
+			"slot": 1,
+			"category": "melee",
+			"tags": [
+				"melee",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_mg42",
+			"name": "MG 42",
+			"slot": 3,
+			"category": "primary",
+			"tags": [
+				"primary",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_mk2_grenade",
+			"name": "Mk 2 Grenade",
+			"slot": 5,
+			"category": "thrown",
+			"tags": [
+				"thrown",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_molotov",
+			"name": "Molotov Cocktail",
+			"slot": 5,
+			"category": "thrown",
+			"tags": [
+				"thrown",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_panzerschreck",
+			"name": "Panzerschreck",
+			"slot": 4,
+			"category": "heavy",
+			"tags": [
+				"heavy",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_stielhandgranate",
+			"name": "Stielhandgranate 24",
+			"slot": 5,
+			"category": "thrown",
+			"tags": [
+				"thrown",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
+			"id": "ww2_trench_knife",
+			"name": "Mark I Trench Knife",
+			"slot": 1,
+			"category": "melee",
+			"tags": [
+				"melee",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		}
+	]
 }

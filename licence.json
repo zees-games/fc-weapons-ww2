@@ -7,5 +7,135 @@
 		"author": "gamemann",
 		"url": "https://github.com/zees-games/fc-weapons-ww2",
 		"title": "Everything not listed below"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "Shorty_Digitan",
+		"url": "https://sketchfab.com/3d-models/f3eda10014fb44d4a6912ee9c742d67a",
+		"title": "M1918A2 BAR"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "felixpoirier",
+		"url": "https://sketchfab.com/3d-models/c998e8a04fe44449aefc9de2ec54e51b",
+		"title": "M1 Bazooka"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "M1 Bazooka side sights"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "Shorty_Digitan",
+		"url": "https://sketchfab.com/3d-models/49cdc2f6f7054083a448fe54b9c07123",
+		"title": "Bren Mk 2"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_dp27.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_dp27_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "TheDevilsEye",
+		"url": "https://sketchfab.com/3d-models/a5a4721195964569bba28925769b2569",
+		"title": "The Degtyaryov machine gun (DP-27/DP-28)"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "caboose3d",
+		"url": "https://sketchfab.com/3d-models/dd42667505104df8b3de54ecbbac08ec",
+		"title": "Entrenching Spade"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_mg42_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "drcrazzie",
+		"url": "https://sketchfab.com/3d-models/a7c6b122b8654160a72e19a783fb6b9d",
+		"title": "MASCHINENGEWEHR (MG 42)"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_mg42_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "MG 42 belt drum"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "stefan.lengyel1",
+		"url": "https://sketchfab.com/3d-models/9e0d986eeea849c78bcfae3474d85fa0",
+		"title": "MK2 Grenade"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_molotov.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_molotov_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "thisisruslan",
+		"url": "https://sketchfab.com/3d-models/d78c0bfaf7e2448cbd98a485ab079ad2",
+		"title": "Molotov"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "Tactical_Beard",
+		"url": "https://sketchfab.com/3d-models/33546ba8dab24ae695966602092b9b44",
+		"title": "Panzerschreck"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "den4ik4irik",
+		"url": "https://sketchfab.com/3d-models/2408cf6f9ce7495e9ec7aea83774e8c2",
+		"title": "Stielhandgranate"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "dakotakimble",
+		"url": "https://sketchfab.com/3d-models/aafbf9c185a346989cdfffd8fc58701d",
+		"title": "Trench Knife"
 	}
 ]

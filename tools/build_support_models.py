@@ -4,7 +4,8 @@
 Frame (Blender, written Y-up): guns and launchers muzzle +Y (glTF -Z), up +Z, origin at the top of the grip. Grenades stand
 on +Z, origin in the palm, spoon +X. Melee lie 31 degrees off +Z toward +Y (the fc-weapons combat knife's hold). Rounds are
 nose +Z with the base at the origin. Metres.
-Nodes: body, magazine, bolt, trigger, bipod, spoon, pin (only those a model has)."""
+Nodes: body, magazine, bolt, trigger, bipod, spoon, pin (only those a model has), and the sight_rear and sight_front
+empties the guns are aimed along (read off side-view renders; the fitted bipods are part of the gun, not accessories)."""
 import bpy, bmesh, sys, math, os
 import numpy as np
 from mathutils import Matrix, Vector
@@ -31,6 +32,16 @@ def mg42_belt(lo, hi):
 
 # fwd/up: the source's forward and up axes; tfwd/tup: where they go. origin: source point that becomes (0,0,0).
 # length: real metres over the kept source extent along fwd. parts: node -> source object name prefixes (rest: body).
+# Sight points, rear then front, in the shipped frame. The bazooka source has no sights: two pieces are modelled for it.
+SIGHTS = {
+    'bar_m1918a2': ((0, 0.055, 0.108), (0, 0.820, 0.108)),
+    'bren_mk2': ((-0.025, -0.053, 0.117), (-0.025, 0.736, 0.115)),
+    'mg42': ((-0.014, 0.239, 0.110), (-0.013, 0.667, 0.111)),
+    'dp27': ((0, 0.065, 0.103), (0, 0.689, 0.101)),
+    'bazooka_m1': ((-0.052, -0.05, 0.122), (-0.052, 0.42, 0.122)),
+    'panzerschreck': ((-0.089, 0.210, 0.140), (-0.089, 0.687, 0.140)),
+}
+
 RECIPES = {
     'bar_m1918a2': dict(fwd=Y, up=Z, origin=(0, -28.5, -2.0), length=1.215,
         parts={'magazine': ('magazine',), 'bolt': ('bolt-handle',), 'trigger': ('trigger',), 'bipod': ('Bipod',)}),
@@ -189,6 +200,38 @@ def repaint_bazooka():
                 b.inputs['Alpha'].default_value = 1.0
 
 
+def make_sights(rear, front):
+    """The bazooka's side sights, own work: a notched rear plate and a front post, each on an arm off the tube."""
+    m = bpy.data.materials.new('sight_steel')
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.04, 0.045, 0.035, 1)
+    b.inputs['Metallic'].default_value = 0.5
+    b.inputs['Roughness'].default_value = 0.55
+    bm = bmesh.new()
+
+    def box(centre, size):
+        bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation(centre) @ Matrix.Diagonal((*size, 1.0)))
+
+    for point, notched in ((Vector(rear), True), (Vector(front), False)):
+        x, y, z = point
+        arm_z = z - 0.025
+        box((x / 2 - 0.006, y, arm_z), (abs(x) - 0.012, 0.012, 0.006))
+        if notched:
+            for side in (-0.006, 0.006):
+                box((x + side, y, z - 0.011), (0.006, 0.004, 0.022))
+            box((x, y, z - 0.016), (0.018, 0.004, 0.012))
+        else:
+            box((x, y, z - 0.0125), (0.004, 0.006, 0.025))
+    me = bpy.data.meshes.new('sights')
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(m)
+    o = bpy.data.objects.new('sights', me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
 def join(objs, name, parent):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:
@@ -205,10 +248,16 @@ def join(objs, name, parent):
     return ob
 
 
-def export(path, groups, root_name):
+def export(path, groups, root_name, marks=()):
     root = bpy.data.objects.new(root_name, None)
     bpy.context.scene.collection.objects.link(root)
     obs = [join(objs, part, root) for part, objs in sorted(groups.items())]
+    for name, at in marks:
+        e = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(e)
+        e.location = at
+        e.parent = root
+        obs.append(e)
     bpy.ops.object.select_all(action='DESELECT')
     for o in obs + [root]:
         o.select_set(True)
@@ -288,11 +337,14 @@ def build(wid, raw, out):
         if img.size[0]:
             img.pack()
 
+    if wid == 'bazooka_m1':
+        items.append(('body', make_sights(*SIGHTS[wid]), False))  # already in the shipped frame
     groups, rounds = {}, {}
     for part, o, is_round in items:
         (rounds if is_round else groups).setdefault(part, []).append(o)
     print('==', wid, 'scale', round(S, 6))
-    export(os.path.join(out, 'ww2_%s.glb' % wid), groups, 'ww2_' + wid)
+    marks = tuple(zip(('sight_rear', 'sight_front'), SIGHTS.get(wid, ())))
+    export(os.path.join(out, 'ww2_%s.glb' % wid), groups, 'ww2_' + wid, marks)
     if rounds:
         objs = rounds['body']
         pts = [q.co.copy() for o in objs for q in o.data.vertices]

@@ -88,7 +88,13 @@ func _model(id: String, row: Dictionary, root: Node3D) -> void:
 			_check(root.find_child(str(row[key]), true, false) != null, "%s: %s '%s'" % [id, key, row[key]])
 	if row["motion"] != "gun":
 		return
-	_check(box.position.z < -absf(box.end.z), "%s: the muzzle points down -Z" % id)
+	# A shoulder tube reaches further behind the grip than ahead of it: its sights say which way it points.
+	if row.get("shoulder_tube", false):
+		var rear := root.find_child("sight_rear", true, false) as Node3D
+		var front := root.find_child("sight_front", true, false) as Node3D
+		_check(rear != null and front != null and front.global_position.z < rear.global_position.z, "%s: the muzzle points down -Z" % id)
+	else:
+		_check(box.position.z < -absf(box.end.z), "%s: the muzzle points down -Z" % id)
 	for mark in ["sight_rear", "sight_front"]:
 		_check(root.find_child(mark, true, false) != null, "%s: node %s" % [id, mark])
 

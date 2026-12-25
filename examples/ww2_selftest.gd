@@ -14,6 +14,9 @@ const _Sound := preload("res://addons/fc_weapons/view/aw_weapon_sound.gd")
 ## Muzzle to butt, metres, of anything a player can carry here.
 const LENGTH := Vector2(0.05, 2.0)
 const TRIANGLES_MAX := 60000
+const EXPLOSIVE_BASES := ["launcher", "frag", "sticky", "flash", "smoke", "incendiary"]
+## Guns that were never made with a semi-automatic setting.
+const FULL_AUTO_ONLY: Array[StringName] = [&"ww2_mp40", &"ww2_m3_greasegun", &"ww2_bar_m1918a2", &"ww2_dp27", &"ww2_mg42"]
 
 var _checks := 0
 var _failures := 0
@@ -50,6 +53,10 @@ func _definitions() -> void:
 		_check(def.tags.has(_Pack.TAG_OWN_PARTS), "%s: carries own_parts" % id)
 		_check(def.tuning != null and def.behaviour_path != "", "%s: behaviour and tuning" % id)
 		_check(def.use_interval_ticks > 0, "%s: fires at some rate" % id)
+		_check(def.tags.has(&"automatic") == (def.fire_mode == GSWeaponDef.Fire.AUTO), "%s: tagged automatic when it is" % id)
+		_check(def.tags.has(&"explosive") == bool(_Pack.row(id)["base"] in EXPLOSIVE_BASES), "%s: tagged explosive when it is" % id)
+		_check(not (def.id in FULL_AUTO_ONLY) or def.fire_modes == PackedStringArray(["auto"]), "%s: has no semi-automatic setting" % id)
+		_rocket_rules(def)
 		var ads: Dictionary = (_Pack.row(id).get("art", {}) as Dictionary).get("ads", {})
 		var given: Dictionary = def.params.get("ads", {})
 		var rules := AwAdsRules.new()
@@ -57,6 +64,14 @@ func _definitions() -> void:
 		_check(ads.keys().all(func(key: String) -> bool: return rules.value_for(id, key) == ads[key]), "%s: the row's aiming values reach the rules" % id)
 	_check(_Pack.errors.is_empty(), "profiles load: %s" % ", ".join(_Pack.errors))
 	_sections += 1
+
+
+## fc-weapons' `sv_rocket_launcher_*` numbers are for its own launcher: a game puts them on every def it has.
+func _rocket_rules(def: GSWeaponDef) -> void:
+	var b := def.tuning as GSWeaponBallistics
+	var before := [def.magazine, def.reserve, def.reserve_max, b.splash_radius, b.splash_damage] if b != null else []
+	AwRocketRules.new().apply(def)
+	_check(b == null or before == [def.magazine, def.reserve, def.reserve_max, b.splash_radius, b.splash_damage], "%s: keeps its own tube and blast under the rocket rules" % def.id)
 
 
 func _provider() -> void:
@@ -119,6 +134,7 @@ func _attachment_models() -> void:
 	_Attachments.register_art()
 	for a in _Attachments.all():
 		_check(str(_AttachmentArt.of(a.id).get("path", "")) == a.model, "%s: a rig finds its model" % a.id)
+		_check(bool(_AttachmentArt.of(a.id).get("suppressed", false)) == bool(a.params_set.get("suppressed", false)), "%s: a rig draws the suppressed flash when it suppresses" % a.id)
 		var scene := load(a.model) as PackedScene
 		_check(scene != null, "%s: model loads" % a.id)
 		if scene == null:

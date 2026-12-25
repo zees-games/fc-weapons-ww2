@@ -64,10 +64,17 @@ static func build(id: StringName, from: Dictionary, types: Dictionary = {}) -> G
 	def.display_name = str(from["name"])
 	def.slot = int(SLOTS[category])
 	def.weight = float(_Base.WEIGHTS.get(StringName(from["base"]), def.weight))
+	var explosive := def.tags.has(&"explosive")
 	_tags(def, category, from)
 	_numbers(def, from)
+	if explosive and not def.tags.has(&"explosive"):
+		def.tags.append(&"explosive")
+	if def.fire_mode == GSWeaponDef.Fire.AUTO and not def.tags.has(&"automatic"):
+		def.tags.append(&"automatic")
 	_ballistics(def.tuning as GSWeaponBallistics, from)
 	def.params = def.params.duplicate(true)
+	# The game's own launcher rules (`sv_rocket_*`) rewrite every tube that carries this; these keep their rows' numbers.
+	def.params.erase(&"rocket_tube")
 	var ads: Dictionary = (WALL.get(category, {}) as Dictionary).duplicate()
 	ads.merge((from.get("art", {}) as Dictionary).get("ads", {}) as Dictionary, true)
 	if not ads.is_empty():

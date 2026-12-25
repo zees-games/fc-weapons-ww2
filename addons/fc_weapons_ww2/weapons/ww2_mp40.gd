@@ -8,6 +8,7 @@ const ROW := {
 	"category": "primary",
 	"base": "smg",
 	"fire": "auto",
+	"modes": ["auto"],
 	"rpm": 500,
 	"damage": 18,
 	"magazine": 32,

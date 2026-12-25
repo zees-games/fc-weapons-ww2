@@ -51,12 +51,13 @@ static func build(id: StringName, from: Dictionary) -> GSWeaponAttachment:
 	return a
 
 
-## What the rig draws for [param id] (`{path, hides, aim, zoom}`); empty for an id that is not this pack's.
+## What the rig draws for [param id] (`{path, hides, aim, zoom, suppressed}`); empty for an id that is not this pack's.
 static func art_of(id: StringName) -> Dictionary:
 	var from := row(id)
 	if from.is_empty():
 		return {}
-	return {"path": model_path(id), "hides": from.get("hides", []), "aim": StringName(from.get("aim", &"")), "zoom": float(from.get("zoom", 0.0))}
+	return {"path": model_path(id), "hides": from.get("hides", []), "aim": StringName(from.get("aim", &"")), "zoom": float(from.get("zoom", 0.0)),
+		"suppressed": bool((from.get("params", {}) as Dictionary).get("suppressed", false))}
 
 
 ## Lets fc-weapons' rigs draw these parts; idempotent.

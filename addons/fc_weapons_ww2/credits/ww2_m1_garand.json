@@ -1,0 +1,4 @@
+[
+	{"part": "model", "title": "M1 Garand ( US Rifle, Caliber .30, M1)", "author": "Sky_Hunter", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/m1-garand-us-rifle-caliber-30-m1-1be4bb0f8c05423abdccb50b779de6e6", "changes": "scaled to real length, new origin, bolt and clip split into nodes, textures resized"},
+	{"part": "sound", "title": "The Free Firearm Sound Library", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library", "changes": "split into layers, levelled; the clip's ring is generated"}
+]

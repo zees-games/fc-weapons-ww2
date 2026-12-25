@@ -34,6 +34,13 @@
 		"_imported/ww2_entrenching_spade_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_entrenching_spade/*"
 	],
+	"weapon-ww2_m1_garand": [
+		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_*",
+		"_imported/ww2_m1_garand.*",
+		"_imported/ww2_m1_garand_*",
+		"addons/fc_weapons_ww2/assets/sounds/ww2_m1_garand/*"
+	],
 	"weapon-ww2_mg42": [
 		"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
 		"addons/fc_weapons_ww2/assets/models/ww2_mg42_*",
@@ -75,5 +82,17 @@
 		"_imported/ww2_trench_knife.*",
 		"_imported/ww2_trench_knife_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_trench_knife/*"
+	],
+	"attachment-ww2_m1_garand_bayonet": [
+		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet_*",
+		"_imported/ww2_m1_garand_bayonet.*",
+		"_imported/ww2_m1_garand_bayonet_*"
+	],
+	"attachment-ww2_m1_garand_m84": [
+		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84_*",
+		"_imported/ww2_m1_garand_m84.*",
+		"_imported/ww2_m1_garand_m84_*"
 	]
 }

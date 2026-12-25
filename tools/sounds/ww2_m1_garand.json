@@ -1,0 +1,5 @@
+{
+	"take": ["1917", "B_24P", "B_16P"], "thump_hz": 58.0, "pitch": 0.97,
+	"levels": [-13.0, -21.0], "punch": [-11, 9, 2.4, -7, -13],
+	"handling": {"reload_out": {"ring": [2950, 4710, 6320], "decay": 0.22, "click": 1.0}, "reload_in": {"click": 1.0, "second": 0.16}}
+}

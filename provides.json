@@ -85,6 +85,20 @@
 		},
 		{
 			"kind": "weapon",
+			"id": "ww2_m1_garand",
+			"name": "M1 Garand",
+			"slot": 3,
+			"category": "primary",
+			"tags": [
+				"primary",
+				"ww2"
+			],
+			"meta": {
+				"asset_root": "."
+			}
+		},
+		{
+			"kind": "weapon",
 			"id": "ww2_mg42",
 			"name": "MG 42",
 			"slot": 3,

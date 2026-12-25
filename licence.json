@@ -70,6 +70,45 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_*"
+		],
+		"licence": "CC-BY-4.0",
+		"author": "Sky_Hunter",
+		"url": "https://sketchfab.com/3d-models/m1-garand-us-rifle-caliber-30-m1-1be4bb0f8c05423abdccb50b779de6e6",
+		"title": "M1 Garand ( US Rifle, Caliber .30, M1)"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/sounds/ww2_m1_garand/*"
+		],
+		"licence": "CC0-1.0",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
+		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Own work (tools/models/ww2_m1_garand.py)"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Own work (tools/models/ww2_m1_garand.py)"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_mg42_*"
 		],

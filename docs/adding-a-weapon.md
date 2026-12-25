@@ -22,8 +22,8 @@ python3 tools/build_tables.py     # writes ww2_index.gd, provides.json, groups.j
 ```
 
 Run the suite `examples/ww2_selftest.tscn` headless; it checks every weapon it finds, so it needs no edit. Commit your files with the
-generated ones. **On a rebase conflict in a generated file, take either side and run `build_tables.py` again.** The push gate and CI refuse
-stale tables (`--check`).
+generated ones. **On a rebase conflict in a generated file, take either side and run `build_tables.py` again.** CI refuses stale
+tables (`--check`), and so does the push gate where it is installed (README).
 
 ## weapons/&lt;id&gt;.gd
 
@@ -121,11 +121,14 @@ OGG Vorbis, mono, 44.1 kHz, in `assets/sounds/<id>/`:
 | `attack_0.ogg`, `attack_1.ogg`... | the crack; with `body_N`, `tail_outdoor_N` and `far_N` it makes the layered shot |
 | `reload_out.ogg`, `reload_in.ogg`, `dry.ogg`, `equip.ogg` | handling, one each |
 
+`tools/make_sounds.py` cuts them from the source recordings by the recipe in `tools/sounds/<id>.json`; copy the Garand's. The layered
+shot needs an fc-weapons with `AwShotLayers.add_gun`; an older one plays `attack_N` alone.
+
 ## Before you call it done
 
 | Check | How |
 | --- | --- |
 | The tables are fresh | `python3 tools/build_tables.py --check` |
 | The suite passes | `examples/ww2_selftest.tscn`, with no `Parse Error` in the log |
-| It looks right | render it held, aimed down the irons and in third person, with fc-weapons' `tools/render_closeups.gd`, and look |
+| It looks right | `bash tools/render_weapon.sh screenshots/<id> <id>` on a machine with a GPU, then look at both sheets: hip, irons, each accessory, reload, held |
 | The licence is real | the uploader made it, the licence allows it, and it is in the credits file |

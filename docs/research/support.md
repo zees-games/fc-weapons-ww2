@@ -39,10 +39,13 @@ rocket speeds for the bazooka and the melee figures are general reference knowle
 
 | weapon | attachment | built |
 | --- | --- | --- |
-| bar_m1918a2 | M1918A2 bipod (removable; troops often took it off) | split node on the model |
-| bren_mk2 | Mk II bipod; 100-round drum (anti-aircraft) | bipod split; drum not built |
+| bar_m1918a2 | M1918A2 bipod (removable; troops often took it off) | split node; `ww2_bar_m1918a2_stripped` takes it off [1] |
+| bren_mk2 | Mk II bipod; 100-round drum (anti-aircraft) | bipod split; `ww2_bren_mk2_drum100` [2] |
 | mg42 | bipod; MG Z.F. optic on the Lafette tripod only | bipod split; no optic (tripod use only) |
 | dp27 | bipod (issued fitted) | split if the mesh allows |
+
+[1] <https://warfarehistorynetwork.com/article/the-browning-automatic-rifle/>
+[2] <https://forgottenweapons.com/bren-100-round-drum>, <https://en.wikipedia.org/wiki/Bren_light_machine_gun>
 | bazooka_m1, panzerschreck | none (the RPzB 54 shield is part of the weapon) | |
 | grenades, molotov, knife, spade | none | |
 

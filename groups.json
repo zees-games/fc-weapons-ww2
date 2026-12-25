@@ -146,6 +146,18 @@
 		"_imported/ww2_walther_p38_*",
 		"addons/fc_weapons_ww2/assets/sounds/ww2_walther_p38/*"
 	],
+	"attachment-ww2_bar_m1918a2_stripped": [
+		"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped_*",
+		"_imported/ww2_bar_m1918a2_stripped.*",
+		"_imported/ww2_bar_m1918a2_stripped_*"
+	],
+	"attachment-ww2_bren_mk2_drum100": [
+		"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100_*",
+		"_imported/ww2_bren_mk2_drum100.*",
+		"_imported/ww2_bren_mk2_drum100_*"
+	],
 	"attachment-ww2_luger_p08_snail": [
 		"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail.*",
 		"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail_*",
@@ -175,6 +187,12 @@
 		"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick_*",
 		"_imported/ww2_ppsh41_stick.*",
 		"_imported/ww2_ppsh41_stick_*"
+	],
+	"attachment-ww2_sten_mk2_bayonet": [
+		"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet_*",
+		"_imported/ww2_sten_mk2_bayonet.*",
+		"_imported/ww2_sten_mk2_bayonet_*"
 	],
 	"attachment-ww2_sten_mk2_suppressor": [
 		"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor.*",

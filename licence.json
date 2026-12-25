@@ -29,6 +29,16 @@
 	},
 	{
 		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Barrel ring (bipod removed)"
+	},
+	{
+		"paths": [
 			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.*",
 			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_*"
 		],
@@ -83,6 +93,16 @@
 		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
 		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
 		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "100-round drum"
 	},
 	{
 		"paths": [
@@ -399,6 +419,16 @@
 		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
 		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
 		"title": "The Free Firearm Sound Library"
+	},
+	{
+		"paths": [
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet_*"
+		],
+		"licence": "MIT",
+		"author": "gamemann",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"title": "Sten spike bayonet"
 	},
 	{
 		"paths": [

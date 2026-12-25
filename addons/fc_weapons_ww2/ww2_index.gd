@@ -27,11 +27,14 @@ const WEAPONS := {
 }
 
 const ATTACHMENTS := {
+	&"ww2_bar_m1918a2_stripped": preload("res://addons/fc_weapons_ww2/attachments/ww2_bar_m1918a2_stripped.gd"),
+	&"ww2_bren_mk2_drum100": preload("res://addons/fc_weapons_ww2/attachments/ww2_bren_mk2_drum100.gd"),
 	&"ww2_luger_p08_snail": preload("res://addons/fc_weapons_ww2/attachments/ww2_luger_p08_snail.gd"),
 	&"ww2_m1_garand_bayonet": preload("res://addons/fc_weapons_ww2/attachments/ww2_m1_garand_bayonet.gd"),
 	&"ww2_m1_garand_m84": preload("res://addons/fc_weapons_ww2/attachments/ww2_m1_garand_m84.gd"),
 	&"ww2_m3_greasegun_suppressor": preload("res://addons/fc_weapons_ww2/attachments/ww2_m3_greasegun_suppressor.gd"),
 	&"ww2_ppsh41_stick": preload("res://addons/fc_weapons_ww2/attachments/ww2_ppsh41_stick.gd"),
+	&"ww2_sten_mk2_bayonet": preload("res://addons/fc_weapons_ww2/attachments/ww2_sten_mk2_bayonet.gd"),
 	&"ww2_sten_mk2_suppressor": preload("res://addons/fc_weapons_ww2/attachments/ww2_sten_mk2_suppressor.gd"),
 	&"ww2_thompson_m1a1_box30": preload("res://addons/fc_weapons_ww2/attachments/ww2_thompson_m1a1_box30.gd"),
 }
@@ -39,12 +42,14 @@ const ATTACHMENTS := {
 const CREDITS := [
 	{"id": "ww2_bar_m1918a2", "model": "M1918A2 BAR", "part": "model", "author": "Shorty_Digitan", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/f3eda10014fb44d4a6912ee9c742d67a"},
 	{"id": "ww2_bar_m1918a2", "model": "The Free Firearm Sound Library", "part": "sound", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library"},
+	{"id": "ww2_bar_m1918a2_stripped", "model": "Barrel ring (bipod removed)", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_bazooka_m1", "model": "M1 Bazooka", "part": "model", "author": "felixpoirier", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/c998e8a04fe44449aefc9de2ec54e51b"},
 	{"id": "ww2_bazooka_m1", "model": "M1 Bazooka side sights", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_bazooka_m1", "model": "The Free Firearm Sound Library", "part": "sound", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library"},
 	{"id": "ww2_bazooka_m1", "model": "Rocket launch", "part": "sound", "author": "qubodup", "licence": "CC0-1.0", "url": "https://opengameart.org/content/rocket-launch"},
 	{"id": "ww2_bren_mk2", "model": "Bren Mk 2", "part": "model", "author": "Shorty_Digitan", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/49cdc2f6f7054083a448fe54b9c07123"},
 	{"id": "ww2_bren_mk2", "model": "The Free Firearm Sound Library", "part": "sound", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library"},
+	{"id": "ww2_bren_mk2_drum100", "model": "100-round drum", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_dp27", "model": "The Degtyaryov machine gun (DP-27/DP-28)", "part": "model", "author": "TheDevilsEye", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/a5a4721195964569bba28925769b2569"},
 	{"id": "ww2_dp27", "model": "The Free Firearm Sound Library", "part": "sound", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library"},
 	{"id": "ww2_entrenching_spade", "model": "WW2 Military Trench Shovel", "part": "model", "author": "caboose3d", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/dd42667505104df8b3de54ecbbac08ec"},
@@ -78,6 +83,7 @@ const CREDITS := [
 	{"id": "ww2_ppsh41_stick", "model": "35-round stick", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_sten_mk2", "model": "Sten Submachine MK II", "part": "model", "author": "Arturooo3D", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/sten-submachine-mk-ii-dc8d51dac7dc4581a004593e4db730ed"},
 	{"id": "ww2_sten_mk2", "model": "The Free Firearm Sound Library", "part": "sound", "author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)", "licence": "CC0-1.0", "url": "https://opengameart.org/content/the-free-firearm-sound-library"},
+	{"id": "ww2_sten_mk2_bayonet", "model": "Sten spike bayonet", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_sten_mk2_suppressor", "model": "Mk IIS suppressor", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_stielhandgranate", "model": "Stielhandgranate WW2 german grenade", "part": "model", "author": "den4ik4irik", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/2408cf6f9ce7495e9ec7aea83774e8c2"},
 	{"id": "ww2_stielhandgranate", "model": "Generated sounds (tools/make_sounds.py)", "part": "sound", "author": "gamemann", "licence": "CC0-1.0", "url": "https://github.com/zees-games/fc-weapons-ww2"},

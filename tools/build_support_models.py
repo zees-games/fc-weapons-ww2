@@ -42,6 +42,12 @@ SIGHTS = {
     'panzerschreck': ((-0.089, 0.210, 0.140), (-0.089, 0.687, 0.140)),
 }
 
+# Accessory sockets (build_ww2_smg_parts.py models what goes on them).
+SOCKETS = {
+    'bar_m1918a2': {'bipod': (0.0, 0.847, 0.068)},
+    'bren_mk2': {'magazine': (0.0, 0.112, 0.07)},
+}
+
 RECIPES = {
     'bar_m1918a2': dict(fwd=Y, up=Z, origin=(0, -28.5, -2.0), length=1.215,
         parts={'magazine': ('magazine',), 'bolt': ('bolt-handle',), 'trigger': ('trigger',), 'bipod': ('Bipod',)}),
@@ -344,6 +350,7 @@ def build(wid, raw, out):
         (rounds if is_round else groups).setdefault(part, []).append(o)
     print('==', wid, 'scale', round(S, 6))
     marks = tuple(zip(('sight_rear', 'sight_front'), SIGHTS.get(wid, ())))
+    marks += tuple(('socket_' + m, p) for m, p in SOCKETS.get(wid, {}).items())
     export(os.path.join(out, 'ww2_%s.glb' % wid), groups, 'ww2_' + wid, marks)
     if rounds:
         objs = rounds['body']

@@ -25,6 +25,8 @@ magazine change, not a measured standard.
   barrel nut. It was fired in semi-automatic except in emergencies.
 - **M3 suppressor.** About 1,000 barrels made for the OSS. It screws on in place of the standard barrel.
 - **MP40.** No issued suppressor or optic. The stock folds under the receiver.
+- **Sten bayonet.** The Mk I socket spike (1942, 203 mm blade) fits inside the Mk II barrel nut; not with the
+  Mk IIS casing. <https://en.wikipedia.org/wiki/Sten_bayonet_mk_I>, <https://www.iwm.org.uk/collections/item/object/30002606>
 - **Left out on purpose:** M1911A1, P38 and TT-33 suppressors (experimental or post-war), Luger suppressors
   (trials only), and any pistol or SMG optic.
 

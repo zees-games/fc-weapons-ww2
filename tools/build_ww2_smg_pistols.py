@@ -168,7 +168,7 @@ SOCKETS = {
     "luger_p08": {"magazine": (0.0, 0.047, 0.065)},
     "thompson_m1a1": {"magazine": (0.0, 0.140, 0.101)},
     "ppsh41": {"magazine": (0.0, 0.219, 0.057)},
-    "sten_mk2": {"muzzle": (0.0, 0.400, 0.0519)},
+    "sten_mk2": {"muzzle": (0.0, 0.400, 0.0519), "bayonet": (0.0, 0.495, 0.0519)},
     "m3_greasegun": {"muzzle": (0.0, 0.405, 0.1129)},
 }
 

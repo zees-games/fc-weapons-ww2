@@ -17,6 +17,7 @@ const ROW := {
 	"spread": [0.45, 3.4, 6.0, 0.3],
 	"recoil": [0.35, 0.15],
 	"range": 230,
+	"mounts": ["magazine"],
 	"sound": "lmg",
 	"art": {
 		"view_tints": {"Bren_Main": Color(0.55, 0.55, 0.57), "Bren_rear_sight": Color(0.55, 0.55, 0.57), "Bren_Magazine": Color(0.55, 0.55, 0.57)},

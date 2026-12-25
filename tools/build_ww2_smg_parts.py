@@ -187,12 +187,53 @@ def m3_suppressor():
     tube(steel("bore", (0.006, 0.006, 0.006), 0.9, 0.2), y(0.3155), y(0.3168), 0.0070, bevel=0)
 
 
+def sten_mk2_bayonet():
+    """Mk I for the Sten: a socket that sits in the barrel nut, a flat spring on top, the No. 4 spike."""
+    m = steel("parkerised", (0.34, 0.34, 0.33), 0.45, 0.8)
+    y = lambda v: (0.0, v, 0.0)
+    tube(m, y(-0.012), y(0.070), 0.0100)
+    tube(m, y(0.004), y(0.016), 0.0135)
+    tube(m, y(0.068), y(0.100), 0.0100, radius_b=0.0065)
+    tube(m, y(0.098), y(0.275), 0.0058)
+    tube(m, y(0.273), y(0.303), 0.0058, radius_b=0.0008, bevel=0)
+    sweep(m, [(-0.008, 0.0118), (0.060, 0.0118)], 0.006, 0.0025, 0.0006)
+
+
+def bren_mk2_drum100():
+    """The 100-round pan: a feed tower into the magwell, the flat drum above the sight line, a front strut."""
+    m = steel("blued", (0.23, 0.23, 0.24), 0.5, 0.8)
+    z = lambda v: (0.0, 0.0, v)
+    sweep(m, [(0.0, -0.004), (0.0, 0.088)], 0.028, 0.068)
+    tube(m, z(0.082), z(0.136), 0.122, 64, bevel=0.004)
+    for low in (0.080, 0.132):
+        tube(m, z(low), z(low + 0.008), 0.128, 64)
+    for r in (0.095, 0.062):
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.0026, major_segments=64, location=(0, 0, 0.140))
+        bpy.context.object.data.materials.append(m)
+        bpy.context.object.select_set(False)
+    tube(m, z(0.138), z(0.150), 0.034, 40)
+    tube(m, z(0.148), z(0.160), 0.009, 16)
+    key = sweep(m, [(-0.030, 0.158), (0.030, 0.158)], 0.010, 0.005, 0.001)
+    key.location.x = 0.0
+    tube(m, (0.0, 0.112, 0.086), (0.0, 0.135, 0.036), 0.005, 16)
+    tube(m, (-0.022, 0.135, 0.036), (0.022, 0.135, 0.036), 0.006, 16)
+
+
+def bar_m1918a2_stripped():
+    """What is left on the barrel with the bipod off: a plain retaining ring."""
+    m = steel("parkerised", (0.27, 0.27, 0.27), 0.55, 0.75)
+    tube(m, (0.0, -0.011, 0.0), (0.0, 0.011, 0.0), 0.0132)
+
+
 PARTS = {
     "ww2_thompson_m1a1_box30": thompson_box30,
     "ww2_luger_p08_snail": luger_snail,
     "ww2_ppsh41_stick": ppsh_stick,
     "ww2_sten_mk2_suppressor": sten_suppressor,
     "ww2_m3_greasegun_suppressor": m3_suppressor,
+    "ww2_bar_m1918a2_stripped": bar_m1918a2_stripped,
+    "ww2_bren_mk2_drum100": bren_mk2_drum100,
+    "ww2_sten_mk2_bayonet": sten_mk2_bayonet,
 }
 
 

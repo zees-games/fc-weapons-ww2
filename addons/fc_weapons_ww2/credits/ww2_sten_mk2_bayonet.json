@@ -1,0 +1,10 @@
+[
+	{
+		"part": "model",
+		"title": "Sten spike bayonet",
+		"author": "gamemann",
+		"licence": "MIT",
+		"url": "https://github.com/zees-games/fc-weapons-ww2",
+		"changes": "modelled for this pack (tools/build_ww2_smg_parts.py)"
+	}
+]

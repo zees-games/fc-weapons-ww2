@@ -32,8 +32,9 @@ func _ready() -> void:
 	_attachment_models()
 	_registers()
 	_sounds()
-	var done := _failures == 0 and _sections == 7
-	print("%d checks, %d failed, %d/7 sections" % [_checks, _failures, _sections])
+	_effects()
+	var done := _failures == 0 and _sections == 8
+	print("%d checks, %d failed, %d/8 sections" % [_checks, _failures, _sections])
 	print("PASS" if done else "FAIL")
 	get_tree().quit(0 if done else 1)
 
@@ -144,6 +145,36 @@ func _attachment_models() -> void:
 			_check(root.find_child("*_glass", true, false) != null, "%s: a *_glass mesh to aim through" % a.id)
 		root.free()
 	_sections += 1
+
+
+## Each attachment here changes what it says it does on the gun it was made for.
+func _effects() -> void:
+	var bar := _fitted(&"ww2_bar_m1918a2", &"ww2_bar_m1918a2_stripped")
+	if bar:
+		_check(bar[1].deploy_ticks < bar[0].deploy_ticks and _Attachments.row(&"ww2_bar_m1918a2_stripped")["hides"] == ["bipod"], "BAR without bipod: quicker, bipod hidden")
+	var bren := _fitted(&"ww2_bren_mk2", &"ww2_bren_mk2_drum100")
+	if bren:
+		_check(bren[1].magazine == 100 and bren[1].reload_ticks > bren[0].reload_ticks, "Bren drum: 100 rounds, slower to change")
+	var sten := _fitted(&"ww2_sten_mk2", &"ww2_sten_mk2_bayonet")
+	if sten:
+		_check(sten[1].params["bash_reach"] == 1.9 and sten[1].params["bash_damage"] == 55.0, "Sten bayonet: a longer, harder bash")
+		_check(_Provider.attachments().get_attachment(&"ww2_sten_mk2_suppressor").blocks.has(&"bayonet"), "Sten suppressor: no bayonet with it")
+	_sections += 1
+
+
+func _fitted(weapon: StringName, attachment: StringName) -> Array:
+	var bare: GSWeaponDef = null
+	for def in _Pack.weapons():
+		if def.id == weapon:
+			bare = def
+	var fit := GSWeaponFitting.make(weapon)
+	var a: GSWeaponAttachment = _Provider.attachments().get_attachment(attachment)
+	_check(bare != null and a != null and a.fits(bare), "%s: fits %s" % [attachment, weapon])
+	if bare == null or a == null:
+		return []
+	var on: GSWeaponDef = bare.duplicate(true)
+	_check(a.apply_to(on).ok, "%s: applies" % attachment)
+	return [bare, on]
 
 
 ## As a game takes the pack: through fc-weapons' source, on a stand-in base.

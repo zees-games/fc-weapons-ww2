@@ -9,5 +9,6 @@ const ROW := {
 	"mount": "muzzle",
 	"weapons": ["ww2_sten_mk2"],
 	"params": {"suppressed": true},
+	"blocks": ["bayonet"],
 	"scale": {"max_range": 0.85},
 }

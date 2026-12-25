@@ -17,6 +17,7 @@ const ROW := {
 	"spread": [0.6, 3.4, 6.0, 0.35],
 	"recoil": [0.45, 0.2],
 	"range": 220,
+	"mounts": ["bipod"],
 	"sound": "lmg",
 	"art": {
 		"view_tints": {"bipod": Color(0.55, 0.55, 0.57), "body-metal": Color(0.55, 0.55, 0.57), "body-metal-stock": Color(0.55, 0.55, 0.57), "sight": Color(0.55, 0.55, 0.57), "Grip-metal": Color(0.55, 0.55, 0.57), "Reciever": Color(0.55, 0.55, 0.57), "Material": Color(0.55, 0.55, 0.57), "Magazine": Color(0.55, 0.55, 0.57), "Trigger": Color(0.55, 0.55, 0.57)},

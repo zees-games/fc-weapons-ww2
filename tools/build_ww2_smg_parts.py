@@ -1,5 +1,5 @@
-# The SMG and pistol accessories, modelled from scratch (MIT, ours): drum, snail
-# drum, stick magazine and two suppressors. Each is built with its origin at the
+# The SMG and pistol accessories, modelled from scratch (MIT, ours): box
+# magazine, snail drum, stick magazine and two suppressors. Each is built with its origin at the
 # gun's socket_<mount>, metres, muzzle +Y in Blender (-Z in Godot).
 #
 #   blender -b -P tools/build_ww2_smg_parts.py -- <out_dir> [part...]
@@ -101,29 +101,22 @@ def sweep(mat, path, width, depth, bevel=0.002):
     return finish(bm, mat, bevel)
 
 
-def thompson_drum():
-    """Type L, 50 rounds: a flat drum on the bore's axis with a winding key in front."""
-    m = steel("blued", (0.09, 0.095, 0.105), 0.4)
-    c = Vector((0.0, 0.0, -0.122))
-    at = lambda y, x=0.0, z=0.0: c + Vector((x, y, z))
-    tube(m, at(-0.026), at(0.026), 0.084, 72)
-    for y in (-0.027, 0.027):
-        tube(m, at(y - 0.0035), at(y + 0.0035), 0.087, 72)
-    tube(m, at(0.026), at(0.034), 0.060, 64)
-    tube(m, at(0.032), at(0.042), 0.022, 32)
-    sweep(m, [(0.045, c.z - 0.040), (0.045, c.z + 0.040)], 0.012, 0.007)
-    for k in range(12):
-        a = k * math.tau / 12
-        tube(m, at(0.026, math.cos(a) * 0.072, math.sin(a) * 0.072),
-             at(0.032, math.cos(a) * 0.072, math.sin(a) * 0.072), 0.0045, 12)
-    sweep(m, [(0.0, -0.040), (0.0, -0.001)], 0.026, 0.038)
-    for x in (-0.0145, 0.0145):
-        sweep(m, [(0.0, -0.040), (0.0, -0.006)], 0.004, 0.012, 0.001)
+def thompson_box30():
+    """The 30-round box: the gun's own 20-round one, drawn down to ten inches."""
+    m = steel("blued", (0.25, 0.245, 0.26), 0.45)
+    y, foot = -0.0015, -0.268
+    sweep(m, [(y, -0.001), (y, foot)], 0.022, 0.038)
+    # The catch rail down the back, and the pressed rib down each side.
+    sweep(m, [(y - 0.021, -0.040), (y - 0.021, foot + 0.006)], 0.008, 0.005, 0.001)
+    for x in (-0.0112, 0.0112):
+        rib = sweep(m, [(y, -0.100), (y, foot + 0.018)], 0.0022, 0.012, 0.0008)
+        rib.location.x = x
+    sweep(m, [(y, foot), (y, foot - 0.007)], 0.027, 0.045)
 
 
 def luger_snail():
     """TM 08, 32 rounds: a straight tower down the grip and a tilted snail drum."""
-    m = steel("blued", (0.11, 0.115, 0.125), 0.38)
+    m = steel("blued", (0.27, 0.265, 0.27), 0.45)
     lean = Vector((0.0, -0.475, -0.880))
     top = Vector((0.0, -0.002, -0.004))
     end = top + lean * 0.150
@@ -150,7 +143,7 @@ def luger_snail():
 
 def ppsh_stick():
     """The 35-round curved box."""
-    m = steel("parkerised", (0.13, 0.135, 0.13), 0.5, 0.75)
+    m = steel("parkerised", (0.30, 0.30, 0.30), 0.5, 0.75)
     radius, length = 0.42, 0.215
     path = [(0.0, 0.004)]
     for i in range(0, 15):
@@ -167,7 +160,7 @@ def ppsh_stick():
 
 def sten_suppressor():
     """Mk II(S): the fat casing with its laced canvas hand guard."""
-    m = steel("blued", (0.048, 0.048, 0.050), 0.48)
+    m = steel("blued", (0.19, 0.185, 0.19), 0.48)
     canvas = steel("canvas", (0.19, 0.17, 0.10), 0.95, 0.0, 0.09)
     y = lambda v: (0.0, v, 0.0)
     tube(m, y(-0.004), y(0.022), 0.0235)
@@ -183,7 +176,7 @@ def sten_suppressor():
 
 def m3_suppressor():
     """The OSS barrel: a perforated sleeve inside a long can, replacing the plain barrel."""
-    m = steel("parkerised", (0.070, 0.074, 0.068), 0.55, 0.75)
+    m = steel("parkerised", (0.36, 0.355, 0.345), 0.55, 0.75)
     y = lambda v: (0.0, v, 0.0)
     tube(m, y(-0.004), y(0.030), 0.0240)
     tube(m, y(0.026), y(0.070), 0.0240, radius_b=0.0290, bevel=0)
@@ -195,7 +188,7 @@ def m3_suppressor():
 
 
 PARTS = {
-    "ww2_thompson_m1a1_drum": thompson_drum,
+    "ww2_thompson_m1a1_box30": thompson_box30,
     "ww2_luger_p08_snail": luger_snail,
     "ww2_ppsh41_stick": ppsh_stick,
     "ww2_sten_mk2_suppressor": sten_suppressor,

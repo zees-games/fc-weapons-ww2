@@ -10,7 +10,7 @@ magazine change, not a measured standard.
 | `ww2_luger_p08` | 9x19 mm | 8 | semi | - | 2.3 s | 222 / 100 mm | TM08 32-round snail drum (issued with the long LP08, fits the P08) |
 | `ww2_walther_p38` | 9x19 mm | 8 | semi (DA/SA) | - | 2.1 s | 216 / 125 mm | none standard |
 | `ww2_tt33` | 7.62x25 mm | 8 | semi | - | 2.0 s | 196 / 116 mm | none standard |
-| `ww2_thompson_m1a1` | .45 ACP | 30 (20 also issued) | select fire | ~700 rpm | 3.0 s | 813 / 267 mm | see the drum note below |
+| `ww2_thompson_m1a1` | .45 ACP | 20 or 30 | select fire | ~700 rpm | 3.0 s | 813 / 267 mm | 30-round box |
 | `ww2_mp40` | 9x19 mm | 32 | full auto only | ~500 rpm | 3.0 s | 833 (630 folded) / 251 mm | none standard |
 | `ww2_ppsh41` | 7.62x25 mm | 71 drum or 35 stick | select fire | ~900 rpm | drum 4.0 s, stick 2.8 s | 843 / 269 mm | 35-round curved stick (1942 on) |
 | `ww2_sten_mk2` | 9x19 mm | 32 | select fire | ~550 rpm | 3.2 s (side feed) | 762 / 197 mm | Mk IIS integral suppressor |
@@ -18,10 +18,9 @@ magazine change, not a measured standard.
 
 ## Notes
 
-- **Thompson drum.** The M1 and M1A1 dropped the receiver cuts for the drum: they take 20 and 30-round
-  box magazines only. The 50-round L drum is an M1928A1 (and earlier) part. The owner's list asks for a
-  Thompson 50-round drum, so the pack carries it as an optional attachment and records here that it is not
-  true to the M1A1.
+- **Thompson magazines.** The M1 and M1A1 dropped the receiver cuts for the drum: they take 20 and 30-round
+  box magazines only (the 50-round L drum is an M1928A1 and earlier part). The gun carries the 20-round box
+  its model shows; the 30-round box is the attachment.
 - **Sten Mk IIS.** The suppressor is built round its own ported barrel. It replaces the Mk II barrel and
   barrel nut. It was fired in semi-automatic except in emergencies.
 - **M3 suppressor.** About 1,000 barrels made for the OSS. It screws on in place of the standard barrel.

@@ -279,13 +279,13 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30.*",
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30_*"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
 		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "50-round drum"
+		"title": "30-round box"
 	},
 	{
 		"paths": [

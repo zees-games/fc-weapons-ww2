@@ -1,6 +1,6 @@
 extends RefCounted
 
-## US .45 submachine gun: heavy and hard hitting.
+## US .45 submachine gun: heavy, a 20-round box, or a 30-round one.
 
 const ROW := {
 	"id": &"ww2_thompson_m1a1",
@@ -11,7 +11,7 @@ const ROW := {
 	"modes": ["auto", "semi"],
 	"rpm": 700,
 	"damage": 21,
-	"magazine": 30,
+	"magazine": 20,
 	"reserve": 150,
 	"reload": 3.0,
 	"kg": 4.8,

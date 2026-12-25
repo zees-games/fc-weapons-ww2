@@ -62,7 +62,10 @@ CFG = {
     "sten_mk2": {"rot": 0, "length": 0.762, "origin": (0.35, 0.56), "base": "body",
                  "groups": {"magazine": ["Object_20"], "bolt": ["Object_14#1"]}},
     "m3_greasegun": {"rot": -90, "length": 0.757, "origin": (0.19, 0.32), "base": "body",
-                     "groups": {"magazine": ["m3_low.004_DefaultMaterial_0"]}},
+                     "groups": {"magazine": ["m3_low.004_DefaultMaterial_0"]},
+                     # The source's front blade tops out below the peep: draw it up
+                     # to the sight line. (half width, y from, y to, z above, new top)
+                     "post": (0.0015, 0.32, 0.37, 0.158, 0.169)},
 }
 
 
@@ -157,7 +160,7 @@ SIGHTS = {
     "mp40": ((0.172, 0.150), (0.556, 0.154)),
     "ppsh41": ((0.110, 0.094), (0.480, 0.097)),
     "sten_mk2": ((0.015, 0.080), (0.305, 0.078)),
-    "m3_greasegun": ((-0.035, 0.169), (0.340, 0.165)),
+    "m3_greasegun": ((-0.035, 0.169), (0.340, 0.169)),
 }
 SOCKETS = {
     "luger_p08": {"magazine": (0.0, 0.047, 0.065)},
@@ -304,6 +307,12 @@ def build(wid, cfg, parts, out_dir):
         ob.data.transform(move)
         if node == "magazine" and "mag_lift" in cfg:
             ob.data.transform(mathutils.Matrix.Translation((0.0, 0.0, cfg["mag_lift"])))
+        if "post" in cfg:
+            half, y0, y1, above, top_z = cfg["post"]
+            tip = [v for v in ob.data.vertices if abs(v.co.x) < half and y0 < v.co.y < y1 and v.co.z > above]
+            rise = top_z - max((v.co.z for v in tip), default=top_z)
+            for v in tip:
+                v.co.z += rise
     for node in sorted({g for g, _ in kept}):
         obs = [o for g, o in kept if g == node]
         bpy.ops.object.select_all(action="DESELECT")

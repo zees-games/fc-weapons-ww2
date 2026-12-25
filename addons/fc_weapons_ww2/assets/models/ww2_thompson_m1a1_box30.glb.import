@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b57dg2e6wlb17"
-path="res://.godot/imported/ww2_thompson_m1a1_drum.glb-0ecdcd74598628355ef2c5bf6dbd7c1c.scn"
+uid="uid://wyprogvd1dy7"
+path="res://.godot/imported/ww2_thompson_m1a1_box30.glb-05625795f1ec3110e2b2918c4f5e2c2b.scn"
 
 [deps]
 
-source_file="res://addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum.glb"
-dest_files=["res://.godot/imported/ww2_thompson_m1a1_drum.glb-0ecdcd74598628355ef2c5bf6dbd7c1c.scn"]
+source_file="res://addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30.glb"
+dest_files=["res://.godot/imported/ww2_thompson_m1a1_box30.glb-05625795f1ec3110e2b2918c4f5e2c2b.scn"]
 
 [params]
 

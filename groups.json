@@ -182,10 +182,10 @@
 		"_imported/ww2_sten_mk2_suppressor.*",
 		"_imported/ww2_sten_mk2_suppressor_*"
 	],
-	"attachment-ww2_thompson_m1a1_drum": [
-		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum.*",
-		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum_*",
-		"_imported/ww2_thompson_m1a1_drum.*",
-		"_imported/ww2_thompson_m1a1_drum_*"
+	"attachment-ww2_thompson_m1a1_box30": [
+		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30.*",
+		"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30_*",
+		"_imported/ww2_thompson_m1a1_box30.*",
+		"_imported/ww2_thompson_m1a1_box30_*"
 	]
 }

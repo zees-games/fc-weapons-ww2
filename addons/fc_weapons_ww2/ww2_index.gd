@@ -33,7 +33,7 @@ const ATTACHMENTS := {
 	&"ww2_m3_greasegun_suppressor": preload("res://addons/fc_weapons_ww2/attachments/ww2_m3_greasegun_suppressor.gd"),
 	&"ww2_ppsh41_stick": preload("res://addons/fc_weapons_ww2/attachments/ww2_ppsh41_stick.gd"),
 	&"ww2_sten_mk2_suppressor": preload("res://addons/fc_weapons_ww2/attachments/ww2_sten_mk2_suppressor.gd"),
-	&"ww2_thompson_m1a1_drum": preload("res://addons/fc_weapons_ww2/attachments/ww2_thompson_m1a1_drum.gd"),
+	&"ww2_thompson_m1a1_box30": preload("res://addons/fc_weapons_ww2/attachments/ww2_thompson_m1a1_box30.gd"),
 }
 
 const CREDITS := [
@@ -64,7 +64,7 @@ const CREDITS := [
 	{"id": "ww2_sten_mk2_suppressor", "model": "Mk IIS suppressor", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_stielhandgranate", "model": "Stielhandgranate", "part": "model", "author": "den4ik4irik", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/2408cf6f9ce7495e9ec7aea83774e8c2"},
 	{"id": "ww2_thompson_m1a1", "model": "M1A1 Thompson", "part": "model", "author": "MaX3Dd", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/m1a1-thompson-bbeb0c969a084525940c27bbaccb666c"},
-	{"id": "ww2_thompson_m1a1_drum", "model": "50-round drum", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
+	{"id": "ww2_thompson_m1a1_box30", "model": "30-round box", "part": "model", "author": "gamemann", "licence": "MIT", "url": "https://github.com/zees-games/fc-weapons-ww2"},
 	{"id": "ww2_trench_knife", "model": "Trench Knife", "part": "model", "author": "dakotakimble", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/aafbf9c185a346989cdfffd8fc58701d"},
 	{"id": "ww2_tt33", "model": "Tulsky Tokarev(TT)", "part": "model", "author": "e.belous", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/tulsky-tokarevtt-525134dace5646f282b7ce727e787fe2"},
 	{"id": "ww2_walther_p38", "model": "Walther P38 - GameAsset", "part": "model", "author": "David Falke", "licence": "CC-BY-4.0", "url": "https://sketchfab.com/3d-models/walther-p38-gameasset-025da25199704b5ebd8b0abf378deee9"},

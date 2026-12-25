@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxxpypw8pe325"
-path.s3tc="res://.godot/imported/ww2_thompson_m1a1_drum_blued.jpg-72292ebaae7163de7e67c0c293bd61ae.s3tc.ctex"
-path.etc2="res://.godot/imported/ww2_thompson_m1a1_drum_blued.jpg-72292ebaae7163de7e67c0c293bd61ae.etc2.ctex"
+uid="uid://bu5gjmtfepbcr"
+path.s3tc="res://.godot/imported/ww2_thompson_m1a1_box30_blued.jpg-f3b02cc50672d68a83c6a623ed83b03f.s3tc.ctex"
+path.etc2="res://.godot/imported/ww2_thompson_m1a1_box30_blued.jpg-f3b02cc50672d68a83c6a623ed83b03f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "bdd463f61289b96f05bfeb5178c0e102"
+"md5": "6a407123341182b5b96b3ac938d31ace"
 }
 
 [deps]
 
-source_file="res://addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_drum_blued.jpg"
-dest_files=["res://.godot/imported/ww2_thompson_m1a1_drum_blued.jpg-72292ebaae7163de7e67c0c293bd61ae.s3tc.ctex", "res://.godot/imported/ww2_thompson_m1a1_drum_blued.jpg-72292ebaae7163de7e67c0c293bd61ae.etc2.ctex"]
+source_file="res://addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30_blued.jpg"
+dest_files=["res://.godot/imported/ww2_thompson_m1a1_box30_blued.jpg-f3b02cc50672d68a83c6a623ed83b03f.s3tc.ctex", "res://.godot/imported/ww2_thompson_m1a1_box30_blued.jpg-f3b02cc50672d68a83c6a623ed83b03f.etc2.ctex"]
 
 [params]
 

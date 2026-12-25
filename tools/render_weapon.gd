@@ -6,6 +6,9 @@ const CELL := Vector2i(480, 270)
 const HELD := Vector2i(480, 360)
 const STEP := 1.0 / 60.0
 const RELOAD_SECONDS := 3.0
+## A blade is shown through its swing and a throwable through its wind-up and throw, seconds after the start.
+const MELEE_MODES: Array = [["fp", 0.0], ["swing", 0.06], ["swing", 0.14], ["swing", 0.22], ["swing", 0.34], ["inspect", 0.8], ["inspect", 1.6]]
+const THROW_MODES: Array = [["fp", 0.0], ["windup", 0.3], ["windup", 1.0], ["throw", 0.06], ["throw", 0.14], ["throw", 0.24], ["throw", 0.5]]
 const MODES: Array = [["fp", 0.0], ["ads", 0.0], ["sight", 0.0], ["reload", 0.15], ["reload", 0.35], ["reload", 0.55], ["reload", 0.8]]
 
 
@@ -33,8 +36,7 @@ func _initialize() -> void:
 				fit.fit(mount, id)
 				fits.append(fit)
 				names.append(String(id))
-		if not String(rows[def.id].get("motion", "gun")) in ["melee", "throw"]:
-			await _view_sheet(def, rows[def.id], fits, out)
+		await _view_sheet(def, rows[def.id], fits, out)
 		await _held_sheet(def, rows[def.id], fits, out)
 		print("RESULT %s: %s" % [def.id, ", ".join(names)])
 	quit()
@@ -63,10 +65,12 @@ func _art(def: GSWeaponDef, row: Dictionary) -> AwWeaponVisual:
 
 
 func _view_sheet(def: GSWeaponDef, row: Dictionary, fits: Array[GSWeaponFitting], out: String) -> void:
-	var sheet := Image.create(CELL.x * MODES.size(), CELL.y * fits.size(), false, Image.FORMAT_RGB8)
+	var motion := String(row.get("motion", "gun"))
+	var modes: Array = MELEE_MODES if motion == "melee" else THROW_MODES if motion == "throw" else MODES
+	var sheet := Image.create(CELL.x * modes.size(), CELL.y * fits.size(), false, Image.FORMAT_RGB8)
 	for i in fits.size():
-		for k in MODES.size():
-			var img: Image = await _view_shot(def, row, fits[i], MODES[k][0], MODES[k][1])
+		for k in modes.size():
+			var img: Image = await _view_shot(def, row, fits[i], modes[k][0], modes[k][1])
 			sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(k, i) * CELL)
 	sheet.save_png("%s/%s-fp.png" % [out, def.id])
 
@@ -94,6 +98,20 @@ func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: S
 		view.on_reload_begin(0, def.magazine, 0.0, RELOAD_SECONDS)
 		for i in ceili(at * RELOAD_SECONDS / STEP):
 			view.on_reload(i * STEP / RELOAD_SECONDS)
+			view.advance(STEP)
+	if mode == "swing":
+		view.on_swing()
+	elif mode == "throw":
+		view.on_windup(1.0)
+		for i in 30:
+			view.advance(STEP)
+		view.on_throw()
+	elif mode == "inspect":
+		view.inspect()
+	if mode in ["swing", "throw", "inspect", "windup"]:
+		for i in ceili((0.5 if mode == "windup" else at) / STEP):
+			if mode == "windup":
+				view.on_windup(at)
 			view.advance(STEP)
 	cam.fov = 80.0 * view.aim_fov_scale()
 	var img := await _grab()

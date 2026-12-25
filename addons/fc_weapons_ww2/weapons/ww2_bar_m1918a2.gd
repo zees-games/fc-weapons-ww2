@@ -19,6 +19,7 @@ const ROW := {
 	"range": 220,
 	"sound": "lmg",
 	"art": {
+		"view_tints": {"bipod": Color(0.55, 0.55, 0.57), "body-metal": Color(0.55, 0.55, 0.57), "body-metal-stock": Color(0.55, 0.55, 0.57), "sight": Color(0.55, 0.55, 0.57), "Grip-metal": Color(0.55, 0.55, 0.57), "Reciever": Color(0.55, 0.55, 0.57), "Material": Color(0.55, 0.55, 0.57), "Magazine": Color(0.55, 0.55, 0.57), "Trigger": Color(0.55, 0.55, 0.57)},
 		"muzzle": 0.92,
 		"muzzle_offset": Vector3(0, 0.07, 0),
 		"support_grip": Vector3(0, 0, -0.35),

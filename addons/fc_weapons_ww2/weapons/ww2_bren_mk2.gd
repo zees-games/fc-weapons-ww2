@@ -19,6 +19,7 @@ const ROW := {
 	"range": 230,
 	"sound": "lmg",
 	"art": {
+		"view_tints": {"Bren_Main": Color(0.55, 0.55, 0.57), "Bren_rear_sight": Color(0.55, 0.55, 0.57), "Bren_Magazine": Color(0.55, 0.55, 0.57)},
 		"muzzle": 0.8,
 		"muzzle_offset": Vector3(0, 0.07, 0),
 		"support_grip": Vector3(0, -0.01, -0.25),

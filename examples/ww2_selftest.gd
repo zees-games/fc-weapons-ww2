@@ -1,0 +1,142 @@
+extends Node
+
+## The headless suite. Every check runs over whatever weapons the pack has, so adding one needs no edit here.
+
+const _Pack := preload("res://addons/fc_weapons_ww2/ww2_pack.gd")
+const _Provider := preload("res://addons/fc_weapons_ww2/spawn_provider.gd")
+const _Attachments := preload("res://addons/fc_weapons_ww2/ww2_attachments.gd")
+const _Art := preload("res://addons/fc_weapons_ww2/ww2_art.gd")
+const _Source := preload("res://addons/fc_weapons/content/aw_pack_source.gd")
+const _AttachmentArt := preload("res://addons/fc_weapons/art/aw_attachment_art.gd")
+
+## Muzzle to butt, metres, of anything a player can carry here.
+const LENGTH := Vector2(0.05, 2.0)
+const TRIANGLES_MAX := 60000
+
+var _checks := 0
+var _failures := 0
+var _sections := 0
+
+
+func _ready() -> void:
+	print("fc-weapons-ww2 self-test")
+	_definitions()
+	_provider()
+	_models()
+	_attachment_fits()
+	_attachment_models()
+	_registers()
+	var done := _failures == 0 and _sections == 6
+	print("%d checks, %d failed, %d/6 sections" % [_checks, _failures, _sections])
+	print("PASS" if done else "FAIL")
+	get_tree().quit(0 if done else 1)
+
+
+func _check(ok: bool, what: String) -> void:
+	_checks += 1
+	if not ok:
+		_failures += 1
+		print("  FAIL %s" % what)
+
+
+func _definitions() -> void:
+	for def in _Pack.weapons():
+		var id := String(def.id)
+		_check(id.begins_with("ww2_"), "%s: id prefix" % id)
+		_check(def.display_name != "" and def.weight > 0.0, "%s: name and weight" % id)
+		_check(def.tags.has(_Pack.TAG_OWN_PARTS), "%s: carries own_parts" % id)
+		_check(def.tuning != null and def.behaviour_path != "", "%s: behaviour and tuning" % id)
+		_check(def.use_interval_ticks > 0, "%s: fires at some rate" % id)
+	_check(_Pack.errors.is_empty(), "profiles load: %s" % ", ".join(_Pack.errors))
+	_sections += 1
+
+
+func _provider() -> void:
+	var count := _Pack.ids().size()
+	_check(_Provider.weapon_defs().size() == count, "a def per weapon")
+	_check(_Provider.art_rows().size() == count, "an art row per weapon")
+	_check(_Provider.sound_classes().size() == count, "a sound class per weapon")
+	_check(_Provider.spawn_entries().size() == count, "a spawn entry per weapon")
+	for row in _Provider.credits():
+		_check(str(row["author"]) != "" and str(row["url"]) != "", "%s: credited" % row["id"])
+	_sections += 1
+
+
+func _models() -> void:
+	for id in _Pack.ids():
+		var row := _Art.row(id)
+		var scene := load(str(row["model"])) as PackedScene
+		_check(scene != null, "%s: model loads" % id)
+		if scene == null:
+			continue
+		var root := scene.instantiate() as Node3D
+		add_child(root)
+		_model(String(id), row, root)
+		for mount in _Pack.row(id).get("mounts", []):
+			_check(root.find_child("socket_%s" % mount, true, false) != null, "%s: node socket_%s" % [id, mount])
+		root.queue_free()
+	_sections += 1
+
+
+func _model(id: String, row: Dictionary, root: Node3D) -> void:
+	var box := _bounds(root)
+	_check(box.size.z > LENGTH.x and box.size.z < LENGTH.y, "%s: length %.2f m" % [id, box.size.z])
+	_check(box.grow(0.02).has_point(Vector3.ZERO), "%s: origin at the grip, inside %s" % [id, box])
+	_check(_triangles(root) <= TRIANGLES_MAX, "%s: %d triangles" % [id, _triangles(root)])
+	for key in ["mag_node", "bolt_node"]:
+		if row.has(key):
+			_check(root.find_child(str(row[key]), true, false) != null, "%s: %s '%s'" % [id, key, row[key]])
+	if row["motion"] != "gun":
+		return
+	_check(box.position.z < -absf(box.end.z), "%s: the muzzle points down -Z" % id)
+	for mark in ["sight_rear", "sight_front"]:
+		_check(root.find_child(mark, true, false) != null, "%s: node %s" % [id, mark])
+
+
+func _attachment_fits() -> void:
+	var defs := _Pack.weapons()
+	for a in _Attachments.all():
+		for def in defs:
+			_check(a.fits(def) == a.fits_weapons.has(def.id), "%s on %s" % [a.id, def.id])
+	_sections += 1
+
+
+func _attachment_models() -> void:
+	_Attachments.register_art()
+	for a in _Attachments.all():
+		_check(str(_AttachmentArt.of(a.id).get("path", "")) == a.model, "%s: a rig finds its model" % a.id)
+		var scene := load(a.model) as PackedScene
+		_check(scene != null, "%s: model loads" % a.id)
+		if scene == null:
+			continue
+		var root := scene.instantiate()
+		if _Attachments.row(a.id).get("aim", "") != "":
+			_check(root.find_child("*_glass", true, false) != null, "%s: a *_glass mesh to aim through" % a.id)
+		root.free()
+	_sections += 1
+
+
+## As a game takes the pack: through fc-weapons' source, on a stand-in base.
+func _registers() -> void:
+	var defs := _Provider.weapon_defs()
+	_Source.register("fc_weapons_ww2", load("res://addons/fc_weapons_ww2/spawn_provider.gd"), func() -> Array[GSWeaponDef]: return defs)
+	_check(true, "registers")
+	_sections += 1
+
+
+func _bounds(root: Node3D) -> AABB:
+	var out := AABB()
+	var first := true
+	for mesh: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		var box := mesh.global_transform * mesh.get_aabb()
+		out = box if first else out.merge(box)
+		first = false
+	return out
+
+
+func _triangles(root: Node) -> int:
+	var out := 0
+	for node: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		for s in node.mesh.get_surface_count():
+			out += node.mesh.surface_get_array_index_len(s) / 3
+	return out

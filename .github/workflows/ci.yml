@@ -1,0 +1,27 @@
+# The same gate as the other packs: every script parses, every suite runs, the efficiency and hygiene checks pass.
+name: CI
+
+on:
+    push:
+        branches: ['**']
+        paths-ignore:
+            - '**/*.md'
+            - 'screenshots/**'
+    pull_request:
+    workflow_dispatch:
+
+jobs:
+    tables:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - run: python3 tools/build_tables.py --check
+    validate:
+        uses: gamespice-platform/ci/.github/workflows/validate.yml@v1.4.9
+        with:
+            suite-timeout: 900
+            profiles: true
+            efficiency: true
+            hygiene: true
+        secrets:
+            DEPS_TOKEN: ${{ secrets.GS_DEPS_TOKEN }}

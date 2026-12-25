@@ -1,0 +1,16 @@
+{
+	"schema": 1,
+	"title": "WW2 Weapons",
+	"kinds": [
+		"weapon"
+	],
+	"games": "*",
+	"categories": [
+		"melee",
+		"sidearm",
+		"primary",
+		"heavy",
+		"thrown"
+	],
+	"entries": []
+}

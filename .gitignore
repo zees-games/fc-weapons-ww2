@@ -1,7 +1,43 @@
-# Godot
+# Godot 4
 .godot/
 .import/
-__pycache__/
+/android/
+
+# The gs-* addons and fc_weapons are separate repositories: linked in, never committed.
+# tools/link_addons.sh links them from the sibling checkouts; bootstrap.sh derives this
+# project's dependencies from the lines below.
+/addons/fc_weapons
+/addons/gs_core
+/addons/gs_profile
+/addons/gs_combat
+/addons/gs_weapon
+/addons/gs_net
+/addons/gs_physics
+/addons/gs_fx
+/addons/gs_audio
+/addons/gs_player
+/addons/gs_player_controller
+/addons/gs_player_char
+/addons/gs_animation
+
+# Linked for local suites only.
+/addons/godot-sqlite
+/addons/gs_bot
+/addons/gs_bot_record
+/addons/gs_sim
+/addons/gs_sql
+
+# Exports
 build/
+export.cfg
 export_presets.cfg
+*.translation
+
+# Screenshots are evidence for a review, not assets.
+/screenshots/
+
 .DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
+*.blend1

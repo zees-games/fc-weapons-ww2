@@ -6,7 +6,7 @@ An optional weapons pack for [Fatal Contact](https://github.com/zees-games/game-
 | --- | --- |
 | Pack | In progress; bolt-action and self-loading rifles beyond the M1 Garand are still being added |
 | Models | Free CC-BY 4.0 works from Sketchfab, scaled and split for animation; detail and texture quality vary between authors |
-| Sounds | The M1 Garand has recordings of its own; the others reuse the game's sounds |
+| Sounds | Every gun fires its own repitched recordings and launchers add a rocket launch; melee and thrown use generated swings and throws; suppressed shots, blasts and hits are the game's |
 | Insignia | No Nazi insignia on any model or texture |
 
 ## Shots

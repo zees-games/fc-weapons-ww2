@@ -6,7 +6,7 @@ const CELL := Vector2i(480, 270)
 ## The last shot is judged at the action: this part of the frame (shares), drawn large enough to see the bolt.
 const LAST_CELL := Vector2i(640, 360)
 const LAST_FRAME := Vector2i(3840, 2160)
-const LAST_PART := Rect2(0.66, 0.34, 0.32, 0.32)
+const LAST_PART := Rect2(0.55, 0.42, 0.45, 0.45)
 const HELD := Vector2i(480, 360)
 const STEP := 1.0 / 60.0
 const RELOAD_SECONDS := 3.0
@@ -92,6 +92,17 @@ func _last_sheet(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, out: S
 		var img: Image = await _view_shot(def, row, fit, LAST_MODES[k][0], LAST_MODES[k][1])
 		sheet.blit_rect(img, Rect2i(Vector2i.ZERO, LAST_CELL), Vector2i(k % across, k / across) * LAST_CELL)
 	sheet.save_png("%s/%s-last.png" % [out, def.id])
+	for k in LAST_MODES.size():
+		var img: Image = await _view_shot(def, row, fit, LAST_MODES[k][0], LAST_MODES[k][1], true)
+		sheet.blit_rect(img, Rect2i(Vector2i.ZERO, LAST_CELL), Vector2i(k % across, k / across) * LAST_CELL)
+	sheet.save_png("%s/%s-action.png" % [out, def.id])
+
+
+## Turns [param cam] on the bolt's place at rest, from the gun's right and above, where its travel shows.
+func _watch_bolt(cam: Camera3D, bolt: Node3D, rest: Vector3) -> void:
+	var middle := (bolt as MeshInstance3D).get_aabb().get_center() if bolt is MeshInstance3D else Vector3.ZERO
+	var at := (bolt.get_parent() as Node3D).global_transform * (rest + bolt.basis * middle)
+	cam.look_at_from_position(at + Vector3(0.26, 0.2, 0.1), at, Vector3.UP)
 
 
 ## Fires with [param left] rounds after the shot, then runs [param seconds]; the thrown part flies in [param fx].
@@ -108,7 +119,7 @@ func _fire(view: AwViewModel, fx: AwShotFx, left: int, seconds: float) -> void:
 		fx._process(STEP)
 
 
-func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: String, at: float) -> Image:
+func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: String, at: float, side: bool = false) -> Image:
 	var close := mode in ["shot", "empty", "refill"]
 	root.size = Vector2i(1920, 1080) if mode == "sight" else LAST_FRAME if close else CELL * 2
 	var cam := Camera3D.new()
@@ -128,6 +139,8 @@ func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: S
 	view.aim(mode == "ads" or mode == "sight")
 	for i in 90:
 		view.advance(STEP)
+	var bolt := view.find_child(String(row.get("bolt_node", "")), true, false) as Node3D if side else null
+	var rest := bolt.position if bolt else Vector3.ZERO
 	if mode == "reload":
 		view.on_reload_begin(0, def.magazine, 0.0, RELOAD_SECONDS)
 		for i in ceili(at * RELOAD_SECONDS / STEP):
@@ -161,8 +174,18 @@ func _view_shot(def: GSWeaponDef, row: Dictionary, fit: GSWeaponFitting, mode: S
 				view.on_windup(at)
 			view.advance(STEP)
 	cam.fov = 80.0 * view.aim_fov_scale()
+	var watcher := Camera3D.new()
+	root.add_child(watcher)
+	if bolt:
+		watcher.fov = 55.0
+		watcher.near = 0.01
+		_watch_bolt(watcher, bolt, rest)
+		watcher.current = true
 	var img := await _grab()
-	if mode == "sight":
+	watcher.queue_free()
+	if side:
+		img.resize(LAST_CELL.x, LAST_CELL.y, Image.INTERPOLATE_LANCZOS)
+	elif mode == "sight":
 		img = img.get_region(Rect2i((img.get_size() - CELL) / 2, CELL))
 	elif close:
 		img = img.get_region(Rect2i(Rect2(LAST_PART.position * Vector2(LAST_FRAME), LAST_PART.size * Vector2(LAST_FRAME))))

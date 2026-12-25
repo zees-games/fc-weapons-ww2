@@ -1,0 +1,7 @@
+# Godot
+.godot/
+.import/
+__pycache__/
+build/
+export_presets.cfg
+.DS_Store

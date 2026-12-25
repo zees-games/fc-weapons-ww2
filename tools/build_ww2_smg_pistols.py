@@ -16,6 +16,7 @@ import sys
 import bmesh
 import bpy
 import mathutils
+import numpy as np
 
 SRC = os.environ.get("WW2_SRC", "/home/gamedev/scratch/ww2-src")
 W = "Bullet_Shell_low_MA_1_WaltherP38_0#%d"
@@ -31,10 +32,10 @@ CFG = {
                            "magazine": ["%s_1911magazine_0" % n for n in (
                                "Magazine", "Magazine Follower", "Bullet", "Bullet Casing", "Bullet Primer")],
                            "hammer": ["Hammer_1911frame_0"], "trigger": ["Trigger_1911frame_0"]}},
-    "luger_p08": {"rot": 90, "length": 0.222, "origin": (0.17, 0.35), "base": "frame",
+    "luger_p08": {"satin": True, "rot": 90, "length": 0.222, "origin": (0.17, 0.35), "base": "frame",
                   "groups": {"slide": ["defaultMaterial.001", "defaultMaterial.002", "defaultMaterial.003"],
                              "magazine": ["defaultMaterial.004"], "trigger": ["defaultMaterial"]}},
-    "walther_p38": {"rot": 0, "length": 0.216, "origin": (0.17, 0.38), "base": "frame",
+    "walther_p38": {"satin": True, "rot": 0, "length": 0.216, "origin": (0.17, 0.38), "base": "frame",
                     # Lies on its side in the source scene, right side up.
                     "lie": {"fwd": (-0.541, 0.841, 0.0), "right": (0.0, 0.0, 1.0), "below": -0.28},
                     "drop": [W % 14],
@@ -44,7 +45,7 @@ CFG = {
                     # pieces, baseplate piece, baseplate spot (forward, up), lean.
                     "spare": {"pieces": [W % n for n in (4, 19, 27)], "foot": W % 19,
                               "at": (-0.808, -0.262), "lean": 14.0, "scale": 0.85}},
-    "tt33": {"rot": 180, "length": 0.196, "origin": (0.18, 0.38), "base": "frame",
+    "tt33": {"satin": True, "rot": 180, "length": 0.196, "origin": (0.18, 0.38), "base": "frame",
              "drop": ["Object_2#1", "Object_2#2", "Object_2#25"] + ["Object_2#%d" % n for n in range(7, 21)],
              "groups": {"slide": ["Object_3#0"], "magazine": ["Object_2#3", "Object_2#24"],
                         "trigger": ["Object_3#2"]},
@@ -61,7 +62,7 @@ CFG = {
                "groups": {"magazine": ["Circle.004_Material.001_0"],
                           "bolt": ["ppsh-41_3_low.006_Material.001_0#14"],
                           "trigger": ["ppsh-41_3_low.008_Material.001_0"]}},
-    "sten_mk2": {"rot": 0, "length": 0.762, "origin": (0.35, 0.56), "base": "body",
+    "sten_mk2": {"satin": True, "rot": 0, "length": 0.762, "origin": (0.35, 0.56), "base": "body",
                  "groups": {"magazine": ["Object_20"], "bolt": ["Object_14#1"]}},
     "m3_greasegun": {"rot": -90, "length": 0.757, "origin": (0.19, 0.32), "base": "body",
                      "groups": {"magazine": ["m3_low.004_DefaultMaterial_0"]},
@@ -325,6 +326,8 @@ def build(wid, cfg, parts, out_dir):
             bpy.ops.object.join()
         obs[0].name = node
         obs[0].data.name = node
+    if cfg.get("satin"):
+        satin()
     shrink()
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     lo, hi = bounds(meshes)
@@ -335,6 +338,35 @@ def build(wid, cfg, parts, out_dir):
     print("BUILT", wid, "nodes", sorted(o.name for o in meshes),
           "muzzle %.3f offset (%.4f, %.4f, 0)" % (hi.y, bore.x, bore.z),
           "godot y %.3f..%.3f rear z %.3f" % (lo.z, hi.z, -lo.y))
+
+
+def satin():
+    """Near-black full metal reads as a flat silhouette with nothing to reflect:
+    half the metalness and a lifted colour map let the light model the steel."""
+    feeds = {"Base Color": set(), "Metallic": set()}
+    for m in bpy.data.materials:
+        if not m.use_nodes:
+            continue
+        for link in m.node_tree.links:
+            if link.to_node.type != "BSDF_PRINCIPLED" or link.to_socket.name not in feeds:
+                continue
+            node = link.from_node
+            while node.type != "TEX_IMAGE" and any(i.is_linked for i in node.inputs):
+                node = next(i for i in node.inputs if i.is_linked).links[0].from_node
+            if node.type == "TEX_IMAGE":
+                feeds[link.to_socket.name].add(node.image)
+    for name, images in feeds.items():
+        for im in images:
+            px = np.empty(len(im.pixels), dtype=np.float32)
+            im.pixels.foreach_get(px)
+            if name == "Metallic":
+                px[2::4] *= 0.5
+            else:
+                for c in range(3):
+                    px[c::4] = px[c::4] ** 0.78
+            im.pixels.foreach_set(px)
+            im.update()
+            im.pack()
 
 
 def shrink():

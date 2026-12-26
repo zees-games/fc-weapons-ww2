@@ -10,6 +10,7 @@ const _Source := preload("res://addons/fc_weapons/content/aw_pack_source.gd")
 const _AttachmentArt := preload("res://addons/fc_weapons/art/aw_attachment_art.gd")
 const _Sounds := preload("res://addons/fc_weapons_ww2/ww2_sounds.gd")
 const _Sound := preload("res://addons/fc_weapons/view/aw_weapon_sound.gd")
+const _Tiers := preload("res://addons/fc_weapons/art/aw_texture_tiers.gd")
 
 ## Muzzle to butt, metres, of anything a player can carry here.
 const LENGTH := Vector2(0.05, 2.0)
@@ -42,8 +43,9 @@ func _ready() -> void:
 	_budget()
 	_projectiles()
 	_overrides()
-	var done := _failures == 0 and _sections == 11
-	print("%d checks, %d failed, %d/11 sections" % [_checks, _failures, _sections])
+	_texture_tiers()
+	var done := _failures == 0 and _sections == 12
+	print("%d checks, %d failed, %d/12 sections" % [_checks, _failures, _sections])
 	print("PASS" if done else "FAIL")
 	get_tree().quit(0 if done else 1)
 
@@ -53,6 +55,34 @@ func _check(ok: bool, what: String) -> void:
 	if not ok:
 		_failures += 1
 		print("  FAIL %s" % what)
+
+
+## Every texture over 512 px has its Low file, and every model follows the setting.
+func _texture_tiers() -> void:
+	var root := "res://addons/fc_weapons_ww2"
+	var tiers := _Tiers.module()
+	for file: String in ResourceLoader.list_directory(MODEL_DIR):
+		if file.ends_with(".jpg") or file.ends_with(".png"):
+			var texture := load("%s/%s" % [MODEL_DIR, file]) as Texture2D
+			if maxi(texture.get_width(), texture.get_height()) > 512:
+				_check(ResourceLoader.exists("%s/tiers/low/models/%s" % [root, file]), "%s: has a Low texture (fc-weapons tools/texture_tiers.py)" % file)
+		elif file.ends_with(".glb") and tiers != null:
+			var model := (ResourceLoader.load("%s/%s" % [MODEL_DIR, file], "", ResourceLoader.CACHE_MODE_IGNORE_DEEP) as PackedScene).instantiate()
+			tiers.call(&"reset")
+			_Tiers.follow(model)
+			tiers.call(&"set_quality", "low")
+			var largest := 0
+			for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+				var mesh_node := node as MeshInstance3D
+				for surface: int in mesh_node.mesh.get_surface_count():
+					var material := mesh_node.get_active_material(surface) as BaseMaterial3D
+					if material != null and material.albedo_texture != null:
+						largest = maxi(largest, material.albedo_texture.get_width())
+			_check(largest <= 512, "%s: Low puts it on 512 px or less (%d)" % [file, largest])
+			model.free()
+	if tiers != null:
+		tiers.call(&"reset")
+	_sections += 1
 
 
 func _definitions() -> void:

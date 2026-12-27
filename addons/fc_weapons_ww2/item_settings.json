@@ -13,7 +13,7 @@
             },
             "label": "How these weapons join the game",
             "description": "Replace leaves only WW2 weapons in loadouts.",
-            "games": ["fatal-contact", "fatalcontact", "arena", "game-fatal-contact"]
+            "games": ["game-fatal-contact"]
         }
     ]
 }

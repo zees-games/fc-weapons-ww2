@@ -4,7 +4,7 @@ extends RefCounted
 ## far_N), the handling stages below, a melee swing or a thrown weapon's throw, a blade's hit, a suppressed shot, and a
 ## grenade's or rocket's detonation (blast_N) and burning loop (fire). A missing file falls back to the row's sound class.
 
-const _Pack := preload("res://addons/fc_weapons_ww2/ww2_pack.gd")
+const _Pack := preload("ww2_pack.gd")
 const _Sound := preload("res://addons/fc_weapons/view/aw_weapon_sound.gd")
 
 const GRENADE := "res://addons/fc_weapons/view/aw_grenade_sound.gd"
@@ -12,11 +12,16 @@ const GRENADE := "res://addons/fc_weapons/view/aw_grenade_sound.gd"
 const OVERRIDE_STAGES: Array[StringName] = [&"pin_pull", &"hit", &"suppressed"]
 ## fc-weapons' register of other packs' guns; an older fc-weapons has none and plays the shot's attack alone.
 const GUNS := "res://addons/fc_weapons/content/aw_pack_guns.gd"
-const SOUNDS := "res://addons/fc_weapons_ww2/assets/sounds/"
+const SOUNDS := "assets/sounds/"
 ## One-shot stages a gun may ship as <stage>.ogg.
 const STAGES: Array[StringName] = [&"reload_out", &"reload_in", &"dry", &"equip", &"last_shot"]
 ## The one sound of a weapon with no shot, <use>.ogg.
 const USES: Array[StringName] = [&"swing", &"throw"]
+
+
+## Where [param id]'s recordings are, ending in a slash.
+static func dir_of(id: StringName) -> String:
+	return _Pack.own_path(SOUNDS + String(id) + "/")
 
 
 static func classes() -> Dictionary:
@@ -31,7 +36,7 @@ static func register() -> void:
 	var by_id := classes()
 	var guns: Script = load(GUNS) if ResourceLoader.exists(GUNS) else null
 	for id: StringName in by_id:
-		var dir := SOUNDS + String(id) + "/"
+		var dir := dir_of(id)
 		for stage in STAGES + OVERRIDE_STAGES:
 			var path := dir + String(stage) + ".ogg"
 			if ResourceLoader.exists(path):

@@ -2,11 +2,12 @@ extends RefCounted
 
 ## The pack's attachments, from attachments/<id>.gd: real accessories only, each naming the guns it was made for.
 
-const _Index := preload("res://addons/fc_weapons_ww2/ww2_index.gd")
+const _Index := preload("ww2_index.gd")
+const _Pack := preload("ww2_pack.gd")
 const _Art := preload("res://addons/fc_weapons/art/aw_attachment_art.gd")
 
 const SOURCE := &"fc_weapons_ww2"
-const MODELS := "res://addons/fc_weapons_ww2/assets/models/"
+const MODELS := "assets/models/"
 const ITEM_PREFIX := "att_"
 
 
@@ -22,7 +23,7 @@ static func row(id: StringName) -> Dictionary:
 
 
 static func model_path(id: StringName) -> String:
-	return str(row(id).get("model", MODELS + String(id) + ".glb"))
+	return _Pack.own_path(str(row(id).get("model", MODELS + String(id) + ".glb")))
 
 
 static func all() -> Array[GSWeaponAttachment]:
@@ -62,4 +63,4 @@ static func art_of(id: StringName) -> Dictionary:
 
 ## Lets fc-weapons' rigs draw these parts; idempotent.
 static func register_art() -> void:
-	_Art.add_source(SOURCE, Callable(load("res://addons/fc_weapons_ww2/ww2_attachments.gd"), &"art_of"))
+	_Art.add_source(SOURCE, Callable(load(_Pack.home().path_join("ww2_attachments.gd")), &"art_of"))

@@ -14,10 +14,6 @@ window/size/viewport_width=1600
 window/size/viewport_height=900
 window/stretch/mode="canvas_items"
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/fc_weapons_ww2/plugin.cfg")
-
 [importer_defaults]
 
 texture={

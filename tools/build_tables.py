@@ -16,10 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ADDON = "addons/fc_weapons_ww2"
-RES = "res://" + ADDON
 PACK = ROOT / ADDON
 TITLE = "WW2 Weapons"
 CATEGORIES = ("melee", "sidearm", "primary", "heavy", "thrown")
+CATEGORY_NAMES = {"sidearm": "Sidearms"}
 MOUNTS = ("optic", "muzzle", "magazine", "bayonet", "bipod")
 LICENCES = {
     "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -158,7 +158,7 @@ def check_credits(credits, ids):
 
 def index_gd(weapons, attachments, credits):
     def table(name, folder, ids):
-        lines = [f'\t&"{i}": preload("{RES}/{folder}/{i}.gd"),' for i in ids]
+        lines = [f'\t&"{i}": preload("{folder}/{i}.gd"),' for i in ids]
         return [f"const {name} := {{", *lines, "}"] if lines else [f"const {name} := {{}}"]
     rows_ = [
         "\t" + json.dumps({"id": cid, "model": e["title"], "part": e["part"], "author": e["author"], "licence": e["licence"],
@@ -177,8 +177,8 @@ def provides(weapons):
     for wid, row in weapons.items():
         tags = sorted({row["category"], "ww2", *row.get("tags", [])})
         entries.append({"kind": "weapon", "id": wid, "name": row["name"], "slot": CATEGORIES.index(row["category"]) + 1,
-                        "category": row["category"], "tags": tags, "meta": {"asset_root": "."}})
-    return {"schema": 1, "title": TITLE, "kinds": ["weapon"], "games": "*", "categories": list(CATEGORIES), "entries": entries}
+                        "category": row["category"], "tags": tags, "script": f"{ADDON}/spawn_provider.gd", "meta": {"asset_root": "."}})
+    return {"schema": 1, "title": TITLE, "kinds": ["weapon"], "games": "*", "categories": [{"id": c, "name": CATEGORY_NAMES.get(c, c.capitalize())} for c in CATEGORIES], "entries": entries}
 
 
 def groups(weapons, attachments):

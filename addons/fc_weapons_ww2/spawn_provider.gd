@@ -3,11 +3,11 @@ extends RefCounted
 ## What a game reads by path from an addon that brings weapons (see fc-weapons' AwPackSource). Static, plain data; nothing is
 ## placed in the world here.
 
-const _Pack := preload("res://addons/fc_weapons_ww2/ww2_pack.gd")
-const _Art := preload("res://addons/fc_weapons_ww2/ww2_art.gd")
-const _Attachments := preload("res://addons/fc_weapons_ww2/ww2_attachments.gd")
-const _Sounds := preload("res://addons/fc_weapons_ww2/ww2_sounds.gd")
-const _Index := preload("res://addons/fc_weapons_ww2/ww2_index.gd")
+const _Pack := preload("ww2_pack.gd")
+const _Art := preload("ww2_art.gd")
+const _Attachments := preload("ww2_attachments.gd")
+const _Sounds := preload("ww2_sounds.gd")
+const _Index := preload("ww2_index.gd")
 
 const CATEGORY := "WW2 weapons"
 

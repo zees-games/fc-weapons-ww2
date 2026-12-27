@@ -9,6 +9,15 @@ An optional weapons pack for [Fatal Contact](https://github.com/zees-games/game-
 | Sounds | Every gun fires its own repitched recordings and launchers add a rocket launch; melee and thrown use generated swings and throws; suppressed shots, blasts and hits are the game's |
 | Insignia | No Nazi insignia on any model or texture |
 
+## Use it
+
+Off by default in Fatal Contact.
+
+| | |
+| --- | --- |
+| Solo | Subscribe to the pack in the Workshop |
+| Server, or a local build with the addon linked | `weapons: {packs: [fc_weapons_ww2]}` in the game's `cfg/server/addon/game_fatal_contact_weapons/weapons.yml` |
+
 ## Shots
 
 Side views rendered from the shipped models (`tools/render_shots.gd`), not in-game captures.
@@ -70,3 +79,4 @@ Full list of models and sounds, with licences and the changes made to each: [CRE
 | Rebuild the shared tables and the weapon list | `python3 tools/build_tables.py` |
 | Redraw the shots | the command at the top of [tools/render_shots.gd](tools/render_shots.gd) |
 | Push gate, once per clone | `install -m 755 tools/pre-push.sh "$(git rev-parse --git-common-dir)/hooks/pre-push"` |
+| Publish the Workshop pack | `bash tools/publish.sh VERSION --dry-run` |

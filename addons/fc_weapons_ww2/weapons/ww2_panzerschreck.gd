@@ -23,7 +23,7 @@ const ROW := {
 		"world_rotation": Vector3(0, 6, 0),
 		"ejects": false,
 		"hands_life": 1.0,
-		"reload": {"style": "rear_tube", "round": "res://addons/fc_weapons_ww2/assets/models/ww2_panzerschreck_round.glb", "round_length": 0.633, "prop_real": true, "eject": "none", "bores": [[0, 0.066, 0]], "anchors": {"rear": [0, 0.066, 0.93], "breech": [0, 0.066, 1.01], "pouch": [-0.14, -0.34, 0.1]}},
+		"reload": {"style": "rear_tube", "round": "assets/models/ww2_panzerschreck_round.glb", "round_length": 0.633, "prop_real": true, "eject": "none", "bores": [[0, 0.066, 0]], "anchors": {"rear": [0, 0.066, 0.93], "breech": [0, 0.066, 1.01], "pouch": [-0.14, -0.34, 0.1]}},
 		"view": {"aim_keep": 0.1, "relief": 0.55, "pull_min": 0.9, "hold": Vector3(-0.03, -0.17, -0.8), "scale": 0.65, "aim": Vector3(0.089, -0.14, -0.11)},
 	},
 }

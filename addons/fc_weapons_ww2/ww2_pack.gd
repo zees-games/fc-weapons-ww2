@@ -3,10 +3,12 @@ extends RefCounted
 ## Builds the pack's weapon definitions from the per-weapon rows (weapons/<id>.gd). A row names the fc-weapons gun it is
 ## balanced from (`base`) and only what differs; see docs/adding-a-weapon.md for every key.
 
-const _Index := preload("res://addons/fc_weapons_ww2/ww2_index.gd")
+const _Index := preload("ww2_index.gd")
 const _Base := preload("res://addons/fc_weapons/aw_weapon_pack.gd")
 
 const ADDON := "fc_weapons_ww2"
+## What a row's own file starts with; [method own_path] makes it a full path.
+const OWN := "assets/"
 
 ## Carried by every gun of the pack: fc-weapons' generic attachments skip it, only parts that name the gun fit.
 const TAG_OWN_PARTS := &"own_parts"
@@ -34,6 +36,16 @@ static var game: String = ""
 static var pack_cfg_root: String = ""
 ## Profiles that failed to load in the last [method weapons].
 static var errors: PackedStringArray = PackedStringArray()
+
+
+## The folder this pack runs from: `res://addons/fc_weapons_ww2` when linked, the pack's own prefix when mounted from the
+## Workshop. Nothing here may name the folder outright, because publishing does not rewrite paths inside scripts.
+static func home() -> String:
+	return (_Index as Script).resource_path.get_base_dir()
+
+
+static func own_path(path: String) -> String:
+	return home().path_join(path) if path.begins_with(OWN) else path
 
 
 static func ids() -> Array[StringName]:

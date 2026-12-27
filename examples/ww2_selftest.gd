@@ -279,7 +279,7 @@ func _sounds() -> void:
 	for id: StringName in classes:
 		for stream: AudioStream in [_Sound.stream(classes[id]), _Sound.dry_stream(id), _Sound.equip_stream(id), _Sound.reload_stream(id, _Sound.RELOAD_OUT), _Sound.reload_stream(id, _Sound.RELOAD_IN)]:
 			_check(stream != null and stream.get_length() > 0.0, "%s: its class and handling ids resolve" % id)
-		var dir: String = _Sounds.SOUNDS + String(id) + "/"
+		var dir: String = _Sounds.dir_of(id)
 		var files := Array(DirAccess.get_files_at(dir)).filter(func(file: String) -> bool: return file.ends_with(".ogg"))
 		for file: String in files:
 			var stream := load(dir + file) as AudioStream
@@ -323,14 +323,14 @@ func _overrides() -> void:
 		&"ww2_mk2_grenade": &"pin_pull", &"ww2_stielhandgranate": &"pin_pull", &"ww2_molotov": &"pin_pull",
 		&"ww2_trench_knife": &"hit", &"ww2_entrenching_spade": &"hit",
 		&"ww2_sten_mk2": &"suppressed", &"ww2_m3_greasegun": &"suppressed",
-		&"ww2_m1_garand": &"reload_out",
+		&"ww2_m1_garand": &"last_shot",
 	}
 	for id: StringName in cues:
-		var path := "%s%s/%s.ogg" % [_Sounds.SOUNDS, id, cues[id]]
+		var path := "%s%s.ogg" % [_Sounds.dir_of(id), cues[id]]
 		_check(ResourceLoader.exists(path) and sound.call(&"override_for", id, cues[id]) == load(path), "%s: its %s is the one heard" % [id, cues[id]])
 	for id: StringName in [&"ww2_mk2_grenade", &"ww2_stielhandgranate", &"ww2_molotov", &"ww2_bazooka_m1", &"ww2_panzerschreck"]:
 		var first: AudioStream = grenade.call(&"stream", id, 0)
-		_check(grenade.call(&"count", id) == 3 and first == load("%s%s/blast_0.ogg" % [_Sounds.SOUNDS, id]), "%s: detonates with its own takes" % id)
+		_check(grenade.call(&"count", id) == 3 and first == load("%sblast_0.ogg" % _Sounds.dir_of(id)), "%s: detonates with its own takes" % id)
 	var fire := grenade.call(&"fire_loop", &"ww2_molotov") as AudioStreamOggVorbis
 	_check(fire != null and fire.loop, "the molotov's fire loops")
 	_sections += 1

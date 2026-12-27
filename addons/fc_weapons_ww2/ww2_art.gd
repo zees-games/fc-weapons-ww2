@@ -3,8 +3,8 @@ extends RefCounted
 ## The art row of each weapon for a host's rig ([AwArtDress] reads it): the row's own `art` over the defaults of its category,
 ## with the model at assets/models/<id>.glb.
 
-const _Pack := preload("res://addons/fc_weapons_ww2/ww2_pack.gd")
-const MODELS := "res://addons/fc_weapons_ww2/assets/models/"
+const _Pack := preload("ww2_pack.gd")
+const MODELS := "assets/models/"
 
 const VIEW := {
 	&"sidearm": {"hold": Vector3(0.14, -0.13, -0.32), "rot": Vector3(0.0, 5.0, 4.0), "scale": 1.15, "zoom": 0.9},
@@ -15,7 +15,7 @@ const MOTION := {&"melee": "melee", &"thrown": "throw"}
 
 
 static func model_path(id: StringName) -> String:
-	return MODELS + String(id) + ".glb"
+	return _Pack.own_path(MODELS + String(id) + ".glb")
 
 
 static func rows() -> Dictionary:
@@ -31,6 +31,10 @@ static func row(id: StringName) -> Dictionary:
 	var out: Dictionary = (from.get("art", {}) as Dictionary).duplicate(true)
 	if not out.has("model"):
 		out["model"] = model_path(id)
+	out["model"] = _Pack.own_path(str(out["model"]))
+	var reload: Dictionary = out.get("reload", {})
+	if reload.has("round"):
+		reload["round"] = _Pack.own_path(str(reload["round"]))
 	if not out.has("motion"):
 		out["motion"] = MOTION.get(category, "gun")
 	var view: Dictionary = (VIEW.get(category, {}) as Dictionary).duplicate()

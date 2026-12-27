@@ -193,8 +193,8 @@ def groups(weapons, attachments):
 def licence_prefixes(cid, part):
     """The site matches plain path prefixes (longest wins), not globs."""
     if part != "sound":
-        # tiers/ holds the Low and Medium copies of the same textures.
-        folders = [f"{ADDON}/{d}/models" for d in ("assets", "tiers/low", "tiers/medium")] + ["_imported"]
+        # tiers/low holds the Low copies and originals/ (outside the addon) the High ones, the fc-weapon-textures-high pack.
+        folders = [f"{ADDON}/{d}/models" for d in ("assets", "tiers/low")] + ["_imported"]
         return [f"{folder}/{cid}{end}" for folder in folders for end in (".", "_")]
     folder = f"{ADDON}/assets/sounds/{cid}"
     # An imported sound loses its folder: only the hash of its source path says whose it is.

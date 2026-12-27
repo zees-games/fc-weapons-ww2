@@ -8,4 +8,6 @@ V=${1:?usage: tools/publish.sh VERSION [publish_pack.sh flags]}; shift
 # Every other addon stays out: the game brings its own.
 EX=(); for d in "$HERE"/addons/*/; do n="$(basename "$d")"; [ "$n" = fc_weapons_ww2 ] || EX+=(--exclude-dir "$n"); done
 EX+=(--exclude-dir assets-src)
+# originals/ is the High textures, published as their own pack (fc-weapons tools/texture_tiers.py --pack).
+EX+=(--exclude-dir originals)
 "${GS_CLOUD:-$HERE/../gs-cloud}/tools/publish_pack.sh" publish --source "$HERE" --id fc-weapons-ww2 --version "$V" "${EX[@]}" "$@"

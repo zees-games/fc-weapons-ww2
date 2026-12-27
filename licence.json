@@ -1,7 +1,7 @@
 [
 	{
 		"paths": [
-			"**"
+			""
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -10,8 +10,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2.",
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bar_m1918a2.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bar_m1918a2_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bar_m1918a2.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bar_m1918a2_",
+			"_imported/ww2_bar_m1918a2.",
+			"_imported/ww2_bar_m1918a2_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Shorty_Digitan",
@@ -20,7 +26,188 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_bar_m1918a2/*"
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bar_m1918a2/",
+			"_imported/attack_0.ogg-bbc56a072a7a15db6bfc20dad3b16b63.",
+			"_imported/attack_1.ogg-0942d8ce38627c3699ee52d068169eff.",
+			"_imported/body_0.ogg-3410c993eede86df47d45f612b1a0740.",
+			"_imported/body_1.ogg-1aac06235cc0292ff41153188a33bc82.",
+			"_imported/dry.ogg-2b131dc7ffd0eed32f916eb74cead44c.",
+			"_imported/equip.ogg-5100c7471f08423b956f09c12ae24968.",
+			"_imported/far_0.ogg-e0ef3e880ad72e92ce6e07386f49ff95.",
+			"_imported/far_1.ogg-a58c41666ab939fac8e84e27c5ef64d4.",
+			"_imported/reload_in.ogg-4c92092004cd46c96471d3080bdcbac2.",
+			"_imported/reload_out.ogg-b683cf33471ceeab917408181db43adb.",
+			"_imported/tail_outdoor_0.ogg-239e60774349547f0826453a814e1c91.",
+			"_imported/tail_outdoor_1.ogg-e7c22f60060071e7880da494b828afcb.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bren_mk2/",
+			"_imported/attack_0.ogg-185d22e86e8d92a71c042af1d676cd3b.",
+			"_imported/attack_1.ogg-5a7c6669b2ee929f7adbc4e7a4154200.",
+			"_imported/body_0.ogg-b4abcf0d7fc99a0e6c425b51b29617b4.",
+			"_imported/body_1.ogg-91e736ddfff92b03999ae0d2f5d3dfb9.",
+			"_imported/dry.ogg-cc1f0f974e26b4f9807a78a2dd82fadd.",
+			"_imported/equip.ogg-e983adc0bde7caa9460903d16413b6ee.",
+			"_imported/far_0.ogg-fb948aeeaa5bd20d403618f6c3b2f228.",
+			"_imported/far_1.ogg-4b3980eeeb96adeea8e60fc88653e7a1.",
+			"_imported/reload_in.ogg-a78a5f87b9e16fbaf5740e9971bae8fd.",
+			"_imported/reload_out.ogg-d7a381efeae7d74a859636e5822bbdb4.",
+			"_imported/tail_outdoor_0.ogg-8a80953516b26cf32901bd4480ba16c4.",
+			"_imported/tail_outdoor_1.ogg-c9f47fda08253be5cb1c53c5fe59f09e.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_dp27/",
+			"_imported/attack_0.ogg-ee5cacddf5d59ae1ccee940ea8751c14.",
+			"_imported/attack_1.ogg-0bd956136086ae08f0e04c3a7e3773b1.",
+			"_imported/body_0.ogg-c4a6bb89560862d0788a54e00fcf3c96.",
+			"_imported/body_1.ogg-75e035ea171bb73c4ca5c532da509732.",
+			"_imported/dry.ogg-e0e92b4167f818659f073a7bc6a0f383.",
+			"_imported/equip.ogg-843a44a504ba6f295628fde48262afc6.",
+			"_imported/far_0.ogg-0a8b299c0afebc7e666e24e9bd9ad5f9.",
+			"_imported/far_1.ogg-07faaa70548fdd26c612c815bbb76934.",
+			"_imported/reload_in.ogg-c6dd7c25321ab5448847d4c79b41cccd.",
+			"_imported/reload_out.ogg-888b323f465f5b812d0b3c2fe787949b.",
+			"_imported/tail_outdoor_0.ogg-966e28d6d2a6b83b7183d8da41391a3f.",
+			"_imported/tail_outdoor_1.ogg-f31a381dd51ed70e1c51987c44924dd2.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_luger_p08/",
+			"_imported/attack_0.ogg-671a163e5d2473de46bf4113b5287bfc.",
+			"_imported/attack_1.ogg-822eab03171c290e00dd5c7a8e24ef94.",
+			"_imported/body_0.ogg-3816421a2919171e9e93a601461e4615.",
+			"_imported/body_1.ogg-68a72296abb4cb5d002abe6d7b710429.",
+			"_imported/dry.ogg-48659fd1d899eea9512fbcf0dfc647e8.",
+			"_imported/equip.ogg-ad9d2b0017d67c4ca4a9eb42d967a3df.",
+			"_imported/far_0.ogg-71a75ba020ce20656433083e7ac87dc9.",
+			"_imported/far_1.ogg-5c694f151bfca1b0e61616f23fa50ee2.",
+			"_imported/reload_in.ogg-ce4671ab89355653c6e9c84c2dfa7f92.",
+			"_imported/reload_out.ogg-48b2c0875713f48da1f3d5d2fe1c6d29.",
+			"_imported/tail_outdoor_0.ogg-bd4e0b2cf5cf067bb0931a29b4c05222.",
+			"_imported/tail_outdoor_1.ogg-f8fbde3484dbd6dd518a322890ad7780.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_m1911a1/",
+			"_imported/attack_0.ogg-22d802aa182ccb1383b9bdab52d72238.",
+			"_imported/attack_1.ogg-7576b165afc22bcf921c37d7cdf846fb.",
+			"_imported/body_0.ogg-d91f2d2aa27d0528d68367ad3384c6eb.",
+			"_imported/body_1.ogg-5ed03dd47ec1c8f687ab031497d0cb8d.",
+			"_imported/dry.ogg-d088fc7322716c2d5fa833011a0f8adb.",
+			"_imported/equip.ogg-4870adcb9d98a99a0ff9588f3794cc1d.",
+			"_imported/far_0.ogg-9ca90d16443ff109a438939ecd26bebb.",
+			"_imported/far_1.ogg-7585584f545cc4123b62f2b4c395559a.",
+			"_imported/reload_in.ogg-0089d42655b148c1d3c900ceb9c97928.",
+			"_imported/reload_out.ogg-467bf9bdc1c0ccb9657241312abad48c.",
+			"_imported/tail_outdoor_0.ogg-33aabec92e0901fb724a579c00332540.",
+			"_imported/tail_outdoor_1.ogg-134e8f15b54b175a04ba99d137f6dee6.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_m1_garand/",
+			"_imported/attack_0.ogg-d3812524eb6111096a404a010134b797.",
+			"_imported/attack_1.ogg-ffeeee84ce7fbfc6ac0a2f1c62fbab09.",
+			"_imported/body_0.ogg-539663eb99ec7860438bf3d2305781d6.",
+			"_imported/body_1.ogg-68145194e4cf1f4d6b13e297463db4d1.",
+			"_imported/far_0.ogg-68f58fe81ec8d0fa5d312f0b7e4a8957.",
+			"_imported/far_1.ogg-3afdcb02a5731fc665ef05348186c44e.",
+			"_imported/last_shot.ogg-939a02b262bf7a369e5566d91c1b8a3c.",
+			"_imported/reload_in.ogg-9ef4e887bde6a38169bb8b39251a5df6.",
+			"_imported/tail_outdoor_0.ogg-04045a0975486155fcd936877dc36d85.",
+			"_imported/tail_outdoor_1.ogg-ed1b782c08e5a7a31aadca873f69a251.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_m3_greasegun/",
+			"_imported/attack_0.ogg-1389c80f6221709e749400ec35333cc4.",
+			"_imported/attack_1.ogg-040de4ff9b3f1c6c20dab70d93b3c8a4.",
+			"_imported/body_0.ogg-dc33a442d019d8eb2b9ce3e10d3fd8cc.",
+			"_imported/body_1.ogg-f736574278cb20e39ee7ba476b82becb.",
+			"_imported/dry.ogg-9d46ff1918e39e3962723a2238740112.",
+			"_imported/equip.ogg-5368982990a6d4b28010e7d475dc00a3.",
+			"_imported/far_0.ogg-5ca9aeb6d1b50fa6d743d2c3a6a4f78a.",
+			"_imported/far_1.ogg-55574495731e563c0a5262b3a464bb16.",
+			"_imported/reload_in.ogg-8d5fba2dad7abdd902fe2c983685d998.",
+			"_imported/reload_out.ogg-e520cdf020bcc1ea80258b1b53f26453.",
+			"_imported/suppressed.ogg-d79dfa7c8083248ccd0a9e1c119b7fd9.",
+			"_imported/tail_outdoor_0.ogg-a4addded274d5ec533f6a630ae6688a7.",
+			"_imported/tail_outdoor_1.ogg-2c4d62468ceea64a940220ad4379b51d.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_mg42/",
+			"_imported/attack_0.ogg-60c4346d87efbac3e7902d9f435bfd86.",
+			"_imported/attack_1.ogg-a65bb2eeecf8022214e529d1357566cc.",
+			"_imported/body_0.ogg-a440b282cd2a0486a2f7795253b3aec1.",
+			"_imported/body_1.ogg-e11c98c1d49752b93c948e7c21a4f277.",
+			"_imported/dry.ogg-f7e2c267681083ee14138afbd7b866d0.",
+			"_imported/equip.ogg-19e66a6bf640cd899b29b520d80a9d8b.",
+			"_imported/far_0.ogg-afe4f4d72b455c7b37ca25aaec17488c.",
+			"_imported/far_1.ogg-4ed46659d3210a31671354f291d20fe6.",
+			"_imported/reload_in.ogg-dc19e32f01bd53eddf8e305a80e6146b.",
+			"_imported/reload_out.ogg-e94bad92e3e921f507105fe28b0be4cd.",
+			"_imported/tail_outdoor_0.ogg-0784ae7222309cfa54917b81b76e6441.",
+			"_imported/tail_outdoor_1.ogg-6907ddc045fc558ee6ad6a211b7a6bfe.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_mp40/",
+			"_imported/attack_0.ogg-48c4698d8a5ad467bad124e64cb3af13.",
+			"_imported/attack_1.ogg-eec39b7cfb8bcb5add81762b6a7e6189.",
+			"_imported/body_0.ogg-23452cfe6f483bd8e6afcbcadd43421e.",
+			"_imported/body_1.ogg-3eb14207aeeb9128b9769fae2a3975a2.",
+			"_imported/dry.ogg-ea2406df17403801679440ca3ae22a83.",
+			"_imported/equip.ogg-dc1f1710e9e8889a2de6e3239d11436f.",
+			"_imported/far_0.ogg-c348afd2124eb9d7bb6eb44d5faf2153.",
+			"_imported/far_1.ogg-858c1272f4442cecfdfcd384028858f3.",
+			"_imported/reload_in.ogg-cd77d1329d53d2d00e9cfa250a4fe8e9.",
+			"_imported/reload_out.ogg-acbd7ffc2f10ac03bf27a7566cc74f38.",
+			"_imported/tail_outdoor_0.ogg-3933e172ec2bb38418e0cc53a3bd2e53.",
+			"_imported/tail_outdoor_1.ogg-f9e36c48717fb4351c3b1944e6e45574.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_ppsh41/",
+			"_imported/attack_0.ogg-4be601d2e5be739a39bb783b152e5243.",
+			"_imported/attack_1.ogg-85cb4a4b3b025055117220f07c256f2c.",
+			"_imported/body_0.ogg-79d5f5eb332fa57bae11e5b855a16cc3.",
+			"_imported/body_1.ogg-6f1d54b7231bb4cc25f7f0ccf0ea9186.",
+			"_imported/dry.ogg-0be26fec9270c41d1f04f82bca71e421.",
+			"_imported/equip.ogg-f275f325c80caefa5d748465d3f1c7f9.",
+			"_imported/far_0.ogg-39a2cb5c7023279143926def3eccd2cf.",
+			"_imported/far_1.ogg-0c396620b2bd73ca0b3589b77684cc2b.",
+			"_imported/reload_in.ogg-1a48a242ec605b13ef88db3cb522de93.",
+			"_imported/reload_out.ogg-363cad66cdcdf6803f443b968cb3d1f6.",
+			"_imported/tail_outdoor_0.ogg-e645c9711bd703435addf970bdfad3eb.",
+			"_imported/tail_outdoor_1.ogg-c96aac7aefed11d0add54b228762cec3.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_sten_mk2/",
+			"_imported/attack_0.ogg-d9c44dfc62357f51b878ad75139021dd.",
+			"_imported/attack_1.ogg-928a4623aaadf4e0e2b9347b2d34446d.",
+			"_imported/body_0.ogg-634a6d4b940e32d7906668dd93255951.",
+			"_imported/body_1.ogg-8ce9c7400cb1476d653e832f06ed5ad9.",
+			"_imported/dry.ogg-37d2ab1197fb29de8e16d4001cf705ec.",
+			"_imported/equip.ogg-7ca48cf7c81dbbea19a17f0cec8bf11d.",
+			"_imported/far_0.ogg-7524ce2580b3d8e541d2147f99706b63.",
+			"_imported/far_1.ogg-d65d4abbb59c3d45c516bdea1a67cf4e.",
+			"_imported/reload_in.ogg-9d24e4adb5b20df905c5a354ced39a3c.",
+			"_imported/reload_out.ogg-c564a477bfa2ac6e9c443d79eaa7edae.",
+			"_imported/suppressed.ogg-1d378a50374681342ebb34183bbb4a97.",
+			"_imported/tail_outdoor_0.ogg-e3ed49dca5bdd86e78219fec8fabb5d0.",
+			"_imported/tail_outdoor_1.ogg-7c67c89b4e5675ec6ca826235f982c6c.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_thompson_m1a1/",
+			"_imported/attack_0.ogg-1074c60e12b2e280ab296e81906b8fe4.",
+			"_imported/attack_1.ogg-af3b69912e581a6a196405f83c3cb50a.",
+			"_imported/body_0.ogg-e4f96d41d3551d5cd78d99cb02873fa9.",
+			"_imported/body_1.ogg-8df03c6de9ecd0c165b4b2593229d100.",
+			"_imported/dry.ogg-1f22f5ca9c5b6a66577522c4c3598d0b.",
+			"_imported/equip.ogg-821cb316a0c69db73fb66b851702c112.",
+			"_imported/far_0.ogg-36030e3e2ef25f8e3e5232a4a85a78f3.",
+			"_imported/far_1.ogg-dc17e8e5807e514956d185b3c6afe2b0.",
+			"_imported/reload_in.ogg-0aeeb030c92804c37981a85005965b20.",
+			"_imported/reload_out.ogg-2af6f3fae6198256ff2da0e005775cb6.",
+			"_imported/tail_outdoor_0.ogg-7124c6f624b74872b38878901a9f73e3.",
+			"_imported/tail_outdoor_1.ogg-5b6d01804c5a3fc69b222316003dfdf2.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_tt33/",
+			"_imported/attack_0.ogg-81065b70ca43405de0623f07da821cfb.",
+			"_imported/attack_1.ogg-bff403dce8c38d4d80d16f4f91b28706.",
+			"_imported/body_0.ogg-45cdefb1e53922c97b8fbea5073aab33.",
+			"_imported/body_1.ogg-a2e4daa72ee0023e447be5afb7d43f81.",
+			"_imported/dry.ogg-3b11b1bc97840bed6edbf13193d6935e.",
+			"_imported/equip.ogg-c06bd10edf61ba1ccaaebcab1f683d2b.",
+			"_imported/far_0.ogg-31403e44a427601772ce264797020511.",
+			"_imported/far_1.ogg-ec411092b02fda9d42f87a4092cc0d65.",
+			"_imported/reload_in.ogg-47b9ee5e1bbfce83a3a043d1ed3d1961.",
+			"_imported/reload_out.ogg-c123a9c91fdefea97d32f9c91a2b91f1.",
+			"_imported/tail_outdoor_0.ogg-95ecc42155d3f1cbdc64108cdd306c60.",
+			"_imported/tail_outdoor_1.ogg-c8349e10a20f9c1498ad7620aabadd1a.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_walther_p38/",
+			"_imported/attack_0.ogg-2abfd7a7f8ec828bae3d3ffd368e1732.",
+			"_imported/attack_1.ogg-d80709365435817eb9ca1f8647d67651.",
+			"_imported/body_0.ogg-e967f882dfcfdf4df48ee61af7dbb497.",
+			"_imported/body_1.ogg-eb9cb66a4a68b2b33f38fa997f132b3e.",
+			"_imported/dry.ogg-8f91664cdf3cafad26f748f949d05a8c.",
+			"_imported/equip.ogg-17781c5fa6a85288d0fb3e27e6bf32f6.",
+			"_imported/far_0.ogg-f91bea39194023e4ada1195962aaa2aa.",
+			"_imported/far_1.ogg-9e5ac22afcf3c348450691f532638a79.",
+			"_imported/reload_in.ogg-a52d77380c71c736dfa36bcf40ca5aec.",
+			"_imported/reload_out.ogg-169616b8a824730ca5ed2a5452deb14f.",
+			"_imported/tail_outdoor_0.ogg-07a824eb6381d37b1edc9b09a8748723.",
+			"_imported/tail_outdoor_1.ogg-16c8d6bf358928ba67bf104eb1d0d97e."
 		],
 		"licence": "CC0-1.0",
 		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
@@ -29,8 +216,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped.",
+			"addons/fc_weapons_ww2/assets/models/ww2_bar_m1918a2_stripped_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bar_m1918a2_stripped.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bar_m1918a2_stripped_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bar_m1918a2_stripped.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bar_m1918a2_stripped_",
+			"_imported/ww2_bar_m1918a2_stripped.",
+			"_imported/ww2_bar_m1918a2_stripped_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -39,55 +232,70 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.",
+			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bazooka_m1.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bazooka_m1_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bazooka_m1.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bazooka_m1_",
+			"_imported/ww2_bazooka_m1.",
+			"_imported/ww2_bazooka_m1_"
 		],
 		"licence": "CC-BY-4.0",
-		"author": "felixpoirier",
+		"author": "felixpoirier; gamemann",
 		"url": "https://sketchfab.com/3d-models/c998e8a04fe44449aefc9de2ec54e51b",
-		"title": "M1 Bazooka"
+		"title": "M1 Bazooka; M1 Bazooka side sights"
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_bazooka_m1_*"
-		],
-		"licence": "MIT",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "M1 Bazooka side sights"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/*"
+			"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/",
+			"_imported/attack_0.ogg-2d0f5d75d8f15af70784370b62c51286.",
+			"_imported/attack_1.ogg-a3fba317a2ed92f1262c4c95e5088a8e.",
+			"_imported/blast_0.ogg-a351f3bc8bf7dfe378939b74c560d71d.",
+			"_imported/blast_1.ogg-db83adb3baa2f6a61f411c668cb1a03f.",
+			"_imported/blast_2.ogg-5eb09e04527ff0a1a0ffd70cc537478a.",
+			"_imported/body_0.ogg-ab58ba128d93cae31cfa2d415d04f622.",
+			"_imported/body_1.ogg-e4416d6c65f577ecff1daa660e2b9adb.",
+			"_imported/dry.ogg-176deda5883d4fa8304e16f3bc179479.",
+			"_imported/equip.ogg-c5d7a9fa65a50f3e2619e76e1ed34fdd.",
+			"_imported/far_0.ogg-5713612ab27f97745dceacfe0edbc66b.",
+			"_imported/far_1.ogg-d520a44456bdf2ab0f2d901ac4736ca8.",
+			"_imported/reload_in.ogg-c3486fea0a2fd3c3fb9f6a1160275059.",
+			"_imported/reload_out.ogg-2bf7e1d1b95ce8f99f25e7bca3dcd048.",
+			"_imported/tail_outdoor_0.ogg-a798345279a108fa9a2ab36eb6c2d09e.",
+			"_imported/tail_outdoor_1.ogg-6ee5ca9a17bb7d303d74c7dc0e5e92d5.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/",
+			"_imported/attack_0.ogg-a9b6e05e4744d1b1f40f9eabfa5ca969.",
+			"_imported/attack_1.ogg-a3082e3c5c5f114e41fddf57aeb4c777.",
+			"_imported/blast_0.ogg-63b934cb76d85d9b45d3bcbec88b5089.",
+			"_imported/blast_1.ogg-f57df17b6670e1faa561fb67bb51f4d2.",
+			"_imported/blast_2.ogg-5e653985e37cea573baa355f66304bcb.",
+			"_imported/body_0.ogg-30aad02cbac154448fb4497e2aece536.",
+			"_imported/body_1.ogg-92e44c99bdc6503c83b4d5b7e9fc194e.",
+			"_imported/dry.ogg-82186cb79616b3911491feb2dac602ca.",
+			"_imported/equip.ogg-93d6d291c5e131d5154cfde8db7f9b4e.",
+			"_imported/far_0.ogg-48be4b9292d0b128f7ad12342f6ef489.",
+			"_imported/far_1.ogg-1c5d7d08b451a4c84b143b2347f43f3b.",
+			"_imported/reload_in.ogg-4fe24ed23746a1d9629105acd74cd5ab.",
+			"_imported/reload_out.ogg-1dee293b595584ee745381cfae908fea.",
+			"_imported/tail_outdoor_0.ogg-33a4602644aa416de15b6d34020a6d46.",
+			"_imported/tail_outdoor_1.ogg-2236646f88d53b5eac3fb7fc44f08840."
 		],
 		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
+		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com); qubodup; gamemann",
 		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
+		"title": "The Free Firearm Sound Library; Rocket launch; Generated sounds (tools/make_sounds.py)"
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "qubodup",
-		"url": "https://opengameart.org/content/rocket-launch",
-		"title": "Rocket launch"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_bazooka_m1/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "Generated sounds (tools/make_sounds.py)"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2.",
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bren_mk2.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bren_mk2_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bren_mk2.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bren_mk2_",
+			"_imported/ww2_bren_mk2.",
+			"_imported/ww2_bren_mk2_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Shorty_Digitan",
@@ -96,17 +304,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_bren_mk2/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100.",
+			"addons/fc_weapons_ww2/assets/models/ww2_bren_mk2_drum100_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bren_mk2_drum100.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_bren_mk2_drum100_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bren_mk2_drum100.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_bren_mk2_drum100_",
+			"_imported/ww2_bren_mk2_drum100.",
+			"_imported/ww2_bren_mk2_drum100_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -115,8 +320,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_dp27.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_dp27_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_dp27.",
+			"addons/fc_weapons_ww2/assets/models/ww2_dp27_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_dp27.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_dp27_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_dp27.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_dp27_",
+			"_imported/ww2_dp27.",
+			"_imported/ww2_dp27_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "TheDevilsEye",
@@ -125,17 +336,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_dp27/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade.",
+			"addons/fc_weapons_ww2/assets/models/ww2_entrenching_spade_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_entrenching_spade.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_entrenching_spade_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_entrenching_spade.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_entrenching_spade_",
+			"_imported/ww2_entrenching_spade.",
+			"_imported/ww2_entrenching_spade_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "caboose3d",
@@ -144,7 +352,33 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_entrenching_spade/*"
+			"addons/fc_weapons_ww2/assets/sounds/ww2_entrenching_spade/",
+			"_imported/equip.ogg-8265c440e4d7e36f60f4c5d77b181efc.",
+			"_imported/hit.ogg-09eb743cba1a6b10e39d9f4361d9cda6.",
+			"_imported/swing.ogg-d9005249c03aba57f19604258549e789.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_mk2_grenade/",
+			"_imported/blast_0.ogg-d85145403559cd11b63c9662ec3906af.",
+			"_imported/blast_1.ogg-7667ef21a7a82fc88c354ec7c0ce8c47.",
+			"_imported/blast_2.ogg-2d2379e7ea1e7b85931597406847a326.",
+			"_imported/pin_pull.ogg-4a0dacd942544a4492b9c9491754e398.",
+			"_imported/throw.ogg-a6bd85ba4cc4f3040ed4645545152fd7.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_molotov/",
+			"_imported/blast_0.ogg-8028fccb798f06d12a3bd180b464201e.",
+			"_imported/blast_1.ogg-a65f6b214da23ce860c29b029bb91997.",
+			"_imported/blast_2.ogg-c1d183f12b58a891dc92d6b2dd6c0e11.",
+			"_imported/fire.ogg-acec45deff505bf340c7ac8d7148a57e.",
+			"_imported/pin_pull.ogg-c107c37842f7c0df5972a663daad6780.",
+			"_imported/throw.ogg-c0ae7e31b142c977d6b6d1f096c57793.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_stielhandgranate/",
+			"_imported/blast_0.ogg-14c6f38b0a04781b5f7da595e9151e0b.",
+			"_imported/blast_1.ogg-b71ece48660212456d4a703be62a55a5.",
+			"_imported/blast_2.ogg-b728f5be9bc5b6edd829f75a9796a067.",
+			"_imported/pin_pull.ogg-49e15957145bada6921866b725e2b9f4.",
+			"_imported/throw.ogg-33242d0634daeb30fc9b95c184d58a3c.",
+			"addons/fc_weapons_ww2/assets/sounds/ww2_trench_knife/",
+			"_imported/equip.ogg-ef3124692e3b5c2c0c4e2d8b5972c555.",
+			"_imported/hit.ogg-88477108c714c2b529ccc3bac644b055.",
+			"_imported/swing.ogg-dddff02ade3388cf4ecdd855ce5300f7."
 		],
 		"licence": "CC0-1.0",
 		"author": "gamemann",
@@ -153,8 +387,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08.",
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_luger_p08.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_luger_p08_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_luger_p08.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_luger_p08_",
+			"_imported/ww2_luger_p08.",
+			"_imported/ww2_luger_p08_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "ARIA",
@@ -163,17 +403,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_luger_p08/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail.",
+			"addons/fc_weapons_ww2/assets/models/ww2_luger_p08_snail_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_luger_p08_snail.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_luger_p08_snail_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_luger_p08_snail.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_luger_p08_snail_",
+			"_imported/ww2_luger_p08_snail.",
+			"_imported/ww2_luger_p08_snail_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -182,8 +419,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_m1911a1.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_m1911a1_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_m1911a1.",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1911a1_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1911a1.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1911a1_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1911a1.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1911a1_",
+			"_imported/ww2_m1911a1.",
+			"_imported/ww2_m1911a1_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Edouard Hamon",
@@ -192,17 +435,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_m1911a1/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand.",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1_garand.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1_garand_",
+			"_imported/ww2_m1_garand.",
+			"_imported/ww2_m1_garand_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Sky_Hunter",
@@ -211,27 +451,22 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_m1_garand/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet_*"
-		],
-		"licence": "MIT",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "Own work (tools/models/ww2_m1_garand.py)"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet.",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_bayonet_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_bayonet.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_bayonet_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1_garand_bayonet.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1_garand_bayonet_",
+			"_imported/ww2_m1_garand_bayonet.",
+			"_imported/ww2_m1_garand_bayonet_",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84.",
+			"addons/fc_weapons_ww2/assets/models/ww2_m1_garand_m84_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_m84.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_m84_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1_garand_m84.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m1_garand_m84_",
+			"_imported/ww2_m1_garand_m84.",
+			"_imported/ww2_m1_garand_m84_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -240,8 +475,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun.",
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m3_greasegun.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m3_greasegun_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m3_greasegun.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m3_greasegun_",
+			"_imported/ww2_m3_greasegun.",
+			"_imported/ww2_m3_greasegun_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "XxRxX",
@@ -250,17 +491,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_m3_greasegun/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor.",
+			"addons/fc_weapons_ww2/assets/models/ww2_m3_greasegun_suppressor_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m3_greasegun_suppressor.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_m3_greasegun_suppressor_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m3_greasegun_suppressor.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_m3_greasegun_suppressor_",
+			"_imported/ww2_m3_greasegun_suppressor.",
+			"_imported/ww2_m3_greasegun_suppressor_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -269,37 +507,30 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_mg42_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_mg42.",
+			"addons/fc_weapons_ww2/assets/models/ww2_mg42_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_mg42.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_mg42_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_mg42.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_mg42_",
+			"_imported/ww2_mg42.",
+			"_imported/ww2_mg42_"
 		],
 		"licence": "CC-BY-4.0",
-		"author": "drcrazzie",
+		"author": "drcrazzie; gamemann",
 		"url": "https://sketchfab.com/3d-models/a7c6b122b8654160a72e19a783fb6b9d",
-		"title": "MASCHINENGEWEHR (MG 42)"
+		"title": "MASCHINENGEWEHR (MG 42); MG 42 belt drum"
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_mg42.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_mg42_*"
-		],
-		"licence": "MIT",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "MG 42 belt drum"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_mg42/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade.",
+			"addons/fc_weapons_ww2/assets/models/ww2_mk2_grenade_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_mk2_grenade.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_mk2_grenade_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_mk2_grenade.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_mk2_grenade_",
+			"_imported/ww2_mk2_grenade.",
+			"_imported/ww2_mk2_grenade_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "stefan.lengyel1",
@@ -308,17 +539,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_mk2_grenade/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "Generated sounds (tools/make_sounds.py)"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_molotov.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_molotov_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_molotov.",
+			"addons/fc_weapons_ww2/assets/models/ww2_molotov_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_molotov.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_molotov_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_molotov.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_molotov_",
+			"_imported/ww2_molotov.",
+			"_imported/ww2_molotov_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "thisisruslan",
@@ -327,17 +555,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_molotov/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "Generated sounds (tools/make_sounds.py)"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_mp40.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_mp40_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_mp40.",
+			"addons/fc_weapons_ww2/assets/models/ww2_mp40_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_mp40.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_mp40_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_mp40.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_mp40_",
+			"_imported/ww2_mp40.",
+			"_imported/ww2_mp40_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Moony_State",
@@ -346,17 +571,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_mp40/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck.",
+			"addons/fc_weapons_ww2/assets/models/ww2_panzerschreck_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_panzerschreck.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_panzerschreck_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_panzerschreck.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_panzerschreck_",
+			"_imported/ww2_panzerschreck.",
+			"_imported/ww2_panzerschreck_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Tactical_Beard",
@@ -365,35 +587,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "qubodup",
-		"url": "https://opengameart.org/content/rocket-launch",
-		"title": "Rocket launch"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_panzerschreck/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "Generated sounds (tools/make_sounds.py)"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41.",
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_ppsh41.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_ppsh41_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_ppsh41.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_ppsh41_",
+			"_imported/ww2_ppsh41.",
+			"_imported/ww2_ppsh41_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Artem Goyko",
@@ -402,17 +603,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_ppsh41/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick.",
+			"addons/fc_weapons_ww2/assets/models/ww2_ppsh41_stick_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_ppsh41_stick.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_ppsh41_stick_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_ppsh41_stick.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_ppsh41_stick_",
+			"_imported/ww2_ppsh41_stick.",
+			"_imported/ww2_ppsh41_stick_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -421,8 +619,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2.",
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_sten_mk2.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_sten_mk2_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_sten_mk2.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_sten_mk2_",
+			"_imported/ww2_sten_mk2.",
+			"_imported/ww2_sten_mk2_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "Arturooo3D",
@@ -431,17 +635,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_sten_mk2/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet.",
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_bayonet_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_sten_mk2_bayonet.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_sten_mk2_bayonet_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_sten_mk2_bayonet.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_sten_mk2_bayonet_",
+			"_imported/ww2_sten_mk2_bayonet.",
+			"_imported/ww2_sten_mk2_bayonet_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -450,8 +651,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor.",
+			"addons/fc_weapons_ww2/assets/models/ww2_sten_mk2_suppressor_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_sten_mk2_suppressor.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_sten_mk2_suppressor_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_sten_mk2_suppressor.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_sten_mk2_suppressor_",
+			"_imported/ww2_sten_mk2_suppressor.",
+			"_imported/ww2_sten_mk2_suppressor_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -460,8 +667,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate.",
+			"addons/fc_weapons_ww2/assets/models/ww2_stielhandgranate_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_stielhandgranate.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_stielhandgranate_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_stielhandgranate.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_stielhandgranate_",
+			"_imported/ww2_stielhandgranate.",
+			"_imported/ww2_stielhandgranate_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "den4ik4irik",
@@ -470,17 +683,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_stielhandgranate/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "Generated sounds (tools/make_sounds.py)"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1.",
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_thompson_m1a1.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_thompson_m1a1_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_thompson_m1a1.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_thompson_m1a1_",
+			"_imported/ww2_thompson_m1a1.",
+			"_imported/ww2_thompson_m1a1_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "MaX3Dd",
@@ -489,17 +699,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_thompson_m1a1/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30.",
+			"addons/fc_weapons_ww2/assets/models/ww2_thompson_m1a1_box30_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_thompson_m1a1_box30.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_thompson_m1a1_box30_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_thompson_m1a1_box30.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_thompson_m1a1_box30_",
+			"_imported/ww2_thompson_m1a1_box30.",
+			"_imported/ww2_thompson_m1a1_box30_"
 		],
 		"licence": "MIT",
 		"author": "gamemann",
@@ -508,8 +715,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife.",
+			"addons/fc_weapons_ww2/assets/models/ww2_trench_knife_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_trench_knife.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_trench_knife_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_trench_knife.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_trench_knife_",
+			"_imported/ww2_trench_knife.",
+			"_imported/ww2_trench_knife_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "dakotakimble",
@@ -518,17 +731,14 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_trench_knife/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "gamemann",
-		"url": "https://github.com/zees-games/fc-weapons-ww2",
-		"title": "Generated sounds (tools/make_sounds.py)"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_tt33.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_tt33_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_tt33.",
+			"addons/fc_weapons_ww2/assets/models/ww2_tt33_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_tt33.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_tt33_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_tt33.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_tt33_",
+			"_imported/ww2_tt33.",
+			"_imported/ww2_tt33_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "e.belous",
@@ -537,30 +747,18 @@
 	},
 	{
 		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_tt33/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38.*",
-			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38_*"
+			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38.",
+			"addons/fc_weapons_ww2/assets/models/ww2_walther_p38_",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_walther_p38.",
+			"addons/fc_weapons_ww2/tiers/low/models/ww2_walther_p38_",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_walther_p38.",
+			"addons/fc_weapons_ww2/tiers/medium/models/ww2_walther_p38_",
+			"_imported/ww2_walther_p38.",
+			"_imported/ww2_walther_p38_"
 		],
 		"licence": "CC-BY-4.0",
 		"author": "David Falke",
 		"url": "https://sketchfab.com/3d-models/walther-p38-gameasset-025da25199704b5ebd8b0abf378deee9",
 		"title": "Walther P38 - GameAsset"
-	},
-	{
-		"paths": [
-			"addons/fc_weapons_ww2/assets/sounds/ww2_walther_p38/*"
-		],
-		"licence": "CC0-1.0",
-		"author": "Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney (freefirearmsfx.com)",
-		"url": "https://opengameart.org/content/the-free-firearm-sound-library",
-		"title": "The Free Firearm Sound Library"
 	}
 ]

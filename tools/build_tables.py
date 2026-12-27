@@ -9,6 +9,7 @@ Writes   addons/fc_weapons_ww2/ww2_index.gd, provides.json, groups.json, licence
          weapon list in README.md (between the `weapons` comment markers)
 After a rebase with a conflict in one of the written files: take either side, then run this again.
 """
+import hashlib
 import json
 import re
 import sys
@@ -189,13 +190,36 @@ def groups(weapons, attachments):
     return out
 
 
+def licence_prefixes(cid, part):
+    """The site matches plain path prefixes (longest wins), not globs."""
+    if part != "sound":
+        # tiers/ holds the Low and Medium copies of the same textures.
+        folders = [f"{ADDON}/{d}/models" for d in ("assets", "tiers/low", "tiers/medium")] + ["_imported"]
+        return [f"{folder}/{cid}{end}" for folder in folders for end in (".", "_")]
+    folder = f"{ADDON}/assets/sounds/{cid}"
+    # An imported sound loses its folder: only the hash of its source path says whose it is.
+    imported = [f"_imported/{f.name}-{hashlib.md5(f'res://{folder}/{f.name}'.encode()).hexdigest()}."
+                for f in sorted((ROOT / folder).glob("*")) if f.suffix in (".ogg", ".wav", ".mp3")]
+    return [f"{folder}/", *imported]
+
+
 def licences(credits):
-    out = [{"paths": ["**"], "licence": "MIT", "author": "gamemann", "url": "https://github.com/zees-games/fc-weapons-ww2",
-            "title": "Everything not listed below"}]
+    by_path = {}
     for cid, entries in credits.items():
         for e in entries:
-            paths = [f"{ADDON}/assets/sounds/{cid}/*"] if e["part"] == "sound" else [f"{ADDON}/assets/models/{cid}.*", f"{ADDON}/assets/models/{cid}_*"]
-            out.append({"paths": paths, "licence": e["licence"], "author": e["author"], "url": e["url"], "title": e["title"]})
+            for path in licence_prefixes(cid, e["part"]):
+                if e not in by_path.setdefault(path, []):
+                    by_path[path].append(e)
+    rows_ = {}
+    for path, entries in by_path.items():
+        # A file has one entry, so it names every author; the attribution licence leads.
+        entries = sorted(entries, key=lambda e: not e["licence"].startswith("CC-BY"))
+        join = lambda key: "; ".join(dict.fromkeys(e[key] for e in entries))
+        key = (entries[0]["licence"], join("author"), entries[0]["url"], join("title"))
+        rows_.setdefault(key, []).append(path)
+    out = [{"paths": [""], "licence": "MIT", "author": "gamemann", "url": "https://github.com/zees-games/fc-weapons-ww2",
+            "title": "Everything not listed below"}]
+    out += [{"paths": paths, "licence": k[0], "author": k[1], "url": k[2], "title": k[3]} for k, paths in rows_.items()]
     return out
 
 

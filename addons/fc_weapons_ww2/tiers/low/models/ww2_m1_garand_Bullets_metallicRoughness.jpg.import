@@ -2,10 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bnorb6igk5y2o"
+path.s3tc="res://.godot/imported/ww2_m1_garand_Bullets_metallicRoughness.jpg-97937af431b118acd3bf09378458f9d2.s3tc.ctex"
+path.etc2="res://.godot/imported/ww2_m1_garand_Bullets_metallicRoughness.jpg-97937af431b118acd3bf09378458f9d2.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
 source_file="res://addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_Bullets_metallicRoughness.jpg"
+dest_files=["res://.godot/imported/ww2_m1_garand_Bullets_metallicRoughness.jpg-97937af431b118acd3bf09378458f9d2.s3tc.ctex", "res://.godot/imported/ww2_m1_garand_Bullets_metallicRoughness.jpg-97937af431b118acd3bf09378458f9d2.etc2.ctex"]
 
 [params]
 

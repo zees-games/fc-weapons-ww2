@@ -2,10 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://blqbneyfw0132"
+path.s3tc="res://.godot/imported/ww2_m1_garand_M1_Garand_baseColor.jpg-cc092ddeefa4ca7ba22ff395b67b4f9d.s3tc.ctex"
+path.etc2="res://.godot/imported/ww2_m1_garand_M1_Garand_baseColor.jpg-cc092ddeefa4ca7ba22ff395b67b4f9d.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
 source_file="res://addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_M1_Garand_baseColor.jpg"
+dest_files=["res://.godot/imported/ww2_m1_garand_M1_Garand_baseColor.jpg-cc092ddeefa4ca7ba22ff395b67b4f9d.s3tc.ctex", "res://.godot/imported/ww2_m1_garand_M1_Garand_baseColor.jpg-cc092ddeefa4ca7ba22ff395b67b4f9d.etc2.ctex"]
 
 [params]
 

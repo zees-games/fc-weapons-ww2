@@ -57,7 +57,7 @@ func _check(ok: bool, what: String) -> void:
 		print("  FAIL %s" % what)
 
 
-## Every texture over 512 px has its Low file, and every model follows the setting.
+## Every texture over 512 or 1024 px has its Low or Medium file, and every model follows the setting.
 func _texture_tiers() -> void:
 	var root := "res://addons/fc_weapons_ww2"
 	var tiers := _Tiers.module()
@@ -66,6 +66,8 @@ func _texture_tiers() -> void:
 			var texture := load("%s/%s" % [MODEL_DIR, file]) as Texture2D
 			if maxi(texture.get_width(), texture.get_height()) > 512:
 				_check(ResourceLoader.exists("%s/tiers/low/models/%s" % [root, file]), "%s: has a Low texture (fc-weapons tools/texture_tiers.py)" % file)
+			if maxi(texture.get_width(), texture.get_height()) > 1024:
+				_check(ResourceLoader.exists("%s/tiers/medium/models/%s" % [root, file]), "%s: has a Medium texture (fc-weapons tools/texture_tiers.py)" % file)
 		elif file.ends_with(".glb") and tiers != null:
 			var model := (ResourceLoader.load("%s/%s" % [MODEL_DIR, file], "", ResourceLoader.CACHE_MODE_IGNORE_DEEP) as PackedScene).instantiate()
 			tiers.call(&"reset")

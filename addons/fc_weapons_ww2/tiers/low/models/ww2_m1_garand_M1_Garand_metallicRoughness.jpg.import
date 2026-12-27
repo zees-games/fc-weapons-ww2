@@ -2,10 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://x58voww76n1m"
+path.s3tc="res://.godot/imported/ww2_m1_garand_M1_Garand_metallicRoughness.jpg-febfc691f40bebef5a238656eed10efa.s3tc.ctex"
+path.etc2="res://.godot/imported/ww2_m1_garand_M1_Garand_metallicRoughness.jpg-febfc691f40bebef5a238656eed10efa.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
 source_file="res://addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_M1_Garand_metallicRoughness.jpg"
+dest_files=["res://.godot/imported/ww2_m1_garand_M1_Garand_metallicRoughness.jpg-febfc691f40bebef5a238656eed10efa.s3tc.ctex", "res://.godot/imported/ww2_m1_garand_M1_Garand_metallicRoughness.jpg-febfc691f40bebef5a238656eed10efa.etc2.ctex"]
 
 [params]
 

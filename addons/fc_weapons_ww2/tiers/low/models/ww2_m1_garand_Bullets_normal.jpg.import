@@ -2,10 +2,18 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://b1ipvaaj3n345"
+path.s3tc="res://.godot/imported/ww2_m1_garand_Bullets_normal.jpg-64c4947d329ce9f5e03c6608931ce1aa.s3tc.ctex"
+path.etc2="res://.godot/imported/ww2_m1_garand_Bullets_normal.jpg-64c4947d329ce9f5e03c6608931ce1aa.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
 
 [deps]
 
 source_file="res://addons/fc_weapons_ww2/tiers/low/models/ww2_m1_garand_Bullets_normal.jpg"
+dest_files=["res://.godot/imported/ww2_m1_garand_Bullets_normal.jpg-64c4947d329ce9f5e03c6608931ce1aa.s3tc.ctex", "res://.godot/imported/ww2_m1_garand_Bullets_normal.jpg-64c4947d329ce9f5e03c6608931ce1aa.etc2.ctex"]
 
 [params]
 

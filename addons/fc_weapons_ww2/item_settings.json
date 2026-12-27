@@ -1,0 +1,19 @@
+{
+    "item": "gamemann/fc-weapons-ww2",
+    "title": "WW2 weapons",
+    "settings": [
+        {
+            "name": "weapons_mode",
+            "type": "string",
+            "default": "add",
+            "enum": ["add", "replace"],
+            "enum_labels": {
+                "add": "Add to the game's weapons",
+                "replace": "Replace the game's weapons"
+            },
+            "label": "How these weapons join the game",
+            "description": "Replace leaves only WW2 weapons in loadouts.",
+            "games": ["fatal-contact", "fatalcontact", "arena", "game-fatal-contact"]
+        }
+    ]
+}

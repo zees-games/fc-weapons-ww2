@@ -208,7 +208,6 @@ func _held_sheet(def: GSWeaponDef, row: Dictionary, fits: Array[GSWeaponFitting]
 	var held := AwWorldModel.new()
 	held.sounds = false
 	held.effects = false
-	held._own_tick = true
 	held.attach_to(figure)
 	held.equip(_art(def, row))
 	held.set_ticking(false)

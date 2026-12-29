@@ -236,12 +236,13 @@ def credits_md(credits, names):
 
 def readme_md(text, weapons, attachments, credits):
     """README.md with the weapon list between its markers rewritten from the rows."""
-    lines = ["| Weapon | Kind | Rounds | Attachments | Model by |", "| --- | --- | --- | --- | --- |"]
+    lines = ["| | Weapon | Kind | Rounds | Attachments | Model by |", "| --- | --- | --- | --- | --- | --- |"]
     for wid, row in sorted(weapons.items(), key=lambda w: (CATEGORIES.index(w[1]["category"]), w[1]["name"])):
         fitted = ", ".join(sorted(a["name"] for a in attachments.values() if wid in a.get("weapons", [])))
         by = ", ".join(f"[{e['author']}]({e['url']}) ({e['licence']})" for e in credits.get(wid, []) if e["part"] == "model")
         rounds = str(row.get("magazine") or "-") if row["category"] not in ("melee", "thrown") else "-"
-        cells = [row["name"], row["category"], rounds, fitted or "-", by or "-"]
+        shot = f'<img src="docs/shots/{wid}.jpg" width="240" alt="{row["name"]}">'
+        cells = [shot, row["name"], row["category"], rounds, fitted or "-", by or "-"]
         lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     start, end = "<!-- weapons -->", "<!-- /weapons -->"
     if start not in text or end not in text:

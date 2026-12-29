@@ -50,6 +50,21 @@ Side views are rendered from the shipped models (`bash tools/render_shots.sh`), 
 | <img src="docs/shots/ww2_mk2_grenade.jpg" width="240" alt="Mk 2 Grenade"> | Mk 2 Grenade | thrown | - | - | [stefan.lengyel1](https://sketchfab.com/3d-models/9e0d986eeea849c78bcfae3474d85fa0) (CC-BY-4.0) |
 | <img src="docs/shots/ww2_molotov.jpg" width="240" alt="Molotov Cocktail"> | Molotov Cocktail | thrown | - | - | [thisisruslan](https://sketchfab.com/3d-models/d78c0bfaf7e2448cbd98a485ab079ad2) (CC-BY-4.0) |
 | <img src="docs/shots/ww2_stielhandgranate.jpg" width="240" alt="Stielhandgranate 24"> | Stielhandgranate 24 | thrown | - | - | [den4ik4irik](https://sketchfab.com/3d-models/2408cf6f9ce7495e9ec7aea83774e8c2) (CC-BY-4.0) |
+
+### Attachments
+
+| | Attachment | Mount | Fits | Model by |
+| --- | --- | --- | --- | --- |
+| <img src="docs/shots/ww2_bren_mk2_drum100.jpg" width="240" alt="100-round drum"> | 100-round drum | magazine | Bren Mk 2 | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_thompson_m1a1_box30.jpg" width="240" alt="30-round box"> | 30-round box | magazine | Thompson M1A1 | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_ppsh41_stick.jpg" width="240" alt="35-round stick"> | 35-round stick | magazine | PPSh-41 | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| removes a part | Bipod removed | bipod | M1918A2 BAR | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_m1_garand_bayonet.jpg" width="240" alt="M1 Bayonet"> | M1 Bayonet | bayonet | M1 Garand | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_m3_greasegun_suppressor.jpg" width="240" alt="M3 suppressor"> | M3 suppressor | muzzle | M3 Grease Gun | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_m1_garand_m84.jpg" width="240" alt="M84 Scope"> | M84 Scope | optic | M1 Garand | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_sten_mk2_suppressor.jpg" width="240" alt="Mk IIS suppressor"> | Mk IIS suppressor | muzzle | Sten Mk II | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_luger_p08_snail.jpg" width="240" alt="Snail drum"> | Snail drum | magazine | Luger P08 | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
+| <img src="docs/shots/ww2_sten_mk2_bayonet.jpg" width="240" alt="Sten spike bayonet"> | Sten spike bayonet | bayonet | Sten Mk II | [gamemann](https://github.com/zees-games/fc-weapons-ww2) (MIT) |
 <!-- /weapons -->
 
 ## Work on it

@@ -244,6 +244,15 @@ def readme_md(text, weapons, attachments, credits):
         shot = f'<img src="docs/shots/{wid}.jpg" width="240" alt="{row["name"]}">'
         cells = [shot, row["name"], row["category"], rounds, fitted or "-", by or "-"]
         lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
+    lines += ["", "### Attachments", "", "| | Attachment | Mount | Fits | Model by |", "| --- | --- | --- | --- | --- |"]
+    for aid, row in sorted(attachments.items(), key=lambda a: a[1]["name"]):
+        fits = ", ".join(weapons[w]["name"] for w in row.get("weapons", []) if w in weapons)
+        by = ", ".join(f"[{e['author']}]({e['url']}) ({e['licence']})" for e in credits.get(aid, []) if e["part"] == "model")
+        # A part that only removes something from the gun has no picture of its own.
+        image = ROOT / "docs" / "shots" / f"{aid}.jpg"
+        shot = f'<img src="docs/shots/{aid}.jpg" width="240" alt="{row["name"]}">' if image.exists() else "removes a part"
+        cells = [shot, row["name"], row.get("mount", "-"), fits or "-", by or "-"]
+        lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     start, end = "<!-- weapons -->", "<!-- /weapons -->"
     if start not in text or end not in text:
         raise Problem(f"README.md: needs the {start} and {end} markers")

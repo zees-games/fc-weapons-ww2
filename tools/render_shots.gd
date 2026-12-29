@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Draws one side view per weapon (muzzle to the right) into screenshots/<id>.png, on a real GPU:
+## Draws one side view per weapon and attachment (muzzle to the right) into screenshots/<id>.png, on a real GPU:
 ##   bash tools/render_shots.sh               (then, for the README's docs/shots/<id>.jpg:)
 ##   for f in screenshots/*.png; do magick "$f" -quality 86 -strip "docs/shots/$(basename "${f%.png}").jpg"; done
 ## Reads only the models and each weapon's ROW, so it needs no addons and no import.
@@ -18,13 +18,16 @@ func _initialize() -> void:
 	var out := root_dir.path_join("screenshots")
 	DirAccess.make_dir_recursive_absolute(out)
 	FileAccess.open(out.path_join(".gdignore"), FileAccess.WRITE).close()
-	var files := Array(DirAccess.get_files_at(pack.path_join("weapons")))
-	files.sort()
+	var files: Array[String] = []
+	for dir: String in ["weapons", "attachments"]:
+		var found := Array(DirAccess.get_files_at(pack.path_join(dir)))
+		found.sort()
+		for file: String in found:
+			if file.ends_with(".gd"):
+				files.append(dir.path_join(file))
 	for file: String in files:
-		if not file.ends_with(".gd"):
-			continue
 		var script := GDScript.new()
-		script.source_code = FileAccess.get_file_as_string(pack.path_join("weapons").path_join(file))
+		script.source_code = FileAccess.get_file_as_string(pack.path_join(file))
 		script.reload()
 		var id: String = script.get_script_constant_map()["ROW"]["id"]
 		var shot: Image = await _shoot(stage, pack.path_join("assets/models/%s.glb" % id))

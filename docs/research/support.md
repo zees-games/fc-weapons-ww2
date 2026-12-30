@@ -1,3 +1,5 @@
+<p align="right"><a href="../../README.md">← Back to README</a></p>
+
 # Support lane: research
 
 Real figures, the basis for the `ww2_` data. Checked against the English Wikipedia articles on 2026-12-24 where an

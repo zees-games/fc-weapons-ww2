@@ -1,3 +1,5 @@
+<p align="right"><a href="../../README.md">← Back to README</a></p>
+
 # SMGs and pistols: research basis
 
 Real figures for the nine weapons of the SMG and pistol lane. The pack's numbers are balanced against

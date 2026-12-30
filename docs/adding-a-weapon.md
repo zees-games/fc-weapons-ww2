@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 A weapon is a handful of files named after its id. Nobody edits a shared table: `tools/build_tables.py` writes them all.
 
 ## Files

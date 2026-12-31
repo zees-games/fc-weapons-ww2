@@ -1,5 +1,7 @@
 An optional weapons pack for [Fatal Contact](https://github.com/zees-games/game-fatal-contact) with weapons from World War 2.
 
+Requires Godot 4.7+.
+
 ## Quality and ongoing improvement
 
 Models, textures, animations and sounds are improved by AI agents from a board of items in [Nightly](https://github.com/gamemann/nightly); improvements ship as new pack versions.

@@ -13,6 +13,9 @@ import hashlib
 import json
 import re
 import sys
+
+sys.dont_write_bytecode = True
+from media_skip import skipped  # noqa: E402
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -234,6 +237,91 @@ def credits_md(credits, names):
     return "\n".join(lines) + "\n"
 
 
+CLIP_TITLES = (("draw", "Draw"), ("fire", "Fire"), ("aim", "Aim"), ("reload", "Reload"), ("inspect", "Inspect"))
+FIRE_MODES = {0: "semi-automatic", 1: "automatic", 3: "charged"}
+
+
+def table(head, pairs):
+    return ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head), *("| " + " | ".join(p) + " |" for p in pairs)]
+
+
+def spec_rows(row, spec):
+    """(label, value) pairs from docs/specs.json, the pack's definitions as the game builds them."""
+    tune, kind = spec["tuning"], row["category"]
+    rate = spec["authored_tick_rate"]
+    secs = lambda ticks: f"{ticks / rate:.2f} s"
+    num = lambda v: f"{v:.4g}"
+    out = [("Damage per hit", num(tune["damage"]))]
+    if kind == "melee":
+        out += [("Reach", num(tune["max_range"])), ("Time between swings", secs(spec["use_interval_ticks"]))]
+    elif kind == "thrown":
+        out += [("Carried", str(spec["magazine"] + spec["reserve"])), ("Blast damage", num(tune["splash_damage"])),
+                ("Blast radius", num(tune["splash_radius"])), ("Time between throws", secs(spec["use_interval_ticks"]))]
+        if spec["params"].get("fuse_ticks"):
+            out.append(("Fuse", secs(spec["params"]["fuse_ticks"])))
+        if spec["params"].get("effect_radius"):
+            out.append(("Fire radius", num(spec["params"]["effect_radius"])))
+    else:
+        out += [("Fire mode", FIRE_MODES[spec["fire_mode"]]), ("Rounds per minute", str(round(60 * rate / spec["use_interval_ticks"]))),
+                ("Magazine", str(spec["magazine"])), ("Reserve", str(spec["reserve"])), ("Reload", secs(spec["reload_ticks"])),
+                ("Maximum range", num(tune["max_range"])),
+                ("Spread (standing / moving / crouched / airborne)",
+                 " / ".join(num(tune[k]) for k in ("spread", "spread_moving", "spread_crouched", "spread_airborne"))),
+                ("Bloom per shot / maximum", f"{num(tune['bloom'])} / {num(tune['bloom_max'])}"),
+                ("Recoil (pitch / yaw)", f"{num(tune['recoil_pitch'])} / {num(tune['recoil_yaw'])}")]
+        if tune["splash_damage"]:
+            out += [("Blast damage", num(tune["splash_damage"])), ("Blast radius", num(tune["splash_radius"]))]
+    return out + [("Draw time", secs(spec["deploy_ticks"])), ("Weight", f"{row['kg']} kg")]
+
+
+def description(wid):
+    lines = (PACK / "weapons" / f"{wid}.gd").read_text().splitlines()
+    text = " ".join(t for t in (l[2:].strip() for l in lines if l.startswith("##")) if t)
+    # Sentences comparing against an internal weapon id are notes for developers.
+    return re.sub(r"\s*Against [a-z]+_[a-z_]+:[^.]*\.", "", text)
+
+
+def weapon_md(wid, row, spec, attachments, credits):
+    name, kind = row["name"], row["category"]
+    media = ROOT / "docs" / "media" / wid
+    out = ['<p align="right"><a href="../../README.md">← Back to README</a></p>', "", f"## {name}", "",
+           f'<img src="../shots/{wid}.jpg" width="480" alt="{name}, side view">', "",
+           f"Category `{kind}`, id `{wid}`, built on `{row['base']}`.", "", description(wid), "", "### Specifications", "",
+           "Values as the game builds them from the pack; distances, spread and recoil are in the game's own units.", "",
+           *table(("Stat", "Value"), spec_rows(row, spec)), "", "### In action", ""]
+    shown, missing = [], []
+    for clip, title in CLIP_TITLES:
+        if clip in ("aim", "reload") and kind in ("melee", "thrown"):
+            continue
+        if clip == "fire":
+            title = {"melee": "Attack", "thrown": "Throw"}.get(kind, title)
+        if (media / f"{clip}.gif").is_file():
+            shown.append((title, f'<img src="../media/{wid}/{clip}.gif" width="360" alt="{name}: {title.lower()}">'))
+        else:
+            missing.append((title, skipped(wid, clip) or "not filmed yet"))
+    if shown:
+        out += ["Filmed in first person in Fatal Contact.", "", *table(("Clip", ""), shown), ""]
+    if len({r for _, r in missing}) == 1 and not shown:
+        out += [f"No first-person clips or screenshots: {missing[0][1]}.", ""]
+    else:
+        out += [f"No {title.lower()} clip: {reason}." for title, reason in missing]
+        out += [""] if missing else []
+    stills = [f'<img src="../media/{wid}/{s}.webp" width="420" alt="{name} {s}">' for s in ("ready", "turned")
+              if (media / f"{s}.webp").is_file()]
+    if stills:
+        out += ["### Screenshots", "", " ".join(stills), ""]
+    fitted = sorted((a["name"], a.get("mount", "-"), a.get("description", "-"), aid)
+                    for aid, a in attachments.items() if wid in a.get("weapons", []))
+    if fitted:
+        rows_ = [(f'<img src="../shots/{aid}.jpg" width="200" alt="{n}">' if (ROOT / "docs/shots" / f"{aid}.jpg").is_file()
+                  else "removes a part", n, mount, text) for n, mount, text, aid in fitted]
+        out += ["### Attachments", "", *table(("", "Attachment", "Mount", "What it does"), rows_), ""]
+    models = [f"[{e['title']}]({e['url']}) by {e['author']} ({e['licence']})" for e in credits.get(wid, []) if e["part"] == "model"]
+    if models:
+        out += ["### Model", "", f"{'; '.join(models)}. Every part's credit is in [CREDITS.md](../../CREDITS.md).", ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
 def readme_md(text, weapons, attachments, credits):
     """README.md with the weapon list between its markers rewritten from the rows."""
     lines = ["| | Weapon | Kind | Rounds | Attachments | Model by |", "| --- | --- | --- | --- | --- | --- |"]
@@ -242,7 +330,7 @@ def readme_md(text, weapons, attachments, credits):
         by = ", ".join(f"[{e['author']}]({e['url']}) ({e['licence']})" for e in credits.get(wid, []) if e["part"] == "model")
         rounds = str(row.get("magazine") or "-") if row["category"] not in ("melee", "thrown") else "-"
         shot = f'<img src="docs/shots/{wid}.jpg" width="240" alt="{row["name"]}">'
-        cells = [shot, row["name"], row["category"], rounds, fitted or "-", by or "-"]
+        cells = [shot, f"[{row['name']}](docs/weapons/{wid}.md)", row["category"], rounds, fitted or "-", by or "-"]
         lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     lines += ["", "### Attachments", "", "| | Attachment | Mount | Fits | Model by |", "| --- | --- | --- | --- | --- |"]
     for aid, row in sorted(attachments.items(), key=lambda a: a[1]["name"]):
@@ -275,14 +363,20 @@ def main():
         ROOT / "provides.json": dump(provides(weapons)),
         ROOT / "groups.json": dump(groups(weapons, attachments)),
         ROOT / "licence.json": dump(licences(credits)),
-        ROOT / "CREDITS.md": credits_md(credits, names),
+        ROOT / "CREDITS.md": '<p align="right"><a href="README.md">← Back to README</a></p>\n\n' + credits_md(credits, names),
         ROOT / "README.md": readme_md((ROOT / "README.md").read_text(), weapons, attachments, credits),
     }
+    specs = json.loads((ROOT / "docs" / "specs.json").read_text())
+    if set(specs) != set(weapons):
+        raise Problem("docs/specs.json: not the same weapons as the pack, run tools/gen_media.py")
+    for wid, row in weapons.items():
+        files[ROOT / "docs" / "weapons" / f"{wid}.md"] = weapon_md(wid, row, specs[wid], attachments, credits)
     stale = [p for p, text in files.items() if not p.is_file() or p.read_text() != text]
     if "--check" in sys.argv:
         if stale:
             raise Problem("stale, run tools/build_tables.py: " + ", ".join(str(p.relative_to(ROOT)) for p in stale))
     else:
+        (ROOT / "docs" / "weapons").mkdir(exist_ok=True)
         for p in stale:
             p.write_text(files[p])
     share_alike = [i for i, es in credits.items() if any("-SA-" in e["licence"] for e in es)]

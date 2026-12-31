@@ -11,7 +11,7 @@ A weapon is a handful of files named after its id. Nobody edits a shared table: 
 | `credits/<id>.json` | yes | who made the model and the sounds, and the licence |
 | `assets/sounds/<id>/*.ogg` | no | the gun's own recordings; without them it uses its sound class |
 | `attachments/<id>_<part>.gd` | no | one accessory, with its own model and credits file |
-| `cfg/addons/fc_weapons_ww2/weapon/<id>.yml` | no | tuning a server owner may override |
+| `cfg/addon/fc_weapons_ww2/weapon/<id>.yml` | no | tuning a server owner may override |
 
 Ids start with `ww2_`. An attachment's id is the gun's id plus the part: `ww2_m1_garand_m84`.
 

@@ -45,7 +45,7 @@ static func spawn_entries() -> Array[Dictionary]:
 	for id in _Pack.ids():
 		out.append({
 			"category": CATEGORY, "id": id, "name": str(_Pack.row(id)["name"]), "icon": "", "kind": "weapon",
-			"spawn": {"weapon": id}, "cfg_hint": "cfg/addons/fc_weapons_ww2/weapon/%s.yml" % id,
+			"spawn": {"weapon": id}, "cfg_hint": "cfg/addon/fc_weapons_ww2/weapon/%s.yml" % id,
 		})
 	return out
 

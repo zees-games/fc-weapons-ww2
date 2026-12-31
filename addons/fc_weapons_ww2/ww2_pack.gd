@@ -59,7 +59,7 @@ static func row(id: StringName) -> Dictionary:
 	return {} if script == null else script.get_script_constant_map().get("ROW", {})
 
 
-## Every weapon, freshly built (a rig may keep and change its own), tuned by cfg/addons/fc_weapons_ww2/weapon/<id>.yml.
+## Every weapon, freshly built (a rig may keep and change its own), tuned by cfg/addon/fc_weapons_ww2/weapon/<id>.yml.
 static func weapons(types: Dictionary = {}, profiled: bool = true) -> Array[GSWeaponDef]:
 	var out: Array[GSWeaponDef] = []
 	for id in ids():
